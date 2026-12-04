@@ -9,6 +9,7 @@ import { cloudScale } from './cloud-scale';
 import { forecastDetective } from './forecast-detective';
 import { waterJourney } from './water-journey';
 import { floatOrSink } from './float-or-sink';
+import { colourMixer } from './colour-mixer';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -22,6 +23,7 @@ export const GAMES: GameDef[] = [
   forecastDetective,
   waterJourney,
   floatOrSink,
+  colourMixer,
 ];
 
 export function getGame(id: string): GameDef | undefined {

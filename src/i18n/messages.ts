@@ -173,6 +173,22 @@ const en = {
         clayBall: 'clay ball', claySnake: 'clay snake', clayBoat: 'clay boat', foilBall: 'foil ball', foilBoat: 'foil boat',
       } as Record<string, string>,
     },
+    colour: {
+      mix: 'What will they make?',
+      missing: 'Which colour is missing?',
+      rainbow: 'Build the rainbow',
+      rainbowNext: 'Tap the next colour',
+      names: {
+        red: 'red', yellow: 'yellow', blue: 'blue', orange: 'orange', purple: 'purple', green: 'green',
+        white: 'white', black: 'black', lightBlue: 'light blue', darkBlue: 'dark blue', pink: 'pink',
+        darkRed: 'dark red', lightGreen: 'light green', darkGreen: 'dark green', lightYellow: 'pale yellow',
+        brown: 'brown', lRed: 'red light', lGreen: 'green light', lBlue: 'blue light', lYellow: 'yellow light',
+        lMagenta: 'magenta light', lCyan: 'cyan light', lWhite: 'white light', indigo: 'indigo', violet: 'violet',
+      } as Record<string, string>,
+      paint: 'paint',
+      light: 'light',
+      sum: (a: string, b: string, r: string) => `${a} and ${b} make ${r}`,
+    },
   },
 };
 
