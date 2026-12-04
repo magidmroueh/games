@@ -21,6 +21,9 @@ export function Knit({ x, y, w, h }: { x: number; y: number; w: number; h: numbe
 }
 
 export function Swatch({ stripe }: { stripe: Stripe }) {
+  if (stripe.num !== undefined) {
+    return <span className="min-w-[2ch] px-2 font-display text-[26px] font-bold tabular-nums">{stripe.num}</span>;
+  }
   return (
     <svg viewBox="0 0 60 40" className="h-10 w-[60px]" aria-hidden="true">
       <rect x="4" y={stripe.wide ? 4 : 12} width="52" height={stripe.wide ? 32 : 16} rx="5" fill={STRIPE_FILL[stripe.color]} />

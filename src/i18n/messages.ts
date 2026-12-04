@@ -85,6 +85,11 @@ const en = {
       missing: 'missing stripe',
       scarf: 'Striped scarf',
     },
+    thermo: {
+      prompt: 'Slide to the answer',
+      marker: 'Thermometer marker',
+      start: 'start',
+    },
   },
 };
 
