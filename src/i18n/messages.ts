@@ -109,10 +109,14 @@ const en = {
       moon: (n: number, d: number) => `Moon with ${n} of ${d} slices lit`,
     },
     scale: {
-      prompt: 'How heavy is the box?',
-      scale: (boxes: number, extra: number, right: number) =>
-        `Balanced scale: ${boxes} mystery ${boxes > 1 ? 'boxes' : 'box'}${extra ? ` and ${extra} blocks` : ''} on the left, ${right} blocks on the right`,
-      blocks: (n: number) => `${n} ${n === 1 ? 'block' : 'blocks'}`,
+      prompt: (item: string) => `How heavy is the ${item}?`,
+      items: { box: 'box', pumpkin: 'pumpkin', kitten: 'kitten', snowman: 'snowman' } as Record<string, string>,
+      side: (items: number, item: string, blocks: number) =>
+        [items ? `${items} ${item}${items > 1 ? 's' : ''}` : '', blocks ? `${blocks} blocks` : ''].filter(Boolean).join(' and '),
+      scale: (left: string, right: string, state: string) => `Scale. Left: ${left}. Right: ${right}. ${state}`,
+      level: 'It is level.',
+      leftDown: 'The left side is lower.',
+      rightDown: 'The right side is lower.',
     },
     forecast: {
       prompt: "Tomorrow's weather?",
@@ -135,6 +139,8 @@ const en = {
     },
     water: {
       prompt: 'Put each step in place',
+      gaps: 'Fill the empty spots',
+      next: 'What happens next?',
       landscape: 'A landscape with sea, mountain, tree and sky',
       slot: (n: number) => `Empty spot ${n}`,
       filled: (name: string) => `Spot: ${name}`,
