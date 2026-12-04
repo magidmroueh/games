@@ -98,7 +98,7 @@ export function GameShell({ game }: { game: GameDef }) {
         <BackButton />
         <div className="min-w-0 flex-1">
           <Eyebrow>{m.categories[meta.category]}</Eyebrow>
-          <Title className="truncate">{title}</Title>
+          <Title className="leading-tight">{title}</Title>
         </div>
         {!meta.freePlay && <LevelDots level={level} />}
         <GearButton open={settingsOpen} onToggle={() => setSettingsOpen((v) => !v)} />

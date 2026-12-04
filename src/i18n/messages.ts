@@ -115,6 +115,25 @@ const en = {
         `Balanced scale: ${boxes} mystery ${boxes > 1 ? 'boxes' : 'box'}${extra ? ` and ${extra} blocks` : ''} on the left, ${right} blocks on the right`,
       blocks: (n: number) => `${n} ${n === 1 ? 'block' : 'blocks'}`,
     },
+    forecast: {
+      prompt: "Tomorrow's weather?",
+      clues: 'Weather clues',
+      temp: { cold: 'Cold air', mild: 'Mild air', hot: 'Hot air' } as Record<string, string>,
+      wind: { calm: 'No wind', breezy: 'A breeze', windy: 'Strong wind' } as Record<string, string>,
+      sky: { clear: 'Clear sky', puffy: 'Fluffy clouds', dark: 'Dark clouds', low: 'Low grey clouds' } as Record<string, string>,
+      weather: {
+        sunny: 'Sunny', cloudy: 'Cloudy', rain: 'Rain', snow: 'Snow', windy: 'Windy', fog: 'Fog', storm: 'Storm',
+      } as Record<string, string>,
+      why: {
+        sunny: 'Few clouds and gentle wind: a sunny day.',
+        cloudy: 'Low clouds with wind keep it grey.',
+        rain: 'Dark clouds and warm air bring rain.',
+        snow: 'Dark clouds and cold air bring snow.',
+        windy: 'A wind sock flying straight out means wind.',
+        fog: 'Low clouds and no wind make fog.',
+        storm: 'Hot air, dark clouds and wind make storms.',
+      } as Record<string, string>,
+    },
   },
 };
 
