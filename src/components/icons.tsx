@@ -1,0 +1,131 @@
+import type { SVGProps } from 'react';
+
+/** Original line icons, 24px grid, drawn with currentColor. */
+const paths = {
+  back: <path d="M15 5 8 12l7 7" />,
+  next: <path d="M5 12h14M13 6l6 6-6 6" />,
+  gear: (
+    <>
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5" />
+    </>
+  ),
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  tap: (
+    <>
+      <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11" />
+      <path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L5 16.2a1.5 1.5 0 0 1 2.3-1.9L9 16" />
+    </>
+  ),
+  drag: (
+    <>
+      <path d="M12 3v18M3 12h18" />
+      <path d="m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </>
+  ),
+  star: <path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7Z" />,
+  drop: <path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5Z" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+    </>
+  ),
+  moon: <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z" />,
+  cloud: <path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18Z" />,
+  scale: (
+    <>
+      <path d="M12 4v16M7 20h10M4 8h16" />
+      <path d="m4 8-2.5 6h5Zm16 0-2.5 6h5Z" />
+    </>
+  ),
+  sprout: (
+    <>
+      <path d="M12 21v-9" />
+      <path d="M12 12c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5ZM12 14c0-3.2-2.4-5.2-5.6-5.2 0 3.2 2.4 5.2 5.6 5.2Z" />
+    </>
+  ),
+  thermo: (
+    <>
+      <path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0Z" />
+      <path d="M12 9v7" />
+    </>
+  ),
+  palette: (
+    <>
+      <circle cx="9" cy="10" r="5.5" />
+      <circle cx="15" cy="10" r="5.5" />
+      <circle cx="12" cy="15" r="5.5" />
+    </>
+  ),
+  pattern: <path d="M4 4h4v16H4zM10 4h4v16h-4zM16 4h4v16h-4z" />,
+  question: (
+    <>
+      <path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.5-1.5 1.1-1.5 2.1v.4" />
+      <circle cx="12" cy="18" r=".6" fill="currentColor" />
+    </>
+  ),
+  boat: (
+    <>
+      <path d="M3.5 15h17l-2.5 4.5H6Z" />
+      <path d="M12 3v12M12 4l6 9h-6" />
+    </>
+  ),
+  play: <path d="M8 5.5v13l10-6.5Z" />,
+  undo: <path d="M8 8H15a5 5 0 0 1 0 10H9M8 8l3-3M8 8l3 3" />,
+  repeat: <path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1" />,
+  snow: <path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" />,
+  save: <path d="M5 4h11l3 3v13H5Z M8 4v5h7V4 M8 20v-6h8v6" />,
+  trash: <path d="M5 7h14M9 7V4.5h6V7M7 7l1 13h8l1-13" />,
+  pot: (
+    <>
+      <path d="M6 12h12l-1.5 8h-9Z" />
+      <path d="M12 12V7M12 7c0-2 1.5-3.5 3.5-3.5M12 8c0-1.8-1.3-3-3-3" />
+    </>
+  ),
+  arrowUp: <path d="M12 19V5M6 11l6-6 6 6" />,
+  arrowDown: <path d="M12 5v14M6 13l6 6 6-6" />,
+  arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
+  arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
+  pour: (
+    <>
+      <path d="M5 8h8v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z" />
+      <path d="M13 9l5-3M18 6v6" />
+    </>
+  ),
+  water: <path d="M3 15c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M12 3s3.5 3.7 3.5 6.2a3.5 3.5 0 0 1-7 0C8.5 6.7 12 3 12 3Z" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7v5l3.5 2" />
+    </>
+  ),
+  pencil: <path d="M4 20l1-4L16 5l3 3L8 19ZM14 7l3 3" />,
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+} as const;
+
+export type IconName = keyof typeof paths;
+
+export function Icon({ name, className, ...rest }: { name: IconName } & SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className ?? 'h-5 w-5'}
+      {...rest}
+    >
+      {paths[name]}
+    </svg>
+  );
+}
