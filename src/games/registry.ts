@@ -10,6 +10,7 @@ import { forecastDetective } from './forecast-detective';
 import { waterJourney } from './water-journey';
 import { floatOrSink } from './float-or-sink';
 import { colourMixer } from './colour-mixer';
+import { seedLab } from './seed-lab';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -24,6 +25,7 @@ export const GAMES: GameDef[] = [
   waterJourney,
   floatOrSink,
   colourMixer,
+  seedLab,
 ];
 
 export function getGame(id: string): GameDef | undefined {
