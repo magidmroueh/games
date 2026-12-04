@@ -67,6 +67,16 @@ const en = {
       star: (n: number) => `Star ${n}`,
       startHere: (n: number) => `Start at ${n}`,
     },
+    rainJars: {
+      fillLine: 'Fill to the line',
+      make: (n: number) => `Make ${n} cups`,
+      rain: 'Add a raindrop',
+      pourOut: 'Pour one out',
+      fill: (jar: number) => `Fill jar ${jar} with rain`,
+      empty: (jar: number) => `Empty jar ${jar}`,
+      pour: (from: number, to: number) => `Pour jar ${from} into jar ${to}`,
+      jar: (n: number, amount: number, cap: number) => `Jar ${n}: ${amount} of ${cap} cups`,
+    },
   },
 };
 
