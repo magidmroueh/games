@@ -90,6 +90,14 @@ const en = {
       marker: 'Thermometer marker',
       start: 'start',
     },
+    garden: {
+      count: 'How many sprouts?',
+      build: (rows: number, cols: number) => `Plant ${rows} rows of ${cols}`,
+      row: (n: number) => `Garden bed ${n}`,
+      planted: (n: number) => `Bed ${n}, planted`,
+      split: 'How many in all?',
+      garden: (rows: number, cols: number) => `${rows} rows of ${cols} sprouts`,
+    },
   },
 };
 

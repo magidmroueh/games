@@ -43,9 +43,17 @@ export function createRng(seed: number): Rng {
 }
 
 /** Shuffle three-ish choices so the answer is not always in the same spot. */
-export function withAnswer<T>(rng: Rng, answer: T, distractors: T[], eq: (a: T, b: T) => boolean = Object.is): T[] {
+/** The answer plus up to `count - 1` distinct distractors, shuffled. */
+export function withAnswer<T>(
+  rng: Rng,
+  answer: T,
+  distractors: T[],
+  count = 3,
+  eq: (a: T, b: T) => boolean = Object.is,
+): T[] {
   const unique: T[] = [];
   for (const d of distractors) {
+    if (unique.length >= count - 1) break;
     if (!eq(d, answer) && !unique.some((u) => eq(u, d))) unique.push(d);
   }
   return rng.shuffle([answer, ...unique]);

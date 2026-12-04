@@ -89,9 +89,8 @@ export function generate(level: Level, seed: number): ScarfPuzzle {
     const unused = COLORS.filter((c) => c !== answer.color && !used.includes(c));
     distractors = [...rng.shuffle(used), ...rng.shuffle(unused)].map((color) => ({ color, wide: false }));
   }
-  const choices = withAnswer(rng, answer, distractors, sameStripe).slice(0, 3);
-  if (!choices.some((c) => sameStripe(c, answer))) choices[0] = answer;
-  return { mode, stripes, missing, choices: rng.shuffle(choices) };
+  const choices = withAnswer(rng, answer, distractors, 3, sameStripe);
+  return { mode, stripes, missing, choices };
 }
 
 function lcm(a: number, b: number): number {

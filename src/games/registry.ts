@@ -3,6 +3,7 @@ import { starPaths } from './star-paths';
 import { rainJars } from './rain-jars';
 import { scarfPatterns } from './scarf-patterns';
 import { thermometerHop } from './thermometer-hop';
+import { gardenRows } from './garden-rows';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -10,6 +11,7 @@ export const GAMES: GameDef[] = [
   rainJars,
   scarfPatterns,
   thermometerHop,
+  gardenRows,
 ];
 
 export function getGame(id: string): GameDef | undefined {
