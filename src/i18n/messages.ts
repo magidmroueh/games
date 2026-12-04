@@ -134,6 +134,20 @@ const en = {
         storm: 'Hot air, dark clouds and wind make storms.',
       } as Record<string, string>,
     },
+    water: {
+      prompt: 'Put each step in place',
+      landscape: 'A landscape with sea, mountain, tree and sky',
+      slot: (n: number) => `Empty spot ${n}`,
+      filled: (name: string) => `Spot: ${name}`,
+      simple: {
+        evaporation: 'Water rises', condensation: 'Clouds form', precipitation: 'Rain falls',
+        collection: 'Water gathers', groundwater: 'Soaks in', plants: 'Plants breathe out',
+      } as Record<string, string>,
+      named: {
+        evaporation: 'Evaporation', condensation: 'Condensation', precipitation: 'Precipitation',
+        collection: 'Collection', groundwater: 'Groundwater', plants: 'Plants',
+      } as Record<string, string>,
+    },
   },
 };
 

@@ -1,0 +1,69 @@
+import { useMemo, useState } from 'react';
+import type { GameProps } from '../types';
+import { fits, generate, SLOT_POS, type Step } from './generator';
+import { Landscape, StepIcon } from './art';
+import { Prompt } from '~/components/ui';
+import { Icon } from '~/components/icons';
+import { DragArea, Draggable, DropTarget } from '~/lib/useDrag';
+import { m } from '~/i18n/messages';
+import { cn } from '~/lib/utils';
+
+const t = m.play.water;
+
+export function Game({ level, seed, onSolved }: GameProps) {
+  const p = useMemo(() => generate(level, seed), [level, seed]);
+  const [placed, setPlaced] = useState<Step[]>([]);
+  const names = level === 1 ? t.simple : t.named;
+  const done = placed.length === p.slots.length;
+
+  const onDrop = (tile: string, slot: string) => {
+    if (!fits(tile as Step, slot as Step) || placed.includes(tile as Step)) return false;
+    const next = [...placed, tile as Step];
+    setPlaced(next);
+    if (next.length === p.slots.length) onSolved();
+    return true;
+  };
+
+  return (
+    <DragArea onDrop={onDrop} className="flex flex-1 flex-col items-center gap-3">
+      <Prompt icon={<Icon name="drag" />}>{t.prompt}</Prompt>
+      <div className={cn('relative aspect-[1/1.05] w-full max-w-[400px] overflow-hidden rounded-[var(--radius-md)]', done && 'qg-glow')}
+        role="group" aria-label={t.landscape}>
+        <Landscape glow={done} />
+        {p.slots.map((slot, i) => {
+          const pos = SLOT_POS[slot];
+          const isPlaced = placed.includes(slot);
+          return (
+            <div key={slot} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${pos.x}%`, top: `${pos.y}%` }}>
+              {isPlaced ? (
+                <div className="qg-fade-up flex flex-col items-center" aria-label={t.filled(names[slot] ?? slot)} role="img">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[var(--color-success-300)] bg-[var(--surface)] shadow-[var(--shadow-sm)]">
+                    <StepIcon step={slot} />
+                  </span>
+                  <span className="mt-0.5 whitespace-nowrap rounded-full bg-[var(--surface)]/85 px-1.5 text-[11px] font-semibold text-[var(--ink)]">
+                    {names[slot]}
+                  </span>
+                </div>
+              ) : (
+                <DropTarget id={slot} label={t.slot(i + 1)}
+                  className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-dashed border-[var(--ink-mute)] bg-[var(--surface)]/60"
+                  activeClassName="border-[var(--color-primary-500)] bg-[var(--color-primary-100)]">
+                  <span className="font-display text-[18px] font-bold text-[var(--ink-mute)]" aria-hidden="true">?</span>
+                </DropTarget>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <div className="grid w-full grid-cols-2 gap-2">
+        {p.tiles.filter((tile) => !placed.includes(tile)).map((tile) => (
+          <Draggable key={tile} id={tile} label={names[tile] ?? tile}
+            className="flex min-h-14 min-w-0 items-center gap-1.5 border border-[var(--hairline)] bg-[var(--surface)] px-2 py-1.5 text-left shadow-[var(--shadow-sm)]">
+            <StepIcon step={tile} className="h-7 w-7 shrink-0" />
+            <span className="min-w-0 break-words text-[13px] font-semibold leading-tight text-[var(--ink)]">{names[tile]}</span>
+          </Draggable>
+        ))}
+      </div>
+    </DragArea>
+  );
+}

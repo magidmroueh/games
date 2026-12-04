@@ -7,6 +7,7 @@ import { gardenRows } from './garden-rows';
 import { moonSlices } from './moon-slices';
 import { cloudScale } from './cloud-scale';
 import { forecastDetective } from './forecast-detective';
+import { waterJourney } from './water-journey';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -18,6 +19,7 @@ export const GAMES: GameDef[] = [
   moonSlices,
   cloudScale,
   forecastDetective,
+  waterJourney,
 ];
 
 export function getGame(id: string): GameDef | undefined {
