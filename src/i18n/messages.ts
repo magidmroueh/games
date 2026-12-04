@@ -57,6 +57,7 @@ const en = {
     'shadow-clock': { title: 'Shadow clock', blurb: 'Move the sun, watch the shadow' },
     'snowflake-maker': { title: 'Snowflake maker', blurb: 'Draw once, see six' },
     'paper-boat': { title: 'Paper boat', blurb: 'Plan the wind, sail home' },
+    'free-draw': { title: 'Free draw', blurb: 'Draw anything you like' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -243,6 +244,20 @@ const en = {
       boat: 'boat',
       flag: 'flag',
       pad: 'lily pad',
+    },
+    draw: {
+      prompt: 'Draw anything you like',
+      paper: 'Drawing paper. Draw with your finger.',
+      colour: (n: number) => `Colour ${n}`,
+      thin: 'Thin brush',
+      thick: 'Thick brush',
+      undo: 'Undo last line',
+      clear: 'Clear',
+      save: 'Save',
+      saved: 'Saved',
+      gallery: 'My drawings',
+      empty: 'Saved drawings appear here.',
+      drawing: (n: number) => `Drawing ${n}`,
     },
   },
 };
