@@ -108,10 +108,10 @@ export function GameShell({ game }: { game: GameDef }) {
       {done ? (
         <AllDoneCard onAgain={restart} />
       ) : (
-        <Card className="flex flex-col gap-4 p-3 sm:p-4">
+        <Card className={cn('flex flex-col gap-4', meta.freePlay ? 'p-2 sm:p-3' : 'p-3 sm:p-4')}>
           <section
             aria-label={title}
-            className="relative flex min-h-[360px] flex-col overflow-hidden rounded-[var(--radius-lg)] p-4"
+            className={cn('relative flex min-h-[360px] flex-col overflow-hidden rounded-[var(--radius-lg)]', meta.freePlay ? 'p-2' : 'p-4')}
             style={tintStyle(meta.tint)}
           >
             {session !== null && (
