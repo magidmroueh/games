@@ -12,6 +12,7 @@ import { floatOrSink } from './float-or-sink';
 import { colourMixer } from './colour-mixer';
 import { seedLab } from './seed-lab';
 import { shadowClock } from './shadow-clock';
+import { snowflakeMaker } from './snowflake-maker';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -28,6 +29,7 @@ export const GAMES: GameDef[] = [
   colourMixer,
   seedLab,
   shadowClock,
+  snowflakeMaker,
 ];
 
 export function getGame(id: string): GameDef | undefined {

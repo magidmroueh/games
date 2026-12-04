@@ -221,6 +221,16 @@ const en = {
       dial: (time: string) => `Shadow pointing to ${time}`,
       target: 'The shadow to match',
     },
+    snow: {
+      prompt: 'Draw, watch it repeat',
+      canvas: 'Snowflake drawing area. Draw with your finger.',
+      clear: 'Clear',
+      save: 'Save',
+      saved: 'Saved',
+      gallery: 'My snowflakes',
+      empty: 'Saved snowflakes appear here.',
+      flake: (n: number) => `Snowflake ${n}`,
+    },
   },
 };
 
