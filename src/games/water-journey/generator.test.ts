@@ -21,15 +21,12 @@ describe("water's journey", () => {
     });
   }
 
-  it('rounds vary: kinds, scenes and mirroring all change between seeds', () => {
+  it('rounds look different: scenes, mirroring and tile order change between seeds', () => {
     const looks = new Set<string>();
-    const kinds = new Set<string>();
     for (let seed = 0; seed < 60; seed++) {
       const p = generate(2, seed);
-      looks.add(`${p.theme}-${p.mirrored}-${p.kind}-${p.prefilled.join()}-${p.from ?? ''}`);
-      kinds.add(p.kind);
+      looks.add(`${p.theme}-${p.mirrored}-${p.tiles.join()}`);
     }
-    expect(kinds).toEqual(new Set(['place', 'gaps', 'next']));
     expect(looks.size).toBeGreaterThan(30);
   });
 

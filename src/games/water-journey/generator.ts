@@ -1,4 +1,4 @@
-import { createRng, withAnswer, type Level } from '~/lib/rng';
+import { createRng, type Level } from '~/lib/rng';
 
 export type Step = 'evaporation' | 'condensation' | 'precipitation' | 'collection' | 'groundwater' | 'plants';
 export type Theme = 'day' | 'evening' | 'snowy' | 'lake';
@@ -55,21 +55,9 @@ export function generate(level: Level, seed: number): WaterPuzzle {
   const slots = STEPS_BY_LEVEL[level];
   const theme = rng.pick<Theme>(['day', 'evening', 'snowy', 'lake']);
   const mirrored = rng.chance(0.5);
-  const kind = rng.pick<WaterKind>(['place', 'gaps', 'next']);
-
-  if (kind === 'next') {
-    const from = rng.pick(Object.keys(NEXT[level]) as Step[]);
-    const answer = NEXT[level][from]!;
-    const others = rng.shuffle(STEPS_BY_LEVEL[level === 1 ? 2 : level].filter((s) => s !== answer && s !== from));
-    return { kind, theme, mirrored, slots, prefilled: [], tiles: [], from, answer, choices: withAnswer(rng, answer, others) };
-  }
-
-  const prefillCount = kind === 'gaps' ? rng.int(1, slots.length - 2) : 0;
-  const prefilled = rng.shuffle(slots).slice(0, prefillCount);
-  let tiles = rng.shuffle(slots.filter((s) => !prefilled.includes(s)));
-  const open = slots.filter((s) => !prefilled.includes(s));
-  if (tiles.length > 1 && tiles.every((s, i) => s === open[i])) tiles = [...tiles.slice(1), tiles[0]!];
-  return { kind, theme, mirrored, slots, prefilled, tiles };
+  let tiles = rng.shuffle(slots);
+  if (tiles.every((s, i) => s === slots[i])) tiles = [...tiles.slice(1), tiles[0]!];
+  return { kind: 'place', theme, mirrored, slots, prefilled: [], tiles };
 }
 
 export const fits = (tile: Step, slot: Step) => tile === slot;

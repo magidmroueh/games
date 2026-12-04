@@ -40,21 +40,13 @@ export function generate(level: Level, seed: number): ScalePuzzle {
     const a = rng.int(1, 9);
     mystery = { items: 1, blocks: a };
     other = { items: 0, blocks: x + a };
-  } else if (rng.chance(0.5)) {
-    const k = rng.pick([2, 3]);
-    x = rng.int(2, k === 3 ? 7 : 9);
-    const a = rng.int(0, 6);
+  } else {
+    // Two or three of the same item, sometimes with a few blocks.
+    const k = rng.pick([2, 2, 3]);
+    x = rng.int(1, k === 3 ? 5 : 7);
+    const a = rng.chance(0.5) ? rng.int(1, 4) : 0;
     mystery = { items: k, blocks: a };
     other = { items: 0, blocks: k * x + a };
-  } else {
-    // Mystery items on both sides: 2 boxes + 1 = 1 box + 5.
-    const m1 = rng.pick([2, 3]);
-    const m2 = rng.int(1, m1 - 1);
-    x = rng.int(2, 8);
-    const a = rng.int(0, 6);
-    const b = (m1 - m2) * x + a;
-    mystery = { items: m1, blocks: a };
-    other = { items: m2, blocks: b };
   }
 
   const flip = rng.chance(0.5);
@@ -62,6 +54,6 @@ export function generate(level: Level, seed: number): ScalePuzzle {
   const right = flip ? mystery : other;
   const total = Math.max(weight(left, x), weight(right, x));
   const naive = total - Math.min(left.blocks, right.blocks);
-  const distractors = rng.shuffle([x + 1, x - 1, x + 2, x - 2, naive]).filter((v) => v > 0 && v <= 30);
+  const distractors = rng.shuffle([x + 1, x - 1, x + 2, x - 2, naive]).filter((v) => v > 0 && v <= 20);
   return { item, left, right, x, choices: withAnswer(rng, x, distractors) };
 }

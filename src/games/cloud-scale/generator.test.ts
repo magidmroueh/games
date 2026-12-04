@@ -12,23 +12,21 @@ describe('cloud scale', () => {
         expect(p.choices.filter((c) => balances(p, c))).toHaveLength(1);
         // With an empty "?" (weight 0) the scale tips: something to discover.
         expect(tilt(p, 0)).not.toBe(0);
-        for (const s of [p.left, p.right]) expect(s.blocks).toBeLessThanOrEqual(30);
+        for (const s of [p.left, p.right]) expect(s.blocks).toBeLessThanOrEqual(20);
+        expect(p.left.items === 0 || p.right.items === 0).toBe(true);
       }
     });
   }
 
-  it('rounds vary: items, sides, and both-sides puzzles at level 3', () => {
+  it('rounds vary: items and sides change', () => {
     const items = new Set<string>();
     const sides = new Set<string>();
-    let bothSides = 0;
     for (let seed = 0; seed < 200; seed++) {
       const p = generate(3, seed);
       items.add(p.item);
-      sides.add(p.left.items > p.right.items ? 'left' : 'right');
-      if (p.left.items > 0 && p.right.items > 0) bothSides++;
+      sides.add(p.left.items > 0 ? 'left' : 'right');
     }
     expect(items.size).toBe(4);
     expect(sides.size).toBe(2);
-    expect(bothSides).toBeGreaterThan(20);
   });
 });

@@ -241,7 +241,7 @@ export function DropTarget({
       aria-label={label}
       aria-disabled={!armed}
       className={cn(
-        'transition-[background-color,box-shadow] duration-300',
+        'cursor-pointer transition-[background-color,box-shadow] duration-300',
         (hovering || armed) && activeClassName,
         className,
       )}

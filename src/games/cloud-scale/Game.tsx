@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { GameProps } from '../types';
 import { balances, generate, tilt, type Item, type Side } from './generator';
-import { Block, CloudPan, MysteryItem, TenBar } from './art';
+import { Block, CloudPan, MysteryItem } from './art';
 import { ChoiceChip, Prompt } from '~/components/ui';
 import { Icon } from '~/components/icons';
 import { m } from '~/i18n/messages';
@@ -23,15 +23,12 @@ function PanLoad({ side, item, cx, floor, label, glow }: { side: Side; item: Ite
       parts.push(<MysteryItem key={`i${i}`} item={item} x={start + i * w} y={floor - 42} label={label} glow={glow} />);
     top -= 46;
   }
-  const tens = Math.floor(side.blocks / 10);
-  const ones = side.blocks % 10;
+  const ones = side.blocks;
   for (let i = 0; i < ones; i++) {
     const row = Math.floor(i / 5);
     const col = i % 5;
     parts.push(<Block key={`b${i}`} x={cx - 40 + col * 16} y={top - (row + 1) * 16} />);
   }
-  top -= Math.ceil(ones / 5) * 16;
-  for (let i = 0; i < tens; i++) parts.push(<TenBar key={`t${i}`} x={cx - 40} y={top - (i + 1) * 16} />);
   return <g>{parts}</g>;
 }
 
@@ -67,9 +64,6 @@ export function Game({ level, seed, onSolved }: GameProps) {
   const label = guess !== null ? String(guess) : '?';
   const state = diff === 0 ? t.level : diff > 0 ? t.leftDown : t.rightDown;
 
-  const side = (s: Side) =>
-    `${s.items ? `${s.items > 1 ? `${s.items} × ` : ''}${solved ? p.x : '?'}` : ''}${s.items && s.blocks ? ' + ' : ''}${s.blocks || (s.items ? '' : '0')}`;
-
   return (
     <div className="flex flex-1 flex-col items-center gap-4">
       <Prompt icon={<Icon name="scale" />}>{t.prompt(itemName)}</Prompt>
@@ -84,9 +78,6 @@ export function Game({ level, seed, onSolved }: GameProps) {
         <PanLoad side={p.left} item={p.item} cx={left.x} floor={left.y + DROP - 12} label={label} glow={solved} />
         <PanLoad side={p.right} item={p.item} cx={right.x} floor={right.y + DROP - 12} label={label} glow={solved} />
       </svg>
-      <p className="font-display text-[22px] font-bold tabular-nums text-[var(--ink)]" aria-hidden="true">
-        {side(p.left)} {diff === 0 ? '=' : diff > 0 ? '>' : '<'} {side(p.right)}
-      </p>
       <div className="flex flex-wrap justify-center gap-3" role="group" aria-label={t.prompt(itemName)}>
         {p.choices.map((c) => (
           <ChoiceChip key={c} onClick={() => choose(c)} className="min-w-20 tabular-nums"
