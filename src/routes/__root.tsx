@@ -6,7 +6,9 @@ import { themeInitScript } from '~/lib/theme';
 
 /** Offline support: register the generated service worker (production only). */
 const swRegisterScript = import.meta.env.PROD
-  ? "if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})}"
+  ? "if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})}" +
+    // A page from an older deploy can ask for code that is gone: reload once to get the new version.
+    "window.addEventListener('vite:preloadError',function(e){try{var t=+sessionStorage.getItem('qg-reload')||0;if(Date.now()-t>10000){sessionStorage.setItem('qg-reload',String(Date.now()));e.preventDefault();location.reload()}}catch(x){}});"
   : '';
 
 export const Route = createRootRoute({

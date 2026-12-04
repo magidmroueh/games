@@ -37,3 +37,6 @@ Where the brief was open to more than one reading, the calmest and simplest read
 
 ## Known limits
 - Drawing in Snowflake maker and Free draw needs a pointer (finger, pen or mouse); everything else can be played with a keyboard.
+
+## Updates never strand an open page
+After a deploy, a page or installed app that was already open could ask for code chunks that no longer exist (404), and the old service worker had just deleted its cache, so games failed to open. Now the service worker keeps the last 3 versions' caches, and a failed chunk load reloads the page once (guarded by sessionStorage) to pick up the new version.

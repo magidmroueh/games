@@ -28,7 +28,8 @@ for (const f of files.sort()) {
 const version = hash.digest('hex').slice(0, 12);
 
 const sw = `/* Quiet Games service worker. Generated at build time. */
-const CACHE = 'quiet-games-${version}';
+const CACHE = 'quiet-games-${Date.now()}-${version}';
+const KEEP = 3; // older open pages may still need their content-hashed chunks
 const PRECACHE = ${JSON.stringify(urls)};
 
 self.addEventListener('install', (event) => {
@@ -38,7 +39,11 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => {
+        const ours = keys.filter((k) => k.startsWith('quiet-games-')).sort().reverse();
+        const old = ours.slice(KEEP).concat(keys.filter((k) => !k.startsWith('quiet-games-')));
+        return Promise.all(old.map((k) => caches.delete(k)));
+      })
       .then(() => self.clients.claim()),
   );
 });
