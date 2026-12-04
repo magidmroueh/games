@@ -40,3 +40,6 @@ Where the brief was open to more than one reading, the calmest and simplest read
 
 ## Updates never strand an open page
 After a deploy, a page or installed app that was already open could ask for code chunks that no longer exist (404), and the old service worker had just deleted its cache, so games failed to open. Now the service worker keeps the last 3 versions' caches, and a failed chunk load reloads the page once (guarded by sessionStorage) to pick up the new version.
+
+## Free draw: stamps and full page
+Stamps (star, heart, flower, sun, cloud, fish) are original shapes, placed with one tap in the chosen colour; the brush-size toggle also sets stamp size, so there is no extra control. A stamp is stored as a one-point mark with a `stamp` field, so undo, save and the gallery work unchanged. Full page is a fixed overlay rather than the Fullscreen API, because iPhone Safari does not support that API; the paper re-measures itself, and Escape or the shrink button returns.

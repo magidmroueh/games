@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addPoint, addToGallery, GALLERY_MAX, H, W, type DrawStroke } from './generator';
+import { addPoint, addToGallery, GALLERY_MAX, H, makeStamp, stampScale, STAMPS, W, WIDTHS, type DrawStroke } from './generator';
 
 const empty: DrawStroke = { colour: '#3a82cc', width: 6, pts: [] };
 
@@ -19,5 +19,12 @@ describe('free draw', () => {
     for (let i = 0; i < 14; i++) g = addToGallery(g, [{ ...empty, pts: [1, 1, 50, 50] }], i);
     expect(g).toHaveLength(GALLERY_MAX);
     expect(g[0]!.id).toBe(13);
+  });
+
+  it('places stamps as one point on the paper', () => {
+    const st = makeStamp('star', '#e0605a', 6, W + 9, -4, 500);
+    expect(st).toEqual({ colour: '#e0605a', width: 6, pts: [W, 0], stamp: 'star' });
+    expect(STAMPS).toHaveLength(6);
+    expect(stampScale(WIDTHS[1])).toBeGreaterThan(stampScale(WIDTHS[0]));
   });
 });

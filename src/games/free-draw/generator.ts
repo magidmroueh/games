@@ -2,12 +2,16 @@
 export const COLOURS = ['#3a82cc', '#e0605a', '#f2a93e', '#4ab270', '#9a73c8', '#4d4940'] as const;
 export type DrawColour = (typeof COLOURS)[number];
 export const WIDTHS = [6, 16] as const;
+export const STAMPS = ['star', 'heart', 'flower', 'sun', 'cloud', 'fish'] as const;
+export type StampKind = (typeof STAMPS)[number];
 
 export interface DrawStroke {
   colour: DrawColour;
   width: number;
   /** Flat list x0,y0,x1,y1… in a 400×300 space. */
   pts: number[];
+  /** When set, this mark is a stamp centred on pts[0], pts[1]; width sets its size. */
+  stamp?: StampKind;
 }
 
 export interface SavedDrawing {
@@ -34,3 +38,13 @@ export function addToGallery(gallery: SavedDrawing[], strokes: DrawStroke[], id:
   if (!strokes.some((s) => s.pts.length > 0)) return gallery;
   return [{ id, strokes, h }, ...gallery].slice(0, GALLERY_MAX);
 }
+
+/** A stamp is one tap: a single centred point, kept on the paper. */
+export function makeStamp(stamp: StampKind, colour: DrawColour, width: number, x: number, y: number, maxH: number = H): DrawStroke {
+  const cx = Math.round(Math.max(0, Math.min(W, x)));
+  const cy = Math.round(Math.max(0, Math.min(maxH, y)));
+  return { colour, width, pts: [cx, cy], stamp };
+}
+
+/** Stamp size in drawing units: the thin brush gives small stamps, the thick brush big ones. */
+export const stampScale = (width: number) => (width >= WIDTHS[1] ? 2.4 : 1.5);

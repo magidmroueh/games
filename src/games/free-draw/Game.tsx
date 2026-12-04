@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../types';
-import { addPoint, addToGallery, COLOURS, H, W, WIDTHS, type DrawColour, type DrawStroke, type SavedDrawing } from './generator';
-import { Strokes } from './art';
+import {
+  addPoint, addToGallery, COLOURS, H, makeStamp, STAMPS, W, WIDTHS,
+  type DrawColour, type DrawStroke, type SavedDrawing, type StampKind,
+} from './generator';
+import { StampShape, Strokes } from './art';
 import { Icon } from '~/components/icons';
 import { readJson, writeJson } from '~/lib/storage';
 import { playSound } from '~/lib/sound';
@@ -13,12 +16,26 @@ const KEY = 'games-drawings-v1';
 const PAPER = '#fbf7f2';
 
 const iconBtn =
-  'flex h-14 min-w-14 flex-1 items-center justify-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--ink-soft)] shadow-[var(--shadow-sm)] disabled:opacity-40';
+  'flex h-14 min-w-14 flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-[var(--hairline)] bg-[var(--surface)] text-[var(--ink-soft)] shadow-[var(--shadow-sm)] disabled:opacity-40';
+const activeBtn = 'border-[var(--ink-soft)]';
+
+type Tool = 'brush' | 'stamp';
+
+function StampIcon({ kind, colour, size = 30 }: { kind: StampKind; colour: string; size?: number }) {
+  return (
+    <svg viewBox="-21 -21 42 42" width={size} height={size} aria-hidden="true">
+      <StampShape kind={kind} colour={colour} />
+    </svg>
+  );
+}
 
 export function Game(_props: GameProps) {
   const [strokes, setStrokes] = useState<DrawStroke[]>([]);
   const [colour, setColour] = useState<DrawColour>(COLOURS[0]);
   const [width, setWidth] = useState<number>(WIDTHS[0]);
+  const [tool, setTool] = useState<Tool>('brush');
+  const [stamp, setStamp] = useState<StampKind>('star');
+  const [full, setFull] = useState(false);
   const [gallery, setGallery] = useState<SavedDrawing[]>([]);
   const [justSaved, setJustSaved] = useState(false);
   const [paperH, setPaperH] = useState(H);
@@ -41,6 +58,19 @@ export function Game(_props: GameProps) {
     return () => ro.disconnect();
   }, []);
 
+  // Full page: cover the screen, stop the page behind from scrolling, Escape to leave.
+  useEffect(() => {
+    if (!full) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setFull(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [full]);
+
   const pos = (e: React.PointerEvent) => {
     const r = svgRef.current!.getBoundingClientRect();
     return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * paperH] as const;
@@ -62,55 +92,99 @@ export function Game(_props: GameProps) {
   return (
     <div className="flex flex-1 flex-col items-center gap-2">
       <h2 className="sr-only">{t.prompt}</h2>
-      <svg
-        ref={svgRef}
-        viewBox={`0 0 ${W} ${paperH}`}
-        preserveAspectRatio="none"
-        className="block h-[calc(100dvh-270px)] min-h-[320px] w-full touch-none select-none rounded-[var(--radius-md)] shadow-[var(--shadow-sm)]"
-        role="img"
-        aria-label={t.paper}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          drawing.current = true;
-          const [x, y] = pos(e);
-          setStrokes((s) => [...s, addPoint({ colour, width, pts: [] }, x, y, paperH)]);
-        }}
-        onPointerMove={(e) => {
-          if (!drawing.current) return;
-          const [x, y] = pos(e);
-          setStrokes((s) => [...s.slice(0, -1), addPoint(s[s.length - 1]!, x, y, paperH)]);
-        }}
-        onPointerUp={() => (drawing.current = false)}
-        onPointerCancel={() => (drawing.current = false)}
+      <div
+        className={cn(
+          'flex w-full flex-col gap-2',
+          full
+            ? 'fixed inset-0 z-50 bg-[var(--bg)] px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))]'
+            : 'h-[calc(100dvh-140px)] min-h-[480px]',
+        )}
       >
-        <rect width={W} height={paperH} fill={PAPER} />
-        <Strokes strokes={strokes} />
-      </svg>
-
-      <div className="flex w-full items-center justify-between gap-1" role="radiogroup" aria-label={t.colours}>
-        {COLOURS.map((c, i) => (
-          <button key={c} type="button" role="radio" aria-checked={colour === c} aria-label={t.colour(i + 1)} onClick={() => setColour(c)}
-            className={cn('flex h-14 min-w-0 flex-1 items-center justify-center rounded-full border-2 transition-transform',
-              colour === c ? 'border-[var(--ink-soft)]' : 'border-transparent')}>
-            <span className="h-9 w-9 rounded-full" style={{ background: c }} />
+        <div className="relative min-h-0 w-full flex-1">
+          <svg
+            ref={svgRef}
+            viewBox={`0 0 ${W} ${paperH}`}
+            preserveAspectRatio="none"
+            className="block h-full w-full touch-none select-none rounded-[var(--radius-md)] shadow-[var(--shadow-sm)]"
+            role="img"
+            aria-label={t.paper}
+            onPointerDown={(e) => {
+              const [x, y] = pos(e);
+              if (tool === 'stamp') {
+                setStrokes((s) => [...s, makeStamp(stamp, colour, width, x, y, paperH)]);
+                return;
+              }
+              e.currentTarget.setPointerCapture(e.pointerId);
+              drawing.current = true;
+              setStrokes((s) => [...s, addPoint({ colour, width, pts: [] }, x, y, paperH)]);
+            }}
+            onPointerMove={(e) => {
+              if (!drawing.current) return;
+              const [x, y] = pos(e);
+              setStrokes((s) => [...s.slice(0, -1), addPoint(s[s.length - 1]!, x, y, paperH)]);
+            }}
+            onPointerUp={() => (drawing.current = false)}
+            onPointerCancel={() => (drawing.current = false)}
+          >
+            <rect width={W} height={paperH} fill={PAPER} />
+            <Strokes strokes={strokes} />
+          </svg>
+          <button
+            type="button"
+            aria-label={full ? t.smallPage : t.fullPage}
+            aria-pressed={full}
+            onClick={() => setFull((f) => !f)}
+            className="absolute top-1 right-1 flex h-14 w-14 items-center justify-center rounded-full text-[var(--ink-mute)]"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)]/90 shadow-[var(--shadow-sm)]">
+              <Icon name={full ? 'shrink' : 'expand'} />
+            </span>
           </button>
-        ))}
-      </div>
+        </div>
 
-      <div className="flex w-full items-center gap-2">
-        <button type="button" aria-label={thick ? t.thin : t.thick} onClick={() => setWidth(thick ? WIDTHS[0] : WIDTHS[1])} className={iconBtn}>
-          <span className="rounded-full" style={{ width: width + 4, height: width + 4, background: colour }} />
-        </button>
-        <button type="button" aria-label={t.undo} onClick={() => setStrokes((s) => s.slice(0, -1))} disabled={!hasDrawing} className={iconBtn}>
-          <Icon name="undo" />
-        </button>
-        <button type="button" aria-label={t.clear} onClick={() => setStrokes([])} disabled={!hasDrawing} className={iconBtn}>
-          <Icon name="trash" />
-        </button>
-        <button type="button" aria-label={justSaved ? t.saved : t.save} onClick={save} disabled={!hasDrawing}
-          className={cn(iconBtn, 'border-transparent bg-[var(--color-primary-500)] text-[var(--ink-on-primary)]')}>
-          <Icon name={justSaved ? 'check' : 'save'} />
-        </button>
+        <div className="flex w-full items-center justify-between gap-1" role="radiogroup" aria-label={t.colours}>
+          {COLOURS.map((c, i) => (
+            <button key={c} type="button" role="radio" aria-checked={colour === c} aria-label={t.colour(i + 1)} onClick={() => setColour(c)}
+              className={cn('flex h-14 min-w-0 flex-1 items-center justify-center rounded-full border-2 transition-transform',
+                colour === c ? 'border-[var(--ink-soft)]' : 'border-transparent')}>
+              <span className="h-9 w-9 rounded-full" style={{ background: c }} />
+            </button>
+          ))}
+        </div>
+
+        {tool === 'stamp' && (
+          <div className="flex w-full items-center justify-between gap-1" role="radiogroup" aria-label={t.stamps}>
+            {STAMPS.map((k) => (
+              <button key={k} type="button" role="radio" aria-checked={stamp === k} aria-label={t.stamp[k]} onClick={() => setStamp(k)}
+                className={cn('flex h-14 min-w-0 flex-1 items-center justify-center rounded-full border-2',
+                  stamp === k ? 'border-[var(--ink-soft)] bg-[var(--surface)]' : 'border-transparent')}>
+                <StampIcon kind={k} colour={colour} />
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="flex w-full items-center gap-1.5">
+          <button type="button" aria-label={tool === 'brush' ? (thick ? t.thin : t.thick) : t.brush} aria-pressed={tool === 'brush'}
+            onClick={() => (tool === 'brush' ? setWidth(thick ? WIDTHS[0] : WIDTHS[1]) : setTool('brush'))}
+            className={cn(iconBtn, tool === 'brush' && activeBtn)}>
+            <span className="rounded-full" style={{ width: width + 4, height: width + 4, background: colour }} />
+          </button>
+          <button type="button" aria-label={t.stamps} aria-pressed={tool === 'stamp'} onClick={() => setTool('stamp')}
+            className={cn(iconBtn, tool === 'stamp' && activeBtn)}>
+            <StampIcon kind={stamp} colour={colour} size={26} />
+          </button>
+          <button type="button" aria-label={t.undo} onClick={() => setStrokes((s) => s.slice(0, -1))} disabled={!hasDrawing} className={iconBtn}>
+            <Icon name="undo" />
+          </button>
+          <button type="button" aria-label={t.clear} onClick={() => setStrokes([])} disabled={!hasDrawing} className={iconBtn}>
+            <Icon name="trash" />
+          </button>
+          <button type="button" aria-label={justSaved ? t.saved : t.save} onClick={save} disabled={!hasDrawing}
+            className={cn(iconBtn, 'border-transparent bg-[var(--color-primary-500)] text-[var(--ink-on-primary)]')}>
+            <Icon name={justSaved ? 'check' : 'save'} />
+          </button>
+        </div>
       </div>
 
       <section className="mt-3 w-full" aria-label={t.gallery}>
