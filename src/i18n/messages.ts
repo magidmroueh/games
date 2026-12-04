@@ -77,6 +77,14 @@ const en = {
       pour: (from: number, to: number) => `Pour jar ${from} into jar ${to}`,
       jar: (n: number, amount: number, cap: number) => `Jar ${n}: ${amount} of ${cap} cups`,
     },
+    scarf: {
+      prompt: 'Which stripe is missing?',
+      colors: { sky: 'blue', sun: 'yellow', plum: 'purple', leaf: 'green', coral: 'orange' } as Record<string, string>,
+      stripe: (color: string, wide: boolean, num?: number) =>
+        `${wide ? 'wide ' : ''}${color} stripe${num !== undefined ? ` with ${num}` : ''}`,
+      missing: 'missing stripe',
+      scarf: 'Striped scarf',
+    },
   },
 };
 
