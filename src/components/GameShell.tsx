@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { Card, Eyebrow, PillButton, Title } from './ui';
 import { Icon } from './icons';
 import { RestArt } from './art';
+import { GearButton, SettingsPanel } from './Settings';
 import { m } from '~/i18n/messages';
 import { useProgress } from '~/lib/useProgress';
 import { playSound } from '~/lib/sound';
@@ -52,6 +53,7 @@ export function GameShell({ game }: { game: GameDef }) {
   const [solved, setSolved] = useState(false);
   const [showNext, setShowNext] = useState(false);
   const [done, setDone] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const nextRef = useRef<HTMLButtonElement>(null);
 
   // Session number is client-only (localStorage), so the puzzle mounts after hydration.
@@ -99,7 +101,10 @@ export function GameShell({ game }: { game: GameDef }) {
           <Title className="truncate">{title}</Title>
         </div>
         {!meta.freePlay && <LevelDots level={level} />}
+        <GearButton open={settingsOpen} onToggle={() => setSettingsOpen((v) => !v)} />
       </header>
+
+      {settingsOpen && <SettingsPanel gameId={meta.id} />}
 
       {done ? (
         <AllDoneCard onAgain={restart} />

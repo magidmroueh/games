@@ -48,13 +48,13 @@ export function Game({ level, seed, onSolved }: GameProps) {
           <ChoiceChip key={i} onClick={() => choose(i)} aria-label={choiceLabel(c)}
             state={solved && i === p.answer ? 'correct' : tried.includes(i) ? 'tried' : 'idle'}
             disabled={solved && i !== p.answer}
-            className={c.kind === 'frac' ? 'min-h-20 min-w-16' : 'min-w-24 text-[18px]'}>
+            className={c.kind === 'frac' ? 'min-h-20 min-w-16' : c.kind === 'side' ? 'px-3 text-[17px]' : 'min-w-24 text-[18px]'}>
             {c.kind === 'frac' ? (
               <FracText frac={c.frac} />
             ) : c.kind === 'side' ? (
               <>
                 {c.side === 'left' && <Icon name="arrowLeft" />}
-                <span>{c.side === 'same' ? '=' : choiceLabel(c).split(' ')[0]}</span>
+                <span>{c.side === 'same' ? t.same : choiceLabel(c).split(' ')[0]}</span>
                 {c.side === 'right' && <Icon name="arrowRight" />}
               </>
             ) : (

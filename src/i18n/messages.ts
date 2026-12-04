@@ -28,8 +28,7 @@ const en = {
   },
   settings: {
     title: 'Grown-up settings',
-    gearLabel: 'Settings for grown-ups. Press and hold for 2 seconds.',
-    holdHint: 'Hold to open',
+    gearLabel: 'Settings for grown-ups',
     close: 'Close settings',
     theme: 'Theme',
     themeSystem: 'System',
@@ -39,6 +38,7 @@ const en = {
     soundOn: 'On',
     soundOff: 'Off',
     levels: 'Level for each game',
+    level: 'Level',
     levelAges: ['Ages 5–6', 'Ages 7–8', 'Ages 9–10'] as string[],
     privacy: 'Nothing leaves this device. No accounts, no tracking.',
   },
@@ -105,8 +105,15 @@ const en = {
       equivalent: 'Find the same amount',
       words: { whole: 'Whole', half: 'Half', quarter: 'Quarter' } as Record<string, string>,
       sides: { left: 'Left moon', same: 'The same', right: 'Right moon' } as Record<string, string>,
+      same: 'Same',
       frac: (n: number, d: number) => `${n} out of ${d}`,
       moon: (n: number, d: number) => `Moon with ${n} of ${d} slices lit`,
+    },
+    scale: {
+      prompt: 'How heavy is the box?',
+      scale: (boxes: number, extra: number, right: number) =>
+        `Balanced scale: ${boxes} mystery ${boxes > 1 ? 'boxes' : 'box'}${extra ? ` and ${extra} blocks` : ''} on the left, ${right} blocks on the right`,
+      blocks: (n: number) => `${n} ${n === 1 ? 'block' : 'blocks'}`,
     },
   },
 };

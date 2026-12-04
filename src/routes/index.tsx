@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Eyebrow } from '~/components/ui';
-import { LongPressGear, SettingsPanel } from '~/components/Settings';
+import { GearButton, SettingsPanel } from '~/components/Settings';
 import { GAMES } from '~/games/registry';
 import { tintStyle, type Category, type GameDef } from '~/games/types';
 import { m } from '~/i18n/messages';
@@ -19,10 +19,10 @@ function Home() {
           <h1 className="font-display text-[28px] font-bold tracking-[-0.005em] text-[var(--ink)]">{m.app.name}</h1>
           <p className="text-[14px] text-[var(--ink-soft)]">{m.app.tagline}</p>
         </div>
-        <LongPressGear onOpen={() => setSettingsOpen(true)} />
+        <GearButton open={settingsOpen} onToggle={() => setSettingsOpen((v) => !v)} />
       </header>
 
-      {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}
+      {settingsOpen && <SettingsPanel />}
 
       {CATEGORIES.map((cat) => {
         const games = GAMES.filter((g) => g.meta.category === cat);
