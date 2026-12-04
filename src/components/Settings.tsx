@@ -4,9 +4,8 @@ import { Icon } from './icons';
 import { m } from '~/i18n/messages';
 import { useProgress } from '~/lib/useProgress';
 import { useThemePreference, type ThemePreference } from '~/lib/theme';
-import { LEVELS } from '~/lib/rng';
+import { LEVELS, type Level } from '~/lib/rng';
 import { cn } from '~/lib/utils';
-import { GAMES } from '~/games/registry';
 
 /** Small gear for grown-ups. A normal tap opens settings. */
 export function GearButton({ open, onToggle }: { open: boolean; onToggle: () => void }) {
@@ -59,12 +58,10 @@ function Segmented<T extends string | number>({
   );
 }
 
-export function SettingsPanel({ gameId }: { gameId?: string }) {
-  const { state, levelFor, setLevel, setSound } = useProgress();
+export function SettingsPanel() {
+  const { state, level, setLevel, setSound } = useProgress();
   const { preference, setPreference } = useThemePreference();
   const ref = useRef<HTMLDivElement>(null);
-  // On a game screen show just that game's level; free-play games have none.
-  const levelGames = GAMES.filter((g) => !g.meta.freePlay && (!gameId || g.meta.id === gameId));
   useEffect(() => {
     ref.current?.focus();
   }, []);
@@ -104,22 +101,15 @@ export function SettingsPanel({ gameId }: { gameId?: string }) {
         />
       </div>
 
-      {levelGames.length > 0 && (
-        <div className="flex flex-col gap-3">
-          <Eyebrow>{gameId ? m.settings.level : m.settings.levels}</Eyebrow>
-          {levelGames.map((g) => (
-            <div key={g.meta.id} className="flex flex-col gap-1.5">
-              {!gameId && <span className="text-[14px] font-medium text-[var(--ink-soft)]">{m.games[g.meta.id]?.title}</span>}
-              <Segmented<number>
-                label={m.games[g.meta.id]?.title ?? g.meta.id}
-                value={levelFor(g.meta.id)}
-                onChange={(v) => setLevel(g.meta.id, v as 1 | 2 | 3)}
-                options={LEVELS.map((l) => ({ value: l, label: m.settings.levelAges[l - 1] ?? String(l) }))}
-              />
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="flex flex-col gap-2">
+        <Eyebrow>{m.settings.age}</Eyebrow>
+        <Segmented<number>
+          label={m.settings.age}
+          value={level}
+          onChange={(v) => setLevel(v as Level)}
+          options={LEVELS.map((l) => ({ value: l, label: m.settings.levelAges[l - 1] ?? String(l) }))}
+        />
+      </div>
 
       <p className="text-[13px] text-[var(--ink-mute)]">{m.settings.privacy}</p>
     </Card>

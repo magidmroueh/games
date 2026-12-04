@@ -7,14 +7,15 @@ import type { Level } from './rng';
  * anywhere. Deliberately no scores, streaks or counts of correct answers.
  */
 export interface ProgressState {
-  levels: Record<string, Level>;
+  /** One age level for every game. */
+  level: Level;
   sound: boolean;
   /** Bumped at the start of every session so puzzles feel fresh. */
   sessions: Record<string, number>;
 }
 
 const KEY = 'games-progress-v1';
-const DEFAULT: ProgressState = { levels: {}, sound: false, sessions: {} };
+const DEFAULT: ProgressState = { level: 1, sound: false, sessions: {} };
 
 let state: ProgressState | null = null;
 const listeners = new Set<() => void>();
@@ -23,7 +24,7 @@ function load(): ProgressState {
   if (state) return state;
   const raw = readJson<Partial<ProgressState>>(KEY, {});
   state = {
-    levels: raw.levels ?? {},
+    level: raw.level === 2 || raw.level === 3 ? raw.level : 1,
     sound: raw.sound === true,
     sessions: raw.sessions ?? {},
   };
@@ -47,19 +48,14 @@ export function getProgress(): ProgressState {
 
 export function useProgress() {
   const s = useSyncExternalStore(subscribe, load, () => DEFAULT);
-  const levelFor = useCallback((gameId: string): Level => s.levels[gameId] ?? 1, [s]);
-  const setLevel = useCallback(
-    (gameId: string, level: Level) =>
-      set((p) => ({ ...p, levels: { ...p.levels, [gameId]: level } })),
-    [],
-  );
+  const setLevel = useCallback((level: Level) => set((p) => ({ ...p, level })), []);
   const setSound = useCallback((sound: boolean) => set((p) => ({ ...p, sound })), []);
   const nextSession = useCallback((gameId: string): number => {
     const n = (load().sessions[gameId] ?? 0) + 1;
     set((p) => ({ ...p, sessions: { ...p.sessions, [gameId]: n } }));
     return n;
   }, []);
-  return { state: s, levelFor, setLevel, setSound, nextSession };
+  return { state: s, level: s.level, setLevel, setSound, nextSession };
 }
 
 /** For tests. */

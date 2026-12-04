@@ -46,8 +46,7 @@ export function LevelDots({ level }: { level: Level }) {
 export function GameShell({ game }: { game: GameDef }) {
   const { meta, Component } = game;
   const title = m.games[meta.id]?.title ?? meta.id;
-  const { levelFor, nextSession } = useProgress();
-  const level = levelFor(meta.id);
+  const { level, nextSession } = useProgress();
   const [session, setSession] = useState<number | null>(null);
   const [index, setIndex] = useState(0);
   const [solved, setSolved] = useState(false);
@@ -104,7 +103,7 @@ export function GameShell({ game }: { game: GameDef }) {
         <GearButton open={settingsOpen} onToggle={() => setSettingsOpen((v) => !v)} />
       </header>
 
-      {settingsOpen && <SettingsPanel gameId={meta.id} />}
+      {settingsOpen && <SettingsPanel />}
 
       {done ? (
         <AllDoneCard onAgain={restart} />
