@@ -13,6 +13,7 @@ import { colourMixer } from './colour-mixer';
 import { seedLab } from './seed-lab';
 import { shadowClock } from './shadow-clock';
 import { snowflakeMaker } from './snowflake-maker';
+import { paperBoat } from './paper-boat';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -30,6 +31,7 @@ export const GAMES: GameDef[] = [
   seedLab,
   shadowClock,
   snowflakeMaker,
+  paperBoat,
 ];
 
 export function getGame(id: string): GameDef | undefined {

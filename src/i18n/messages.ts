@@ -231,6 +231,19 @@ const en = {
       empty: 'Saved snowflakes appear here.',
       flake: (n: number) => `Snowflake ${n}`,
     },
+    boat: {
+      prompt: 'Plan the wind, then go',
+      pond: (size: number) => `Pond, ${size} by ${size} squares`,
+      dirs: { up: 'Wind up', down: 'Wind down', left: 'Wind left', right: 'Wind right' } as Record<string, string>,
+      repeat: 'Repeat everything so far',
+      undo: 'Remove last',
+      go: 'Go',
+      plan: 'Your plan',
+      cell: (what: string) => what,
+      boat: 'boat',
+      flag: 'flag',
+      pad: 'lily pad',
+    },
   },
 };
 
