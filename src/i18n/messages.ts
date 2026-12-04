@@ -98,6 +98,16 @@ const en = {
       split: 'How many in all?',
       garden: (rows: number, cols: number) => `${rows} rows of ${cols} sprouts`,
     },
+    moon: {
+      name: 'How much is lit?',
+      fraction: 'Which fraction is lit?',
+      compare: 'Which has more light?',
+      equivalent: 'Find the same amount',
+      words: { whole: 'Whole', half: 'Half', quarter: 'Quarter' } as Record<string, string>,
+      sides: { left: 'Left moon', same: 'The same', right: 'Right moon' } as Record<string, string>,
+      frac: (n: number, d: number) => `${n} out of ${d}`,
+      moon: (n: number, d: number) => `Moon with ${n} of ${d} slices lit`,
+    },
   },
 };
 
