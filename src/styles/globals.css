@@ -1,0 +1,92 @@
+@import '@fontsource/quicksand/latin-500.css';
+@import '@fontsource/quicksand/latin-600.css';
+@import '@fontsource/quicksand/latin-700.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import './tokens-light.css';
+@import './tokens-dark.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Quicksand', system-ui, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(120% 90% at 88% 8%, #ffe6bf 0%, transparent 55%),
+    radial-gradient(95% 100% at 6% 90%, #d9eafe 0%, transparent 60%),
+    linear-gradient(160deg, #fbf1e1 0%, #f2e2f0 50%, #ddeef7 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overscroll-behavior-y: none;
+}
+
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(120% 90% at 88% 8%, #2a2240 0%, transparent 55%),
+    radial-gradient(95% 100% at 6% 90%, #102036 0%, transparent 60%),
+    linear-gradient(160deg, #1b1c2a 0%, #232536 50%, #1b1c2a 100%);
+  background-attachment: fixed;
+}
+
+button,
+[role='button'],
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Drag surfaces must not scroll the page while a child is being dragged. */
+.touch-none {
+  touch-action: none;
+}
+
+/* ---- Calm motion helpers ---- */
+@keyframes qg-glow {
+  0% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.06); filter: brightness(1.08); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+@keyframes qg-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes qg-twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+.qg-glow { animation: qg-glow 600ms ease-in-out 1; }
+.qg-fade-up { animation: qg-fade-up 600ms ease-out both; }
+.qg-twinkle { animation: qg-twinkle 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
