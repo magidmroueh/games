@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../types';
 import {
-  addPoint, addToGallery, COLOURS, H, makeStamp, STAMPS, W, WIDTHS,
+  addPoint, addToGallery, COLOURS, ERASER, eraserWidth, H, makeStamp, STAMPS, W, WIDTHS,
   type DrawColour, type DrawStroke, type SavedDrawing, type StampKind,
 } from './generator';
 import { StampShape, Strokes } from './art';
@@ -19,7 +19,7 @@ const iconBtn =
   'flex h-14 min-w-14 flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-[var(--hairline)] bg-[var(--surface)] text-[var(--ink-soft)] shadow-[var(--shadow-sm)] disabled:opacity-40';
 const activeBtn = 'border-[var(--ink-soft)]';
 
-type Tool = 'brush' | 'stamp';
+type Tool = 'brush' | 'eraser' | 'stamp';
 
 function StampIcon({ kind, colour, size = 30 }: { kind: StampKind; colour: string; size?: number }) {
   return (
@@ -36,6 +36,8 @@ export function Game(_props: GameProps) {
   const [tool, setTool] = useState<Tool>('brush');
   const [stamp, setStamp] = useState<StampKind>('star');
   const [full, setFull] = useState(false);
+  /** The page as it was before Clear, so Undo can bring it back. */
+  const [cleared, setCleared] = useState<DrawStroke[] | null>(null);
   const [gallery, setGallery] = useState<SavedDrawing[]>([]);
   const [justSaved, setJustSaved] = useState(false);
   const [paperH, setPaperH] = useState(H);
@@ -84,10 +86,23 @@ export function Game(_props: GameProps) {
     writeJson(KEY, next);
     playSound('correct');
     setStrokes([]);
+    setCleared(null);
     setJustSaved(true);
     window.setTimeout(() => setJustSaved(false), 1500);
   };
   const thick = width === WIDTHS[1];
+  const clear = () => {
+    setCleared(strokes);
+    setStrokes([]);
+  };
+  const undo = () => {
+    if (strokes.length === 0 && cleared) {
+      setStrokes(cleared);
+      setCleared(null);
+    } else setStrokes((s) => s.slice(0, -1));
+  };
+  /** Tapping the active tool toggles thin/thick; tapping another tool selects it. */
+  const pickTool = (next: Tool) => (tool === next ? setWidth(thick ? WIDTHS[0] : WIDTHS[1]) : setTool(next));
 
   return (
     <div className="flex flex-1 flex-col items-center gap-2">
@@ -116,7 +131,8 @@ export function Game(_props: GameProps) {
               }
               e.currentTarget.setPointerCapture(e.pointerId);
               drawing.current = true;
-              setStrokes((s) => [...s, addPoint({ colour, width, pts: [] }, x, y, paperH)]);
+              const mark = tool === 'eraser' ? { colour: ERASER, width: eraserWidth(width), pts: [] } : { colour, width, pts: [] };
+              setStrokes((s) => [...s, addPoint(mark, x, y, paperH)]);
             }}
             onPointerMove={(e) => {
               if (!drawing.current) return;
@@ -129,6 +145,17 @@ export function Game(_props: GameProps) {
             <rect width={W} height={paperH} fill={PAPER} />
             <Strokes strokes={strokes} />
           </svg>
+          <button
+            type="button"
+            aria-label={t.clear}
+            onClick={clear}
+            disabled={!hasDrawing}
+            className="absolute top-1 left-1 flex h-14 w-14 items-center justify-center rounded-full text-[var(--ink-mute)] disabled:opacity-0"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)]/90 shadow-[var(--shadow-sm)]">
+              <Icon name="trash" />
+            </span>
+          </button>
           <button
             type="button"
             aria-label={full ? t.smallPage : t.fullPage}
@@ -166,19 +193,19 @@ export function Game(_props: GameProps) {
 
         <div className="flex w-full items-center gap-1.5">
           <button type="button" aria-label={tool === 'brush' ? (thick ? t.thin : t.thick) : t.brush} aria-pressed={tool === 'brush'}
-            onClick={() => (tool === 'brush' ? setWidth(thick ? WIDTHS[0] : WIDTHS[1]) : setTool('brush'))}
-            className={cn(iconBtn, tool === 'brush' && activeBtn)}>
+            onClick={() => pickTool('brush')} className={cn(iconBtn, tool === 'brush' && activeBtn)}>
             <span className="rounded-full" style={{ width: width + 4, height: width + 4, background: colour }} />
           </button>
-          <button type="button" aria-label={t.stamps} aria-pressed={tool === 'stamp'} onClick={() => setTool('stamp')}
+          <button type="button" aria-label={t.eraser} aria-pressed={tool === 'eraser'} onClick={() => pickTool('eraser')}
+            className={cn(iconBtn, tool === 'eraser' && activeBtn)}>
+            <Icon name="eraser" className={thick ? 'h-7 w-7' : 'h-5 w-5'} />
+          </button>
+          <button type="button" aria-label={t.stamps} aria-pressed={tool === 'stamp'} onClick={() => pickTool('stamp')}
             className={cn(iconBtn, tool === 'stamp' && activeBtn)}>
-            <StampIcon kind={stamp} colour={colour} size={26} />
+            <StampIcon kind={stamp} colour={colour} size={thick ? 30 : 22} />
           </button>
-          <button type="button" aria-label={t.undo} onClick={() => setStrokes((s) => s.slice(0, -1))} disabled={!hasDrawing} className={iconBtn}>
+          <button type="button" aria-label={t.undo} onClick={undo} disabled={!hasDrawing && !cleared} className={iconBtn}>
             <Icon name="undo" />
-          </button>
-          <button type="button" aria-label={t.clear} onClick={() => setStrokes([])} disabled={!hasDrawing} className={iconBtn}>
-            <Icon name="trash" />
           </button>
           <button type="button" aria-label={justSaved ? t.saved : t.save} onClick={save} disabled={!hasDrawing}
             className={cn(iconBtn, 'border-transparent bg-[var(--color-primary-500)] text-[var(--ink-on-primary)]')}>

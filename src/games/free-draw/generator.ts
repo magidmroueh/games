@@ -1,12 +1,17 @@
 /** Free draw has no puzzles. These pure helpers keep drawings small and the gallery tidy. */
 export const COLOURS = ['#3a82cc', '#e0605a', '#f2a93e', '#4ab270', '#9a73c8', '#4d4940'] as const;
 export type DrawColour = (typeof COLOURS)[number];
+/** The eraser paints in the paper colour, so undo, saving and the gallery need nothing special. */
+export const ERASER = '#fbf7f2' as const;
+export type InkColour = DrawColour | typeof ERASER;
+/** Eraser lines are wider than brush lines of the same size setting. */
+export const eraserWidth = (width: number) => width * 3;
 export const WIDTHS = [6, 16] as const;
 export const STAMPS = ['star', 'heart', 'flower', 'sun', 'cloud', 'fish'] as const;
 export type StampKind = (typeof STAMPS)[number];
 
 export interface DrawStroke {
-  colour: DrawColour;
+  colour: InkColour;
   width: number;
   /** Flat list x0,y0,x1,y1… in a 400×300 space. */
   pts: number[];

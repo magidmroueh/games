@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addPoint, addToGallery, GALLERY_MAX, H, makeStamp, stampScale, STAMPS, W, WIDTHS, type DrawStroke } from './generator';
+import { addPoint, addToGallery, GALLERY_MAX, H, makeStamp, stampScale, STAMPS, W, WIDTHS, ERASER, eraserWidth, type DrawStroke } from './generator';
 
 const empty: DrawStroke = { colour: '#3a82cc', width: 6, pts: [] };
 
@@ -26,5 +26,11 @@ describe('free draw', () => {
     expect(st).toEqual({ colour: '#e0605a', width: 6, pts: [W, 0], stamp: 'star' });
     expect(STAMPS).toHaveLength(6);
     expect(stampScale(WIDTHS[1])).toBeGreaterThan(stampScale(WIDTHS[0]));
+  });
+
+  it('erases with wide paper-coloured lines', () => {
+    const e = addPoint({ colour: ERASER, width: eraserWidth(WIDTHS[0]), pts: [] }, 10, 10);
+    expect(e.colour).toBe('#fbf7f2');
+    expect(e.width).toBeGreaterThan(WIDTHS[1]);
   });
 });

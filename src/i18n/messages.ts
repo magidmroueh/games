@@ -253,6 +253,7 @@ const en = {
       thin: 'Thin brush',
       thick: 'Thick brush',
       brush: 'Brush',
+      eraser: 'Eraser',
       stamps: 'Stamps',
       stamp: { star: 'Star', heart: 'Heart', flower: 'Flower', sun: 'Sun', cloud: 'Cloud', fish: 'Fish' },
       fullPage: 'Full page',

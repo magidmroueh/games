@@ -43,3 +43,6 @@ After a deploy, a page or installed app that was already open could ask for code
 
 ## Free draw: stamps and full page
 Stamps (star, heart, flower, sun, cloud, fish) are original shapes, placed with one tap in the chosen colour; the brush-size toggle also sets stamp size, so there is no extra control. A stamp is stored as a one-point mark with a `stamp` field, so undo, save and the gallery work unchanged. Full page is a fixed overlay rather than the Fullscreen API, because iPhone Safari does not support that API; the paper re-measures itself, and Escape or the shrink button returns.
+
+## Free draw: eraser
+The eraser draws wide lines in the paper colour, so undo, saving and the gallery need nothing new. Tapping the active tool again (brush, eraser or stamp) switches thin/thick. To keep every button at least 56 px on a phone, Clear moved to the paper's top-left corner, and Undo restores a cleared page, so an accidental clear is never a loss.
