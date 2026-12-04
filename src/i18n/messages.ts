@@ -248,6 +248,7 @@ const en = {
     draw: {
       prompt: 'Draw anything you like',
       paper: 'Drawing paper. Draw with your finger.',
+      colours: 'Colours',
       colour: (n: number) => `Colour ${n}`,
       thin: 'Thin brush',
       thick: 'Thick brush',

@@ -1,0 +1,39 @@
+# Decisions
+
+Where the brief was open to more than one reading, the calmest and simplest reading was chosen. Changes requested during the build are noted too.
+
+## Platform
+- **Static site, no server.** TanStack Start prerenders `/` and every `/play/<id>` page to HTML at build time. Vercel serves the static files (`dist/client`) with clean URLs, so every game URL loads directly with a 200.
+- **Deploys** go from the GitHub branch to the Vercel project `games` (team "Personal"). The `weather` project is untouched. DNS for magidmroueh.com is on Vercel, so `games.magidmroueh.com` needed no manual record.
+- **Fonts are self-hosted** (`@fontsource`, Latin subset only) instead of Google Fonts, so the app works fully offline.
+- **Offline:** `scripts/postbuild.mjs` generates `sw.js`, which precaches every built file. Pages use network-first (fresh builds win), with the cache as fallback. Assets are cache-first (they are content-hashed).
+- **Design tokens** were copied directly from the weather repo (`tokens-light.css`, `tokens-dark.css`), as the brief allowed.
+
+## Settings
+- **One age level for all games** (requested). It is stored once and applies everywhere; level dots on each game show it.
+- **The gear opens with a normal tap** (requested; the 2-second long-press was not user friendly). It is on the home screen and on every game screen.
+- Theme is stored under `games-theme` and follows the system by default. An inline head script sets it before first paint.
+
+## Calm rules, as implemented
+- A wrong choice softly fades to 40% and is disabled, so the child picks another. There is no red, no shake and no sound.
+- A wrong drag glides back. A wrong drop on the scale tips it briefly, then lifts off. A boat that bumps drifts back to the start with its plan kept.
+- A correct answer plays one 600 ms glow. The next arrow appears ~650 ms later and takes focus.
+- No progress counter inside a session (to avoid anything that reads like a score). After 5 puzzles: "All done for now".
+- Sounds are generated tones (Web Audio), off by default.
+
+## Per game
+- **Rain jars L1:** one drop per tap (add or pour one out) toward a marked line. **L2/L3:** fill, empty and pour, checked by breadth-first search (L2: 2–3 moves, L3: 4–8 moves).
+- **Scarf patterns:** answers are checked by an independent period finder, so no visible pattern allows two answers.
+- **Garden rows L2:** each tap plants a whole row; a running count (5, 10, 15) supports skip counting. **L3:** the split is fixed at 5 columns (e.g. 3 × 7 = 3 × 5 + 3 × 2).
+- **Cloud scale:** simplified after feedback. One format: mystery items (box, pumpkin, kitten or snowman) on one side and blocks on the other. The scale starts tipped (an empty "?" weighs nothing) and levels only at the right answer.
+- **Forecast detective:** scenarios come from `offlineSource`. `cluesFromObservation({ tempC, windKph, cloudCover, precipitationChance, visibilityKm })` is the hook for real forecast data; pass a custom `ScenarioSource` to `generate`.
+- **Water's journey:** simplified after feedback. One format (place each step), with variety from four themed, optionally mirrored landscapes and a shuffled tray.
+- **Float or sink:** any prediction is fine. The drop shows what happens: "Just like you guessed" or "Now you know!". In L3 the puzzle is only finished when the shape floats.
+- **Seed lab:** each round uses a plant with different needs (sunflower, cactus, bluebell); only its favourite conditions bloom within 5 days. L3 only lets the days run once the pots form a fair test.
+- **Shadow clock:** the dial is a real sundial, so the shadow points away from the sun. L1 is matched by picture (±1 hour), L2 is set to a whole or half hour, and L3 picks the shadow from three small dials.
+- **Snowflake maker / Free draw:** free play, no "All done" card. Galleries keep 12; the oldest drifts away when a 13th is saved.
+- **Paper boat:** the L3 "repeat" tile repeats everything before it once (a tiny loop).
+- **Free draw** was added as a 16th game on request.
+
+## Known limits
+- Drawing in Snowflake maker and Free draw needs a pointer (finger, pen or mouse); everything else can be played with a keyboard.

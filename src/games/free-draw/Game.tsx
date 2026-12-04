@@ -70,7 +70,7 @@ export function Game(_props: GameProps) {
         <Strokes strokes={strokes} />
       </svg>
 
-      <div className="flex w-full flex-wrap items-center justify-center gap-2" role="radiogroup" aria-label="Colours">
+      <div className="flex w-full flex-wrap items-center justify-center gap-2" role="radiogroup" aria-label={t.colours}>
         {COLOURS.map((c, i) => (
           <button key={c} type="button" role="radio" aria-checked={colour === c} aria-label={t.colour(i + 1)} onClick={() => setColour(c)}
             className={cn('flex h-14 w-14 items-center justify-center rounded-full border-2 transition-transform',
