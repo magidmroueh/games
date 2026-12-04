@@ -11,6 +11,7 @@ import { waterJourney } from './water-journey';
 import { floatOrSink } from './float-or-sink';
 import { colourMixer } from './colour-mixer';
 import { seedLab } from './seed-lab';
+import { shadowClock } from './shadow-clock';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -26,6 +27,7 @@ export const GAMES: GameDef[] = [
   floatOrSink,
   colourMixer,
   seedLab,
+  shadowClock,
 ];
 
 export function getGame(id: string): GameDef | undefined {

@@ -212,6 +212,15 @@ const en = {
         bluebell: 'Bluebells like shade and lots of water.',
       } as Record<string, string>,
     },
+    shadow: {
+      match: 'Match this shadow',
+      set: (time: string) => `Make it ${time}`,
+      predict: (time: string) => `Shadow at ${time}?`,
+      sun: 'Sun. Drag across the sky.',
+      time: (time: string) => `${time}`,
+      dial: (time: string) => `Shadow pointing to ${time}`,
+      target: 'The shadow to match',
+    },
   },
 };
 
