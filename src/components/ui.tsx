@@ -25,9 +25,9 @@ export function Eyebrow({ className, ...rest }: HTMLAttributes<HTMLParagraphElem
   );
 }
 
-export function Title({ className, ...rest }: HTMLAttributes<HTMLHeadingElement>) {
+export function Title({ className, as: Tag = 'h1', ...rest }: HTMLAttributes<HTMLHeadingElement> & { as?: 'h1' | 'h2' }) {
   return (
-    <h1
+    <Tag
       className={cn('font-display text-[22px] font-semibold text-[var(--ink)] sm:text-[24px]', className)}
       {...rest}
     />

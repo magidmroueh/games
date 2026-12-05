@@ -60,6 +60,12 @@ export function GameShell({ game }: { game: GameDef }) {
     setSession(nextSession(meta.id));
   }, [meta.id, nextSession]);
 
+  // A new age level mounts a fresh puzzle: forget that the old one was solved.
+  useEffect(() => {
+    setSolved(false);
+    setShowNext(false);
+  }, [level]);
+
   useEffect(() => {
     if (!solved) return;
     const t = window.setTimeout(() => setShowNext(true), NEXT_DELAY_MS);
@@ -159,7 +165,7 @@ function AllDoneCard({ onAgain }: { onAgain: () => void }) {
   return (
     <Card className="qg-fade-up flex flex-col items-center gap-4 py-8 text-center">
       <RestArt className="h-36 w-36" />
-      <Title>{m.common.allDone}</Title>
+      <Title as="h2">{m.common.allDone}</Title>
       <p className="text-[15px] text-[var(--ink-soft)]">{m.common.allDoneSub}</p>
       <div className="flex flex-wrap justify-center gap-3 pt-2">
         <Link

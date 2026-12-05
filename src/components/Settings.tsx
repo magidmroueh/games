@@ -67,9 +67,9 @@ export function SettingsPanel() {
   }, []);
 
   return (
-    <Card className="qg-fade-up flex flex-col gap-5 outline-none" ref={ref} tabIndex={-1} aria-labelledby="settings-title">
+    <Card className="qg-fade-up flex flex-col gap-5 outline-none" ref={ref} tabIndex={-1} role="region" aria-labelledby="settings-title">
       <div className="flex items-center justify-between">
-        <Title id="settings-title" className="text-[22px]">
+        <Title as="h2" id="settings-title" className="text-[22px]">
           {m.settings.title}
         </Title>
       </div>

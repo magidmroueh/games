@@ -85,7 +85,7 @@ export function Game(_props: GameProps) {
       <Prompt icon={<Icon name="drop" />}>{t.prompt}</Prompt>
 
       {askSound && (
-        <Card className="qg-fade-up flex w-full flex-col items-center gap-3 p-4 text-center" role="dialog" aria-label={t.askSound}>
+        <Card className="qg-fade-up flex w-full flex-col items-center gap-3 p-4 text-center" role="group" aria-label={t.askSound}>
           <p className="font-display text-[18px] font-semibold text-[var(--ink)]">{t.askSound}</p>
           <div className="flex flex-wrap justify-center gap-2">
             <PillButton onClick={() => { unlockAudio(); setSound(true); setAsked(true); }}>{t.soundYes}</PillButton>
@@ -95,7 +95,7 @@ export function Game(_props: GameProps) {
       )}
 
       <div
-        role="grid"
+        role="group"
         aria-label={t.grid}
         className="grid rounded-[var(--radius-md)] bg-[var(--surface)]/30 p-1"
         style={wide
@@ -110,7 +110,6 @@ export function Game(_props: GameProps) {
               <button
                 key={`${s}-${n}`}
                 type="button"
-                role="gridcell"
                 aria-pressed={on}
                 aria-label={t.drop(s + 1, t.notes[n]!)}
                 onClick={() => tap(s, n)}
