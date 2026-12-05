@@ -55,3 +55,6 @@ Until a game mounts (its puzzle seed comes from localStorage, so it renders only
 
 ## Four groups: Math, Logic, Science, Create
 A new `logic` category. Rain jars, Scarf patterns and Paper boat move to Logic, and Shadow clock moves from Create to Science. Slugs, progress keys and URLs are unchanged. The play-screen eyebrow reads the same category. Order within a group follows the registry, which is now arranged group by group.
+
+## Coin jar
+You tap a coin to drop it in, and tap a coin in the jar to take it out. That is simpler than dragging and works the same with a keyboard. A coin that would pass the target hops up and glides back, with a calm "Too much" note. The running total is shown so children learn by watching it grow. L2 amounts are friendly: under 50c any amount, above that in 5c steps. L3 alternates between "give the change" (pay €1, €2 or €5) and "fewest coins". With euro coins, picking the biggest coin that fits each time always gives the fewest, and the tests check this against an exhaustive count. A €5 payment is shown as an amount, not drawn as a note.

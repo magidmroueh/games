@@ -59,6 +59,7 @@ const en = {
     'snowflake-maker': { title: 'Snowflake maker', blurb: 'Draw once, see six' },
     'paper-boat': { title: 'Paper boat', blurb: 'Plan the wind, sail home' },
     'free-draw': { title: 'Free draw', blurb: 'Draw anything you like' },
+    'coin-jar': { title: 'Coin jar', blurb: 'Drop in just the right coins' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -266,6 +267,20 @@ const en = {
       gallery: 'My drawings',
       empty: 'Saved drawings appear here.',
       drawing: (n: number) => `Drawing ${n}`,
+    },
+    coin: {
+      make: (amount: string) => `Make ${amount}`,
+      fewest: (amount: string) => `Make ${amount}, fewest coins`,
+      change: 'Put the change in',
+      costs: (price: string, paid: string) => `It costs ${price}. You pay ${paid}.`,
+      inJar: (amount: string) => `In the jar: ${amount}`,
+      tooMuch: 'Too much. Try a smaller coin.',
+      fewer: 'That works! Can you use fewer coins?',
+      jar: 'Jar. Tap a coin to take it out.',
+      tray: 'Coins',
+      coin: (face: string) => `${face} coin`,
+      takeOut: (face: string) => `Take out ${face}`,
+      money: (cents: number) => (cents < 100 ? `${cents}c` : `€${(cents / 100).toFixed(2)}`),
     },
   },
 };
