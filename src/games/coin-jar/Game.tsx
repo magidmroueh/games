@@ -13,14 +13,18 @@ const t = m.play.coin;
 
 export function Game({ level, seed, onSolved }: GameProps) {
   const p = useMemo(() => generate(level, seed), [level, seed]);
-  const [jar, setJar] = useState<Coin[]>([]);
+  // Each coin in the jar keeps its own id, so taking one out doesn't re-animate the others.
+  const [jar, setJar] = useState<{ id: number; c: Coin }[]>([]);
+  const nextId = useRef(0);
   const [note, setNote] = useState<string | null>(null);
   const [solved, setSolved] = useState(false);
   const trayRefs = useRef(new Map<Coin, HTMLButtonElement>());
-  const total = sum(jar);
+  const coins = jar.map((x) => x.c);
+  const total = sum(coins);
 
-  const settle = (next: Coin[]) => {
-    setJar(next);
+  const settle = (nextJar: { id: number; c: Coin }[]) => {
+    setJar(nextJar);
+    const next = nextJar.map((x) => x.c);
     if (isSolved(p, next)) {
       setSolved(true);
       setNote(null);
@@ -31,7 +35,7 @@ export function Game({ level, seed, onSolved }: GameProps) {
 
   const drop = (c: Coin) => {
     if (solved) return;
-    if (!fits(jar, c, p.target)) {
+    if (!fits(coins, c, p.target)) {
       // Too much: the coin hops up and glides back to the tray.
       animate(trayRefs.current.get(c) ?? null, [{ transform: 'translateY(0)' }, { transform: 'translateY(-18px)' }, { transform: 'translateY(0)' }], {
         duration: 520,
@@ -41,12 +45,12 @@ export function Game({ level, seed, onSolved }: GameProps) {
       return;
     }
     playSound('tap');
-    settle([...jar, c]);
+    settle([...jar, { id: nextId.current++, c }]);
   };
 
-  const takeOut = (i: number) => {
+  const takeOut = (id: number) => {
     if (solved) return;
-    settle(jar.filter((_, j) => j !== i));
+    settle(jar.filter((x) => x.id !== id));
   };
 
   const prompt = p.mode === 'change' ? t.change : p.mode === 'fewest' ? t.fewest(t.money(p.target)) : t.make(t.money(p.target));
@@ -70,8 +74,8 @@ export function Game({ level, seed, onSolved }: GameProps) {
             solved && 'qg-glow border-[var(--color-success-300)]',
           )}
         >
-          {jar.map((c, i) => (
-            <button key={`${i}-${c}`} type="button" aria-label={t.takeOut(coinFace(c))} onClick={() => takeOut(i)}
+          {jar.map(({ id, c }) => (
+            <button key={id} type="button" aria-label={t.takeOut(coinFace(c))} onClick={() => takeOut(id)}
               className="qg-fade-up flex h-14 w-14 items-center justify-center rounded-full">
               <CoinArt value={c} />
             </button>
