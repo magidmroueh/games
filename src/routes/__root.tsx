@@ -1,8 +1,8 @@
 /// <reference types="vite/client" />
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Outlet, createRootRoute, HeadContent, Scripts } from '@tanstack/react-router';
 import appCss from '../styles/globals.css?url';
-import { themeInitScript } from '~/lib/theme';
+import { getStoredPreference, syncThemeColor, THEME_COLORS, themeInitScript } from '~/lib/theme';
 
 /** Offline support: register the generated service worker (production only). */
 const swRegisterScript = import.meta.env.PROD
@@ -18,7 +18,6 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
       { title: 'Quiet Games' },
       { name: 'description', content: 'Calm learning games for kids aged 5 to 10.' },
-      { name: 'theme-color', content: '#FBF7F2' },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
       { name: 'mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-title', content: 'Quiet Games' },
@@ -35,6 +34,8 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  // After hydration, tint the browser bar for a manual light/dark choice.
+  useEffect(() => syncThemeColor(getStoredPreference()), []);
   return (
     <RootDocument>
       <Outlet />
@@ -48,6 +49,9 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <HeadContent />
+        {/* Written here, not in head(): the router keeps only one meta per name. */}
+        <meta name="theme-color" content={THEME_COLORS.light} media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content={THEME_COLORS.dark} media="(prefers-color-scheme: dark)" />
       </head>
       <body>
         {children}

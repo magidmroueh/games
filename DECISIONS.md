@@ -46,3 +46,6 @@ Stamps (star, heart, flower, sun, cloud, fish) are original shapes, placed with 
 
 ## Free draw: eraser
 The eraser draws wide lines in the paper colour, so undo, saving and the gallery need nothing new. Tapping the active tool again (brush, eraser or stamp) switches thin/thick. To keep every button at least 56 px on a phone, Clear moved to the paper's top-left corner, and Undo restores a cleared page, so an accidental clear is never a loss.
+
+## Browser bar colour follows the theme
+Two `theme-color` metas (light #FBF7F2, dark #1B1C2A) with `prefers-color-scheme` media queries. They are written directly in the document head, because the router's `head()` keeps only one meta per name. A manual light/dark choice retints both metas right away, and again after each page load, from an effect that runs after hydration. Retinting earlier, before hydration, made React insert a duplicate tag. On a manual choice the bar may show the system colour for a moment until the app loads.

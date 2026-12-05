@@ -5,6 +5,21 @@ export type ResolvedTheme = 'light' | 'dark';
 
 export const THEME_STORAGE_KEY = 'games-theme';
 
+/** Browser bar colours. Two <meta name="theme-color"> tags carry these with light/dark media queries. */
+export const THEME_COLORS: Record<ResolvedTheme, string> = { light: '#FBF7F2', dark: '#1B1C2A' };
+
+/**
+ * Keep the browser bar in step with a manual theme choice. With "system" each meta
+ * gets back its own colour and the media query decides; with light/dark both carry it.
+ */
+export function syncThemeColor(pref: ThemePreference): void {
+  if (typeof document === 'undefined') return;
+  document.querySelectorAll('meta[name="theme-color"]').forEach((el) => {
+    const own: ResolvedTheme = (el.getAttribute('media') ?? '').includes('dark') ? 'dark' : 'light';
+    el.setAttribute('content', THEME_COLORS[pref === 'system' ? own : pref]);
+  });
+}
+
 export function getStoredPreference(): ThemePreference {
   if (typeof localStorage === 'undefined') return 'system';
   try {
@@ -37,6 +52,7 @@ export function setPreference(pref: ThemePreference): void {
     /* storage may be unavailable (private mode) */
   }
   applyTheme(resolveTheme(pref));
+  syncThemeColor(pref);
 }
 
 /** Runs in <head> before first paint so there is no light/dark flash. */
