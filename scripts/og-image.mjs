@@ -1,4 +1,4 @@
-// Builds public/og-image.png (1200×630), the picture shown when a link is shared.
+// Builds public/og-image.jpg (1200×630 layout at 2× = 2400×1260 px, sharp on high-DPI screens), the picture shown when a link is shared.
 // Run after `bun run build`: node scripts/og-image.mjs (needs Playwright with Chromium).
 /* global document, localStorage */
 import http from 'node:http';
@@ -30,7 +30,7 @@ await (async () => {
   await new Promise((r) => server.listen(0, r));
   const base = `http://localhost:${server.address().port}`;
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
   await page.addInitScript(() => localStorage.setItem('games-theme', 'light'));
   await page.goto(base + '/', { waitUntil: 'networkidle' });
 
@@ -65,8 +65,8 @@ await (async () => {
     <div class="grid">${thumbs.map((b) => `<div class="card"><img src="data:image/png;base64,${b}"></div>`).join('')}</div>
   </div></body></html>`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  const out = path.join(here, '..', 'public', 'og-image.png');
-  await page.screenshot({ path: out });
+  const out = path.join(here, '..', 'public', 'og-image.jpg');
+  await page.screenshot({ path: out, type: 'jpeg', quality: 90 });
   console.log('wrote', out, fs.statSync(out).size, 'bytes');
   await browser.close();
   server.close();
