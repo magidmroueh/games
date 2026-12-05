@@ -62,10 +62,13 @@ export function Game({ level, seed, onSolved }: GameProps) {
         onPointerMove={(e) => {
           if (dragging && !solved) setValue(fromPointer(e.clientY));
         }}
-        onPointerUp={() => {
+        onPointerUp={(e) => {
           if (!dragging) return;
           setDragging(false);
-          commit(value);
+          // Read the release point itself: the last move may not have re-rendered yet.
+          const v = fromPointer(e.clientY);
+          setValue(v);
+          commit(v);
         }}
         onPointerCancel={() => setDragging(false)}
       >

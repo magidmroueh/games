@@ -71,10 +71,13 @@ export function Game({ level, seed, onSolved }: GameProps) {
         onPointerMove={(e) => {
           if (dragging && canDrag) setHour(fromPointer(e));
         }}
-        onPointerUp={() => {
+        onPointerUp={(e) => {
           if (!dragging) return;
           setDragging(false);
-          check(hour);
+          // Read the release point itself: the last move may not have re-rendered yet.
+          const h = fromPointer(e);
+          setHour(h);
+          check(h);
         }}
         onPointerCancel={() => setDragging(false)}
       >
@@ -93,8 +96,8 @@ export function Game({ level, seed, onSolved }: GameProps) {
           onKeyDown={(e) => {
             if (!canDrag) return;
             const step = STEP[level];
-            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') setHour((h) => Math.min(17, h + step));
-            else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') setHour((h) => Math.max(7, h - step));
+            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') setHour((h) => Math.min(MAX_H, h + step));
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') setHour((h) => Math.max(MIN_H, h - step));
             else if (e.key === 'Enter' || e.key === ' ') check(hour);
             else return;
             e.preventDefault();
