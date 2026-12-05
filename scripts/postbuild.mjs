@@ -67,8 +67,15 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-  // Everything else: cache first (assets are content-hashed).
-  event.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
+  // Everything else: cache first. This version's cache wins: caches.match() alone searches the
+  // oldest kept cache first, which would serve stale copies of unhashed files (icons, manifest).
+  // Older caches still answer for content-hashed chunks an open older page may ask for.
+  event.respondWith(
+    caches.open(CACHE)
+      .then((c) => c.match(req, { ignoreSearch: true }))
+      .then((hit) => hit || caches.match(req, { ignoreSearch: true }))
+      .then((hit) => hit || fetch(req)),
+  );
 });
 `;
 writeFileSync(join(root, 'sw.js'), sw);
