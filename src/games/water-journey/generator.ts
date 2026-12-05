@@ -2,22 +2,11 @@ import { createRng, type Level } from '~/lib/rng';
 
 export type Step = 'evaporation' | 'condensation' | 'precipitation' | 'collection' | 'groundwater' | 'plants';
 export type Theme = 'day' | 'evening' | 'snowy' | 'lake';
-export type WaterKind = 'place' | 'gaps' | 'next';
 
 export const STEPS_BY_LEVEL: Record<Level, Step[]> = {
   1: ['evaporation', 'condensation', 'precipitation'],
   2: ['evaporation', 'condensation', 'precipitation', 'collection'],
   3: ['evaporation', 'condensation', 'precipitation', 'collection', 'groundwater', 'plants'],
-};
-
-/** What happens next, per level. Only steps with a single clear "next" are asked about. */
-export const NEXT: Record<Level, Partial<Record<Step, Step>>> = {
-  1: { evaporation: 'condensation', condensation: 'precipitation', precipitation: 'evaporation' },
-  2: { evaporation: 'condensation', condensation: 'precipitation', precipitation: 'collection', collection: 'evaporation' },
-  3: {
-    evaporation: 'condensation', condensation: 'precipitation', collection: 'evaporation',
-    groundwater: 'collection', plants: 'condensation',
-  },
 };
 
 /** Slot positions on the landscape (% of the picture), sea on the right. Mirrored scenes flip x. */
@@ -35,19 +24,13 @@ export function slotPos(step: Step, mirrored: boolean) {
   return mirrored ? { x: 100 - p.x, y: p.y } : p;
 }
 
+/** One format: drag each step of the water cycle to its place on the landscape. */
 export interface WaterPuzzle {
-  kind: WaterKind;
   theme: Theme;
   mirrored: boolean;
   slots: Step[];
-  /** Already in place when the round starts. */
-  prefilled: Step[];
-  /** Tiles to drag (place / gaps). */
+  /** Tiles to drag, shuffled (never in slot order). */
   tiles: Step[];
-  /** For "next": the step shown, and the choices. */
-  from?: Step;
-  answer?: Step;
-  choices?: Step[];
 }
 
 export function generate(level: Level, seed: number): WaterPuzzle {
@@ -57,7 +40,7 @@ export function generate(level: Level, seed: number): WaterPuzzle {
   const mirrored = rng.chance(0.5);
   let tiles = rng.shuffle(slots);
   if (tiles.every((s, i) => s === slots[i])) tiles = [...tiles.slice(1), tiles[0]!];
-  return { kind: 'place', theme, mirrored, slots, prefilled: [], tiles };
+  return { theme, mirrored, slots, tiles };
 }
 
 export const fits = (tile: Step, slot: Step) => tile === slot;

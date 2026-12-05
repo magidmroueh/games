@@ -279,30 +279,3 @@ export function DropTarget({
     </div>
   );
 }
-
-/** For one-off drag surfaces (sliders, sun, marker): pointer position relative to an element. */
-export function usePointerTrack(onMove: (p: Point, rect: DOMRect) => void, onEnd?: () => void) {
-  const active = useRef(false);
-  const handlers = {
-    onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
-      active.current = true;
-      e.currentTarget.setPointerCapture(e.pointerId);
-      const r = e.currentTarget.getBoundingClientRect();
-      onMove({ x: e.clientX - r.left, y: e.clientY - r.top }, r);
-    },
-    onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
-      if (!active.current) return;
-      const r = e.currentTarget.getBoundingClientRect();
-      onMove({ x: e.clientX - r.left, y: e.clientY - r.top }, r);
-    },
-    onPointerUp: () => {
-      if (!active.current) return;
-      active.current = false;
-      onEnd?.();
-    },
-    onPointerCancel: () => {
-      active.current = false;
-    },
-  };
-  return handlers;
-}

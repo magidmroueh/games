@@ -16,10 +16,7 @@ const en = {
     allDone: 'All done for now',
     allDoneSub: 'Time for a little rest.',
     level: (n: number) => `Level ${n} of 3`,
-    yes: 'Yes',
-    no: 'No',
     reset: 'Start over',
-    tryThis: 'Try this one',
   },
   categories: {
     math: 'Math',
@@ -89,13 +86,11 @@ const en = {
       colors: { sky: 'blue', sun: 'yellow', plum: 'purple', leaf: 'green', coral: 'orange' } as Record<string, string>,
       stripe: (color: string, wide: boolean, num?: number) =>
         `${wide ? 'wide ' : ''}${color} stripe${num !== undefined ? ` with ${num}` : ''}`,
-      missing: 'missing stripe',
       scarf: 'Striped scarf',
     },
     thermo: {
       prompt: 'Slide to the answer',
       marker: 'Thermometer marker',
-      start: 'start',
     },
     garden: {
       count: 'How many sprouts?',
@@ -147,8 +142,6 @@ const en = {
     },
     water: {
       prompt: 'Put each step in place',
-      gaps: 'Fill the empty spots',
-      next: 'What happens next?',
       landscape: 'A landscape with sea, mountain, tree and sky',
       slot: (n: number) => `Empty spot ${n}`,
       filled: (name: string) => `Spot: ${name}`,
@@ -193,8 +186,6 @@ const en = {
         brown: 'brown', lRed: 'red light', lGreen: 'green light', lBlue: 'blue light', lYellow: 'yellow light',
         lMagenta: 'magenta light', lCyan: 'cyan light', lWhite: 'white light', indigo: 'indigo', violet: 'violet',
       } as Record<string, string>,
-      paint: 'paint',
-      light: 'light',
       sum: (a: string, b: string, r: string) => `${a} and ${b} make ${r}`,
     },
     seed: {
@@ -225,7 +216,6 @@ const en = {
       set: (time: string) => `Make it ${time}`,
       predict: (time: string) => `Shadow at ${time}?`,
       sun: 'Sun. Drag across the sky.',
-      time: (time: string) => `${time}`,
       dial: (time: string) => `Shadow pointing to ${time}`,
       target: 'The shadow to match',
     },
@@ -247,10 +237,6 @@ const en = {
       undo: 'Remove last',
       go: 'Go',
       plan: 'Your plan',
-      cell: (what: string) => what,
-      boat: 'boat',
-      flag: 'flag',
-      pad: 'lily pad',
     },
     draw: {
       prompt: 'Draw anything you like',

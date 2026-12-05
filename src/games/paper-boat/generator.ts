@@ -32,8 +32,6 @@ export function expand(plan: Tile[]): Dir[] {
   return moves;
 }
 
-export type StepResult = { cell: Cell; ok: true } | { cell: Cell; ok: false };
-
 /** Sail the plan. Returns every cell visited; stops at a bump (edge or lily pad). */
 export function sail(p: BoatPuzzle, plan: Tile[]): { path: Cell[]; bumped: boolean; arrived: boolean } {
   const path: Cell[] = [p.start];

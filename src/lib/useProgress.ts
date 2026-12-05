@@ -57,8 +57,3 @@ export function useProgress() {
   }, []);
   return { state: s, level: s.level, setLevel, setSound, nextSession };
 }
-
-/** For tests. */
-export function __resetProgress() {
-  state = null;
-}

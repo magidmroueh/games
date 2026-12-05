@@ -12,18 +12,6 @@ export function Block({ x, y, s = 14 }: { x: number; y: number; s?: number }) {
   return <rect x={x} y={y} width={s} height={s} rx="3.5" fill="var(--color-secondary-300)" stroke="var(--color-secondary-500)" strokeWidth="1.2" />;
 }
 
-/** A bar worth ten blocks, with its ten segments visible. */
-export function TenBar({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect width="80" height="14" rx="3.5" fill="var(--color-secondary-400)" stroke="var(--color-secondary-500)" strokeWidth="1.2" />
-      {Array.from({ length: 9 }, (_, i) => (
-        <line key={i} x1={8 * (i + 1)} x2={8 * (i + 1)} y1="2" y2="12" stroke="var(--color-secondary-500)" strokeWidth="1" opacity="0.7" />
-      ))}
-    </g>
-  );
-}
-
 /** Mystery items, 32×32, drawn from the top-left corner. */
 export function MysteryItem({ item, x, y, label, glow }: { item: Item; x: number; y: number; label: string; glow?: boolean }) {
   return (

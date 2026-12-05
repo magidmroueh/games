@@ -42,7 +42,6 @@ export function createRng(seed: number): Rng {
   };
 }
 
-/** Shuffle three-ish choices so the answer is not always in the same spot. */
 /** The answer plus up to `count - 1` distinct distractors, shuffled. */
 export function withAnswer<T>(
   rng: Rng,

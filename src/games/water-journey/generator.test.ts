@@ -1,22 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { fits, generate, NEXT, slotPos, STEPS_BY_LEVEL, type Step } from './generator';
+import { fits, generate, slotPos, STEPS_BY_LEVEL, type Step } from './generator';
 
 describe("water's journey", () => {
   for (const level of [1, 2, 3] as const) {
     it(`level ${level}: every round is solvable`, () => {
       for (let seed = 0; seed < 400; seed++) {
         const p = generate(level, seed);
-        if (p.kind === 'next') {
-          expect(NEXT[level][p.from!]).toBe(p.answer);
-          expect(p.choices).toHaveLength(3);
-          expect(p.choices!.filter((c) => c === p.answer)).toHaveLength(1);
-          expect(p.choices).not.toContain(p.from);
-        } else {
-          expect([...p.prefilled, ...p.tiles].sort()).toEqual([...p.slots].sort());
-          expect(p.tiles.length).toBeGreaterThanOrEqual(p.kind === 'gaps' ? 2 : p.slots.length);
-          for (const slot of p.slots.filter((s) => !p.prefilled.includes(s)))
-            expect(p.tiles.filter((t) => fits(t, slot))).toHaveLength(1);
-        }
+        expect([...p.tiles].sort()).toEqual([...p.slots].sort());
+        expect(p.tiles).not.toEqual(p.slots);
+        for (const slot of p.slots) expect(p.tiles.filter((t) => fits(t, slot))).toHaveLength(1);
       }
     });
   }
