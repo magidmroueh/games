@@ -17,9 +17,12 @@ html {
   background: var(--bg);
 }
 
+/* body carries the soft gradient, so it must reach the bottom of the screen even on short
+   pages; min-height: 100% did nothing there because html has no explicit height. */
 html,
 body {
-  min-height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 body {
