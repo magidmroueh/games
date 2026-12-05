@@ -60,6 +60,7 @@ const en = {
     'paper-boat': { title: 'Paper boat', blurb: 'Plan the wind, sail home' },
     'free-draw': { title: 'Free draw', blurb: 'Draw anything you like' },
     'coin-jar': { title: 'Coin jar', blurb: 'Drop in just the right coins' },
+    'shape-harbour': { title: 'Shape harbour', blurb: 'Fit the shapes into a picture' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -281,6 +282,21 @@ const en = {
       coin: (face: string) => `${face} coin`,
       takeOut: (face: string) => `Take out ${face}`,
       money: (cents: number) => (cents < 100 ? `${cents}c` : `€${(cents / 100).toFixed(2)}`),
+    },
+    harbour: {
+      build: (thing: string) => `Build the ${thing}`,
+      things: { boat: 'boat', house: 'house', fish: 'fish', tree: 'tree' },
+      turnHint: 'Pick a piece, then turn it',
+      turnLeft: 'Turn left',
+      turnRight: 'Turn right',
+      tryTurning: 'Nearly! Try turning it.',
+      tryElsewhere: 'Try another spot.',
+      largest: 'Which piece covers the most space?',
+      board: (thing: string) => `Outline of a ${thing}. Put the pieces here.`,
+      spot: (n: number) => `Spot ${n}`,
+      piece: (shape: string, n: number) => `${shape}, piece ${n}`,
+      pieces: 'Pieces',
+      shapes: { triangle: 'Triangle', square: 'Square', rectangle: 'Rectangle', shape: 'Shape' },
     },
   },
 };

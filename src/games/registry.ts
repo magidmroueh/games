@@ -16,6 +16,7 @@ import { snowflakeMaker } from './snowflake-maker';
 import { paperBoat } from './paper-boat';
 import { freeDraw } from './free-draw';
 import { coinJar } from './coin-jar';
+import { shapeHarbour } from './shape-harbour';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -26,6 +27,7 @@ export const GAMES: GameDef[] = [
   moonSlices,
   cloudScale,
   coinJar,
+  shapeHarbour,
   // Logic
   paperBoat,
   scarfPatterns,

@@ -46,7 +46,8 @@ export function findSnapTarget(p: Point, rects: TargetRect[], radius = 48): stri
   return best?.id ?? null;
 }
 
-type DropHandler = (itemId: string, targetId: string) => boolean;
+/** `point` is the pointer position (client px) for a real drag, undefined for tap-then-tap. */
+type DropHandler = (itemId: string, targetId: string, point?: Point) => boolean;
 
 interface DragCtx {
   register(id: string, el: HTMLElement | null): void;
@@ -91,7 +92,7 @@ export function DragArea({
           return { id, left: r.left, top: r.top, width: r.width, height: r.height };
         });
       },
-      drop: (item, target) => dropRef.current(item, target),
+      drop: (item, target, point) => dropRef.current(item, target, point),
       selected,
       setSelected,
       hover,
@@ -107,6 +108,17 @@ export function DragArea({
       </div>
     </Ctx.Provider>
   );
+}
+
+/**
+ * For games that draw their own drop surface (e.g. shapes on an SVG board):
+ * the currently selected piece, and a ref to register any element as a drop target.
+ */
+export function useDragArea() {
+  const c = useDragCtx();
+  const { register } = c;
+  const zone = useCallback((id: string) => (el: HTMLElement | null) => register(id, el), [register]);
+  return { selected: c.selected, setSelected: c.setSelected, zone, drop: c.drop };
 }
 
 function useDragCtx() {
@@ -192,7 +204,7 @@ export function Draggable({
         const dx = e.clientX - d.start.x;
         const dy = e.clientY - d.start.y;
         const target = findSnapTarget({ x: e.clientX, y: e.clientY }, ctx.rects());
-        const ok = target ? ctx.drop(id, target) : false;
+        const ok = target ? ctx.drop(id, target, { x: e.clientX, y: e.clientY }) : false;
         if (ok) {
           if (ref.current) ref.current.style.transform = '';
           playSound('tap');
