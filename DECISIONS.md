@@ -52,3 +52,6 @@ Two `theme-color` metas (light #FBF7F2, dark #1B1C2A) with `prefers-color-scheme
 
 ## Play area placeholder
 Until a game mounts (its puzzle seed comes from localStorage, so it renders only in the browser), the play area shows a soft rounded surface-coloured shape that breathes slowly in opacity (2.4 s). There is no text and it is aria-hidden. With reduced motion it stays still.
+
+## Four groups: Math, Logic, Science, Create
+A new `logic` category. Rain jars, Scarf patterns and Paper boat move to Logic, and Shadow clock moves from Create to Science. Slugs, progress keys and URLs are unchanged. The play-screen eyebrow reads the same category. Order within a group follows the registry, which is now arranged group by group.

@@ -23,6 +23,7 @@ const en = {
   },
   categories: {
     math: 'Math',
+    logic: 'Logic',
     science: 'Science',
     create: 'Create',
   },

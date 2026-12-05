@@ -18,21 +18,25 @@ import { freeDraw } from './free-draw';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
+  // Math
   starPaths,
-  rainJars,
-  scarfPatterns,
   thermometerHop,
   gardenRows,
   moonSlices,
   cloudScale,
+  // Logic
+  paperBoat,
+  scarfPatterns,
+  rainJars,
+  // Science
   forecastDetective,
   waterJourney,
   floatOrSink,
   colourMixer,
   seedLab,
   shadowClock,
+  // Create
   snowflakeMaker,
-  paperBoat,
   freeDraw,
 ];
 

@@ -3,12 +3,10 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { Eyebrow } from '~/components/ui';
 import { GearButton, SettingsPanel } from '~/components/Settings';
 import { GAMES } from '~/games/registry';
-import { tintStyle, type Category, type GameDef } from '~/games/types';
+import { CATEGORIES, tintStyle, type GameDef } from '~/games/types';
 import { m } from '~/i18n/messages';
 
 export const Route = createFileRoute('/')({ component: Home });
-
-const CATEGORIES: Category[] = ['math', 'science', 'create'];
 
 function Home() {
   const [settingsOpen, setSettingsOpen] = useState(false);

@@ -1,7 +1,9 @@
 import type { ComponentType } from 'react';
 import type { Level } from '~/lib/rng';
 
-export type Category = 'math' | 'science' | 'create';
+export type Category = 'math' | 'logic' | 'science' | 'create';
+/** Home screen order. */
+export const CATEGORIES: readonly Category[] = ['math', 'logic', 'science', 'create'];
 
 export interface GameProps {
   level: Level;
