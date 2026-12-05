@@ -62,6 +62,7 @@ const en = {
     'coin-jar': { title: 'Coin jar', blurb: 'Drop in just the right coins' },
     'shape-harbour': { title: 'Shape harbour', blurb: 'Fit the shapes into a picture' },
     'sunbeam-mirrors': { title: 'Sunbeam mirrors', blurb: 'Turn mirrors to light a flower' },
+    'lantern-circuit': { title: 'Lantern circuit', blurb: 'Close the loop, light the lantern' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -310,6 +311,35 @@ const en = {
       flowerOpen: 'Flower in the light',
       flowerClosed: 'Flower waiting for light',
       litCount: (n: number) => `${n} of 2 flowers in the light`,
+    },
+    lantern: {
+      prompt: 'Light the lantern',
+      promptTwo: 'Light both lanterns',
+      glowing: 'The lantern glows!',
+      bothGlow: 'Both lanterns glow!',
+      board: 'Circuit board',
+      battery: 'Battery',
+      lanternOn: 'Lantern, glowing',
+      lanternOff: 'Lantern, dark',
+      switchOn: 'Switch, on. Tap to turn it off.',
+      switchOff: 'Switch, off. Tap to turn it on.',
+      hintSwitch: 'Now turn the switch on.',
+      wrongSpot: 'That piece fits another gap.',
+      gap: (n: number) => `Gap ${n}`,
+      pieces: 'Wire pieces',
+      wire: (conn: string) =>
+        ({
+          NS: 'Straight wire, up and down',
+          EW: 'Straight wire, side to side',
+          ES: 'Corner wire, right and down',
+          SW: 'Corner wire, left and down',
+          NE: 'Corner wire, up and right',
+          NW: 'Corner wire, up and left',
+          ESW: 'Three-way wire, left, right and down',
+          NEW: 'Three-way wire, left, right and up',
+        })[conn] ?? 'Wire',
+      series: 'In a row, the lanterns share the battery, so each glows dimmer.',
+      parallel: 'Side by side, each lantern has its own path, so both glow as bright as one.',
     },
   },
 };
