@@ -92,3 +92,14 @@ export function Thumb() {
 function ThingArtInline() {
   return <path d="M8 28c0 8 8 12 18 12s14-6 14-12c-6 2-10 0-12-2 4-2 6-6 4-10-2-5-10-6-13-1-3 4-1 8 1 10-4 1-8 1-12 3Z" fill="#ffc96d" stroke="#d98b1f" strokeWidth="2" />;
 }
+
+/** A ball resting on the water (floats) or on the bottom (sinks): the answer as a picture. */
+export function FloatPic({ floats }: { floats: boolean }) {
+  return (
+    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
+      <rect x="6" y="8" width="36" height="34" rx="6" fill="none" stroke="var(--ink-mute)" strokeWidth="2" />
+      <rect x="8" y="20" width="32" height="20" rx="4" fill="var(--color-primary-300)" opacity="0.8" />
+      <circle cx="24" cy={floats ? 18 : 33} r="6" fill="#ffc96d" stroke="#d98b1f" strokeWidth="1.5" />
+    </svg>
+  );
+}

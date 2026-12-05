@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../types';
 import { FLOATS, generate, type Thing } from './generator';
-import { ThingArt } from './art';
+import { FloatPic, ThingArt } from './art';
 import { ChoiceChip, PillButton, Prompt } from '~/components/ui';
 import { Icon } from '~/components/icons';
 import { DragArea, Draggable, DropTarget } from '~/lib/useDrag';
@@ -103,9 +103,9 @@ export function Game({ level, seed, onSolved }: GameProps) {
       {phase === 'predict' && (
         <div className="flex gap-3" role="group" aria-label={t.predict}>
           {([true, false] as const).map((f) => (
-            <ChoiceChip key={String(f)} onClick={() => { setGuess(f); setPhase('drop'); }} className="min-w-32">
-              <Icon name={f ? 'arrowUp' : 'arrowDown'} />
-              {f ? t.float : t.sink}
+            <ChoiceChip key={String(f)} onClick={() => { setGuess(f); setPhase('drop'); }} className="min-w-32" aria-label={f ? t.float : t.sink}>
+              <FloatPic floats={f} />
+              {level > 1 && (f ? t.float : t.sink)}
             </ChoiceChip>
           ))}
         </div>

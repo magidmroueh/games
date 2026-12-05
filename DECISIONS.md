@@ -78,3 +78,13 @@ The motion is simple and deterministic, with no physics engine. The drop falls s
 - **Asking about sound:** while sound is off, a single "Turn on sound?" card appears each time the game opens. "Yes" turns on the global sound setting, so it matches grown-up settings. "Not now" hides the card, and everything still works visually.
 - **No surprise audio:** the audio context is created only inside a tap (Play, a drop, or "Yes"). A browser check confirmed no context exists on load.
 - **Saved tunes:** up to 6 are kept in localStorage, newest first; data is cleaned on load, and tapping a saved tune loads it.
+
+## Ages 5–6 answer with pictures, not words
+Most 5–6-year-olds can't read yet, so at level 1 every answer is a picture. Numbers under 20 are fine.
+- **Moon slices:** "whole / half / quarter" became small moons lit that much. The child matches the amount, even when the big moon is drawn as 2 of 4 slices.
+- **Water's journey:** tray tiles and filled spots show only their step picture.
+- **Forecast detective:** clues and answers are icons only.
+- **Colour mixer:** blobs only.
+- **Float or sink:** a ball on the water or on the bottom, instead of an arrow and a word.
+
+The words stay as screen-reader labels, and levels 2 and 3 keep them. Prompts are text but always come with an icon, so a grown-up can read them aloud.

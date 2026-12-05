@@ -108,7 +108,7 @@ export function Game({ level, seed, onSolved }: GameProps) {
             state={solved && c === p.answer ? 'correct' : tried.includes(c) ? 'tried' : 'idle'}
             disabled={solved && c !== p.answer}>
             <Blob colour={c} size={44} />
-            <span className="font-sans font-medium">{name(c).replace(' light', '')}</span>
+            {level > 1 && <span className="font-sans font-medium">{name(c).replace(' light', '')}</span>}
           </ChoiceChip>
         ))}
       </div>

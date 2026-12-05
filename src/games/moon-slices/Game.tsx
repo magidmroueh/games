@@ -2,11 +2,14 @@ import { useMemo, useState } from 'react';
 import type { GameProps } from '../types';
 import { generate, isCorrect, type MoonChoice } from './generator';
 import { FracText, Moon } from './art';
+import type { Frac } from './generator';
 import { ChoiceChip, Prompt } from '~/components/ui';
 import { Icon } from '~/components/icons';
 import { m } from '~/i18n/messages';
 
 const t = m.play.moon;
+/** Young children can't read yet: each word answer is shown as a moon with that much lit. */
+const WORD_PIC: Record<string, Frac> = { whole: { n: 1, d: 1 }, half: { n: 1, d: 2 }, quarter: { n: 1, d: 4 } };
 
 function choiceLabel(c: MoonChoice): string {
   if (c.kind === 'word') return t.words[c.word] ?? c.word;
@@ -48,7 +51,7 @@ export function Game({ level, seed, onSolved }: GameProps) {
           <ChoiceChip key={i} onClick={() => choose(i)} aria-label={choiceLabel(c)}
             state={solved && i === p.answer ? 'correct' : tried.includes(i) ? 'tried' : 'idle'}
             disabled={solved && i !== p.answer}
-            className={c.kind === 'frac' ? 'min-h-20 min-w-16' : c.kind === 'side' ? 'px-3 text-[17px]' : 'min-w-24 text-[18px]'}>
+            className={c.kind === 'frac' ? 'min-h-20 min-w-16' : c.kind === 'side' ? 'px-3 text-[17px]' : 'min-h-20 min-w-20 p-2'}>
             {c.kind === 'frac' ? (
               <FracText frac={c.frac} />
             ) : c.kind === 'side' ? (
@@ -58,7 +61,7 @@ export function Game({ level, seed, onSolved }: GameProps) {
                 {c.side === 'right' && <Icon name="arrowRight" />}
               </>
             ) : (
-              choiceLabel(c)
+              <Moon frac={WORD_PIC[c.word]!} label="" className="h-16 w-16" />
             )}
           </ChoiceChip>
         ))}
