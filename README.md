@@ -178,6 +178,8 @@ bun run preview      # preview the production build
 bun run check        # all of the above, in order
 ```
 
+After a build, `node scripts/og-image.mjs` regenerates `public/og-image.png`, the 1200×630 picture shown when a link is shared. It uses real thumbnails from the home screen.
+
 `dist/client` is a plain static site. To try it locally with offline support, serve it with any static server that maps `/play/x` to `play/x/index.html`, as Vercel's `cleanUrls` does.
 
 ## Design decisions

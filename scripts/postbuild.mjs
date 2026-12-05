@@ -18,7 +18,7 @@ const hash = createHash('sha256');
 const urls = [];
 for (const f of files.sort()) {
   const rel = '/' + relative(root, f).split(sep).join('/');
-  if (rel === '/sw.js' || rel.endsWith('.woff')) continue; // woff2 is enough for every browser we target
+  if (rel === '/sw.js' || rel.endsWith('.woff') || rel === '/og-image.png') continue; // woff2 is enough; og-image is only for link previews
   hash.update(rel).update(readFileSync(f));
   // Pages are served with clean URLs: /play/x/index.html -> /play/x, /index.html -> /
   if (rel.endsWith('/index.html')) urls.push(rel.slice(0, -'index.html'.length).replace(/(.)\/$/, '$1'));

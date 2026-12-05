@@ -88,3 +88,6 @@ Most 5–6-year-olds can't read yet, so at level 1 every answer is a picture. Nu
 - **Float or sink:** a ball on the water or on the bottom, instead of an arrow and a word.
 
 The words stay as screen-reader labels, and levels 2 and 3 keep them. Prompts are text but always come with an icon, so a grown-up can read them aloud.
+
+## Link previews
+Every page carries Open Graph and Twitter card tags, built from one helper (`src/lib/share.ts`), so shared links on LinkedIn, WhatsApp, X and others show a title, a line of text and a picture. Game pages use the game's own title and blurb. The picture, `public/og-image.png`, is 1200×630 and made by `scripts/og-image.mjs` from the real home-screen thumbnails, so it can be regenerated when the games change. Crawlers need absolute URLs, so the site address lives in one constant. The image is kept out of the offline cache because players never need it.

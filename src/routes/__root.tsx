@@ -2,6 +2,8 @@
 import { useEffect, type ReactNode } from 'react';
 import { Outlet, createRootRoute, HeadContent, Scripts } from '@tanstack/react-router';
 import appCss from '../styles/globals.css?url';
+import { shareMeta } from '~/lib/share';
+import { m } from '~/i18n/messages';
 import { getStoredPreference, syncThemeColor, THEME_COLORS, themeInitScript } from '~/lib/theme';
 
 /** Offline support: register the generated service worker (production only). */
@@ -17,7 +19,7 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
       { title: 'Quiet Games' },
-      { name: 'description', content: 'Calm learning games for kids aged 5 to 10.' },
+      ...shareMeta({ title: m.app.name, description: m.app.description, path: '/' }),
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
       { name: 'mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-title', content: 'Quiet Games' },
