@@ -19,6 +19,7 @@ import { coinJar } from './coin-jar';
 import { shapeHarbour } from './shape-harbour';
 import { sunbeamMirrors } from './sunbeam-mirrors';
 import { lanternCircuit } from './lantern-circuit';
+import { raindropRun } from './raindrop-run';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -43,6 +44,7 @@ export const GAMES: GameDef[] = [
   shadowClock,
   sunbeamMirrors,
   lanternCircuit,
+  raindropRun,
   // Create
   snowflakeMaker,
   freeDraw,

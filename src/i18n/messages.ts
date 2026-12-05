@@ -63,6 +63,7 @@ const en = {
     'shape-harbour': { title: 'Shape harbour', blurb: 'Fit the shapes into a picture' },
     'sunbeam-mirrors': { title: 'Sunbeam mirrors', blurb: 'Turn mirrors to light a flower' },
     'lantern-circuit': { title: 'Lantern circuit', blurb: 'Close the loop, light the lantern' },
+    'raindrop-run': { title: 'Raindrop run', blurb: 'Tilt ramps to fill the bucket' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -340,6 +341,16 @@ const en = {
         })[conn] ?? 'Wire',
       series: 'In a row, the lanterns share the battery, so each glows dimmer.',
       parallel: 'Side by side, each lantern has its own path, so both glow as bright as one.',
+    },
+    raindrop: {
+      prompt: 'Tilt the ramps, then go',
+      go: 'Go',
+      ramp: (n: number, k: number, total: number) => `Ramp ${n}, tilt ${k} of ${total}. Tap to tilt.`,
+      missed: 'Missed the bucket. Try another tilt.',
+      gap: 'Into the gap! Try another tilt.',
+      bucket: 'Into the bucket!',
+      rolling: 'Rolling…',
+      scene: 'Rain scene: a cloud, ramps and a bucket below',
     },
   },
 };
