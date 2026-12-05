@@ -114,7 +114,9 @@ export function GameShell({ game }: { game: GameDef }) {
             className={cn('relative flex min-h-[360px] flex-col overflow-hidden rounded-[var(--radius-lg)]', meta.freePlay ? 'p-2' : 'p-4')}
             style={tintStyle(meta.tint)}
           >
-            {session !== null && (
+            {session === null ? (
+              <PlayPlaceholder />
+            ) : (
               <Component
                 key={`${session}-${index}-${level}`}
                 level={level}
@@ -141,6 +143,15 @@ export function GameShell({ game }: { game: GameDef }) {
         </Card>
       )}
     </main>
+  );
+}
+
+/** Soft shape shown in the server-rendered page until the game mounts. No text, nothing to read. */
+function PlayPlaceholder() {
+  return (
+    <div className="flex flex-1 items-center justify-center" aria-hidden="true">
+      <div className="qg-breathe h-40 w-3/4 max-w-[280px] rounded-[var(--radius-lg)] bg-[var(--surface)]" />
+    </div>
   );
 }
 

@@ -83,6 +83,15 @@ a {
 .qg-glow { animation: qg-glow 600ms ease-in-out 1; }
 .qg-fade-up { animation: qg-fade-up 600ms ease-out both; }
 .qg-twinkle { animation: qg-twinkle 4s ease-in-out infinite; }
+@keyframes qg-breathe {
+  0%, 100% { opacity: 0.35; transform: scale(0.97); }
+  50% { opacity: 0.6; transform: scale(1); }
+}
+/* First-paint placeholder in the play area; reduced motion keeps it still. */
+.qg-breathe { opacity: 0.45; animation: qg-breathe 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .qg-breathe { animation: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

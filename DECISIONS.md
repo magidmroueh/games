@@ -49,3 +49,6 @@ The eraser draws wide lines in the paper colour, so undo, saving and the gallery
 
 ## Browser bar colour follows the theme
 Two `theme-color` metas (light #FBF7F2, dark #1B1C2A) with `prefers-color-scheme` media queries. They are written directly in the document head, because the router's `head()` keeps only one meta per name. A manual light/dark choice retints both metas right away, and again after each page load, from an effect that runs after hydration. Retinting earlier, before hydration, made React insert a duplicate tag. On a manual choice the bar may show the system colour for a moment until the app loads.
+
+## Play area placeholder
+Until a game mounts (its puzzle seed comes from localStorage, so it renders only in the browser), the play area shows a soft rounded surface-coloured shape that breathes slowly in opacity (2.4 s). There is no text and it is aria-hidden. With reduced motion it stays still.
