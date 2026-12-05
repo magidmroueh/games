@@ -144,6 +144,8 @@ export function Draggable({
   const ref = useRef<HTMLButtonElement>(null);
   const drag = useRef<{ start: Point; moved: boolean; pointerId: number } | null>(null);
   const [dragging, setDragging] = useState(false);
+  /** Set when a real drag ends: the click the browser fires right after must not select the piece. */
+  const dragEndedAt = useRef(0);
   const isSelected = ctx.selected === id;
 
   const setOffset = (dx: number, dy: number) => {
@@ -199,6 +201,7 @@ export function Draggable({
         drag.current = null;
         if (!d) return;
         if (!d.moved) return; // handled by onClick as a tap
+        dragEndedAt.current = performance.now();
         setDragging(false);
         ctx.setHover(null);
         const dx = e.clientX - d.start.x;
@@ -217,8 +220,8 @@ export function Draggable({
         if (ref.current) ref.current.style.transform = '';
       }}
       onClick={(e) => {
-        // A real drag also fires click on some browsers; ignore those.
-        if (dragging || e.detail > 1) return;
+        // A real drag also fires click on most browsers; ignore those.
+        if (performance.now() - dragEndedAt.current < 400 || dragging || e.detail > 1) return;
         ctx.setSelected(isSelected ? null : id);
       }}
     >
