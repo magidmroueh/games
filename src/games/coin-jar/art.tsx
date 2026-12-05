@@ -2,9 +2,9 @@ import type { Coin } from './generator';
 
 /** Original coin discs: copper for small cents, gold for 10–50c, two-tone for euros. Not real coin designs. */
 const LOOK: Record<Coin, { r: number; outer: string; inner?: string; ink: string; edge: string }> = {
-  1: { r: 15, outer: '#d98a5c', ink: '#5e2f14', edge: '#a65f35' },
-  2: { r: 16.5, outer: '#d98a5c', ink: '#5e2f14', edge: '#a65f35' },
-  5: { r: 18, outer: '#d98a5c', ink: '#5e2f14', edge: '#a65f35' },
+  1: { r: 15, outer: '#d98a5c', ink: '#4a220c', edge: '#a65f35' },
+  2: { r: 16.5, outer: '#d98a5c', ink: '#4a220c', edge: '#a65f35' },
+  5: { r: 18, outer: '#d98a5c', ink: '#4a220c', edge: '#a65f35' },
   10: { r: 17, outer: '#f2c14e', ink: '#6b4a07', edge: '#b58a1e' },
   20: { r: 18.5, outer: '#f2c14e', ink: '#6b4a07', edge: '#b58a1e' },
   50: { r: 20, outer: '#f2c14e', ink: '#6b4a07', edge: '#b58a1e' },

@@ -77,7 +77,7 @@ export function PillButton({ variant = 'primary', className, type = 'button', ..
       className={cn(
         'inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-6 font-display text-[18px] font-semibold transition-colors duration-200 disabled:opacity-40',
         variant === 'primary' &&
-          'bg-[var(--color-primary-500)] text-[var(--ink-on-primary)] shadow-[var(--shadow-sm)] hover:bg-[var(--color-primary-600)]',
+          'bg-[var(--action)] text-[var(--ink-on-primary)] shadow-[var(--shadow-sm)] hover:bg-[var(--action-hover)]',
         variant === 'soft' &&
           'border border-[var(--hairline)] bg-[var(--surface)] text-[var(--ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--surface-sunken)]',
         className,

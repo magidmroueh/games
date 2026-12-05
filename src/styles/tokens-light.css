@@ -14,8 +14,8 @@
   --color-primary-200: #BBD8F5;
   --color-primary-300: #8FBEEC;
   --color-primary-400: #5FA0E0;
-  --color-primary-500: #3A82CC;   /* on white = 4.62:1  ✓ AA body */
-  --color-primary-600: #2E6AAD;   /* on white = 6.14:1  ✓ AA body */
+  --color-primary-500: #3A82CC;   /* on white = 4.00:1  — 18px bold / icons only */
+  --color-primary-600: #2E6AAD;   /* on white = 5.55:1  ✓ AA body */
   --color-primary-700: #234F85;   /* on white = 8.79:1  ✓ AAA     */
   --color-primary-800: #1A3A62;
   --color-primary-900: #122845;
@@ -86,8 +86,8 @@
   --color-neutral-200: #EDE4D8;
   --color-neutral-300: #D9CFC1;
   --color-neutral-400: #B5AB9C;
-  --color-neutral-500: #8B8275;   /* on neutral-50 = 4.55:1 ✓ AA body */
-  --color-neutral-600: #6A6358;   /* on neutral-50 = 6.69:1 ✓ AA body */
+  --color-neutral-500: #8B8275;   /* on neutral-50 = 3.55:1 — not for text */
+  --color-neutral-600: #6A6358;   /* on neutral-50 = 5.56:1 ✓ AA body */
   --color-neutral-700: #4D4940;   /* on neutral-50 = 9.40:1 ✓ AAA     */
   --color-neutral-800: #34322C;
   --color-neutral-900: #1F1E1B;
@@ -101,8 +101,10 @@
 
   --ink:               var(--color-neutral-900);    /* primary text 16.1:1  */
   --ink-soft:          var(--color-neutral-700);    /* secondary text 9.4:1 */
-  --ink-mute:          var(--color-neutral-500);    /* meta text   4.55:1   */
-  --ink-on-primary:    #FFFFFF;                     /* on primary-500 4.62:1*/
+  --ink-mute:          var(--color-neutral-600);    /* meta text 5.56:1; ≥4.5 on play tints */
+  --ink-on-primary:    #FFFFFF;                     /* on --action 5.55:1  */
+  --action:            var(--color-primary-600);    /* primary button fill  */
+  --action-hover:      var(--color-primary-700);
   --ink-on-accent:     #FFFFFF;
   --ink-on-success:    #FFFFFF;
   --ink-on-danger:     #FFFFFF;

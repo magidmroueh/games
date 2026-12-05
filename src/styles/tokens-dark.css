@@ -86,7 +86,7 @@
   --color-neutral-200: #2E3043;   /* elevated */
   --color-neutral-300: #3D3F54;   /* hairline strong */
   --color-neutral-400: #5A5C72;
-  --color-neutral-500: #8688A0;   /* ink-mute   on bg = 4.65:1 ✓ AA */
+  --color-neutral-500: #8688A0;   /* 4.85:1 on bg, 4.35:1 on card: not for text */
   --color-neutral-600: #A8AAC0;
   --color-neutral-700: #C7C8D7;   /* ink-soft   on bg = 10.7:1 ✓ AAA */
   --color-neutral-800: #E0E1EA;
@@ -101,8 +101,10 @@
 
   --ink:               var(--color-neutral-900);
   --ink-soft:          var(--color-neutral-700);
-  --ink-mute:          var(--color-neutral-500);
+  --ink-mute:          #9A9CB3;   /* 5.6:1 on card, ≥4.5 on play tints */
   --ink-on-primary:    #0B1422;
+  --action:            var(--color-primary-500);   /* primary button fill, 7.9:1 with ink-on-primary */
+  --action-hover:      var(--color-primary-600);
   --ink-on-accent:     #14102A;
   --ink-on-success:    #0B1A11;
   --ink-on-danger:     #2A0B0B;

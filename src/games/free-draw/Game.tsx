@@ -208,7 +208,7 @@ export function Game(_props: GameProps) {
             <Icon name="undo" />
           </button>
           <button type="button" aria-label={justSaved ? t.saved : t.save} onClick={save} disabled={!hasDrawing}
-            className={cn(iconBtn, 'border-transparent bg-[var(--color-primary-500)] text-[var(--ink-on-primary)]')}>
+            className={cn(iconBtn, 'border-transparent bg-[var(--action)] text-[var(--ink-on-primary)]')}>
             <Icon name={justSaved ? 'check' : 'save'} />
           </button>
         </div>

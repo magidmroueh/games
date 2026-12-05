@@ -133,7 +133,7 @@ export function GameShell({ game }: { game: GameDef }) {
                   type="button"
                   onClick={goNext}
                   aria-label={m.common.next}
-                  className="qg-fade-up inline-flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-primary-500)] text-[var(--ink-on-primary)] shadow-[var(--shadow-md)] hover:bg-[var(--color-primary-600)]"
+                  className="qg-fade-up inline-flex h-16 w-16 items-center justify-center rounded-full bg-[var(--action)] text-[var(--ink-on-primary)] shadow-[var(--shadow-md)] hover:bg-[var(--action-hover)]"
                 >
                   <Icon name="next" className="h-8 w-8" />
                 </button>
@@ -164,7 +164,7 @@ function AllDoneCard({ onAgain }: { onAgain: () => void }) {
       <div className="flex flex-wrap justify-center gap-3 pt-2">
         <Link
           to="/"
-          className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--color-primary-500)] px-6 font-display text-[18px] font-semibold text-[var(--ink-on-primary)] shadow-[var(--shadow-sm)] hover:bg-[var(--color-primary-600)]"
+          className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--color-primary-500)] px-6 font-display text-[18px] font-semibold text-[var(--ink-on-primary)] shadow-[var(--shadow-sm)] hover:bg-[var(--action-hover)]"
         >
           <Icon name="back" />
           {m.common.home}
