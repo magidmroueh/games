@@ -7,7 +7,7 @@ const en = {
   app: {
     name: 'Quiet Games',
     tagline: 'Calm games to learn and wonder',
-    description: '22 calm learning games for kids aged 5 to 10. No ads, no scores, no timers. Works offline.',
+    description: '22 calm learning games for kids aged 5 to 10: counting, logic, science and drawing. No ads, no scores, no timers. Works offline.',
     shareImageAlt: 'Quiet Games: calm learning games for kids, with pictures of a few of the games',
   },
   common: {
