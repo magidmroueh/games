@@ -27,6 +27,8 @@ export function Game(_props: GameProps) {
   const [wide, setWide] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef(grid);
+  const savedTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(savedTimer.current), []);
   useEffect(() => {
     gridRef.current = grid;
   }, [grid]);
@@ -72,7 +74,8 @@ export function Game(_props: GameProps) {
     setTunes(next);
     writeJson(KEY, next);
     setJustSaved(true);
-    window.setTimeout(() => setJustSaved(false), 1500);
+    window.clearTimeout(savedTimer.current);
+    savedTimer.current = window.setTimeout(() => setJustSaved(false), 1500);
   };
 
   const askSound = !state.sound && !asked;

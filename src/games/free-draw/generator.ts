@@ -53,3 +53,30 @@ export function makeStamp(stamp: StampKind, colour: DrawColour, width: number, x
 
 /** Stamp size in drawing units: the thin brush gives small stamps, the thick brush big ones. */
 export const stampScale = (width: number) => (width >= WIDTHS[1] ? 2.4 : 1.5);
+
+const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+function cleanStroke(raw: unknown): DrawStroke | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const s = raw as Partial<DrawStroke>;
+  if (typeof s.colour !== 'string' || !finite(s.width) || !Array.isArray(s.pts)) return null;
+  if (s.pts.length % 2 !== 0 || !s.pts.every(finite)) return null;
+  if (s.stamp !== undefined && !(STAMPS as readonly unknown[]).includes(s.stamp)) return null;
+  const out: DrawStroke = { colour: s.colour as InkColour, width: s.width, pts: s.pts };
+  if (s.stamp) out.stamp = s.stamp;
+  return out;
+}
+
+/** Saved drawings as read from storage: anything malformed is dropped, never crashes the page. */
+export function cleanGallery(raw: unknown): SavedDrawing[] {
+  if (!Array.isArray(raw)) return [];
+  const out: SavedDrawing[] = [];
+  for (const d of raw) {
+    if (!d || typeof d !== 'object' || !Array.isArray((d as SavedDrawing).strokes)) continue;
+    const { id, strokes, h } = d as SavedDrawing;
+    const clean = strokes.map(cleanStroke).filter((x): x is DrawStroke => x !== null);
+    if (!clean.length || out.some((o) => o.id === id)) continue;
+    out.push({ id: finite(id) ? id : out.length, strokes: clean, ...(finite(h) && h > 0 ? { h } : {}) });
+  }
+  return out.slice(0, GALLERY_MAX);
+}

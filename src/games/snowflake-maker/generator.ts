@@ -45,4 +45,21 @@ export function addToGallery(gallery: SavedFlake[], strokes: Stroke[], id: numbe
   return [{ id, strokes }, ...gallery].slice(0, GALLERY_MAX);
 }
 
+const isPt = (p: unknown): p is Pt =>
+  Array.isArray(p) && p.length === 2 && p.every((v) => typeof v === 'number' && Number.isFinite(v));
+
+/** Saved snowflakes as read from storage: anything malformed is dropped, never crashes the page. */
+export function cleanGallery(raw: unknown): SavedFlake[] {
+  if (!Array.isArray(raw)) return [];
+  const out: SavedFlake[] = [];
+  for (const f of raw) {
+    if (!f || typeof f !== 'object' || !Array.isArray((f as SavedFlake).strokes)) continue;
+    const { id, strokes } = f as SavedFlake;
+    const clean = strokes.filter((s): s is Stroke => Array.isArray(s) && s.length > 0 && s.every(isPt));
+    if (!clean.length || out.some((o) => o.id === id)) continue;
+    out.push({ id: typeof id === 'number' && Number.isFinite(id) ? id : out.length, strokes: clean });
+  }
+  return out.slice(0, GALLERY_MAX);
+}
+
 const round = (v: number) => Math.round(v * 1000) / 1000;

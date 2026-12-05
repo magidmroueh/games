@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../types';
-import { addPoint, addToGallery, type SavedFlake, type Stroke } from './generator';
+import { addPoint, addToGallery, cleanGallery, type SavedFlake, type Stroke } from './generator';
 import { Flake } from './art';
 import { PillButton, Prompt } from '~/components/ui';
 import { Icon } from '~/components/icons';
@@ -15,11 +15,14 @@ export function Game(_props: GameProps) {
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [gallery, setGallery] = useState<SavedFlake[]>([]);
   const [justSaved, setJustSaved] = useState(false);
-  const drawing = useRef(false);
+  /** The one pointer drawing right now; a second finger or a palm must not join the line. */
+  const drawing = useRef<number | null>(null);
+  const savedTimer = useRef(0);
   const svgRef = useRef<SVGSVGElement>(null);
+  useEffect(() => () => window.clearTimeout(savedTimer.current), []);
 
   useEffect(() => {
-    setGallery(readJson<SavedFlake[]>(KEY, []));
+    setGallery(cleanGallery(readJson<unknown>(KEY, [])));
   }, []);
 
   const point = (e: React.PointerEvent): [number, number] => {
@@ -35,7 +38,8 @@ export function Game(_props: GameProps) {
     playSound('correct');
     setJustSaved(true);
     setStrokes([]);
-    window.setTimeout(() => setJustSaved(false), 1500);
+    window.clearTimeout(savedTimer.current);
+    savedTimer.current = window.setTimeout(() => setJustSaved(false), 1500);
   };
 
   const hasDrawing = strokes.some((s) => s.length > 0);
@@ -50,17 +54,18 @@ export function Game(_props: GameProps) {
         role="img"
         aria-label={t.canvas}
         onPointerDown={(e) => {
+          if (drawing.current !== null) return;
           e.currentTarget.setPointerCapture(e.pointerId);
-          drawing.current = true;
+          drawing.current = e.pointerId;
           setStrokes((s) => [...s, addPoint([], point(e))]);
         }}
         onPointerMove={(e) => {
-          if (!drawing.current) return;
+          if (drawing.current !== e.pointerId) return;
           const p = point(e);
           setStrokes((s) => [...s.slice(0, -1), addPoint(s[s.length - 1] ?? [], p)]);
         }}
-        onPointerUp={() => (drawing.current = false)}
-        onPointerCancel={() => (drawing.current = false)}
+        onPointerUp={(e) => e.pointerId === drawing.current && (drawing.current = null)}
+        onPointerCancel={(e) => e.pointerId === drawing.current && (drawing.current = null)}
       >
         <circle r="1.05" fill="#1e2447" />
         {Array.from({ length: 6 }, (_, k) => (

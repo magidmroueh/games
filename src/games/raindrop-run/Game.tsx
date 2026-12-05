@@ -36,8 +36,15 @@ export function Game({ level, seed, onSolved }: GameProps) {
   const [landing, setLanding] = useState<Landing | null>(null);
   const [solved, setSolved] = useState(false);
   const raf = useRef(0);
+  const backTimer = useRef(0);
 
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(raf.current);
+      window.clearTimeout(backTimer.current);
+    },
+    [],
+  );
 
   const go = () => {
     if (phase !== 'idle' || solved) return;
@@ -54,7 +61,7 @@ export function Game({ level, seed, onSolved }: GameProps) {
         onSolved();
       } else {
         playSound('tap');
-        window.setTimeout(() => {
+        backTimer.current = window.setTimeout(() => {
           setDrop([p.dropX, START_Y]);
           setPhase('idle');
         }, 1600);

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../types';
 import {
-  addPoint, addToGallery, COLOURS, ERASER, eraserWidth, H, makeStamp, STAMPS, W, WIDTHS,
+  addPoint, addToGallery, cleanGallery, COLOURS, ERASER, eraserWidth, H, makeStamp, STAMPS, W, WIDTHS,
   type DrawColour, type DrawStroke, type SavedDrawing, type StampKind,
 } from './generator';
 import { StampShape, Strokes } from './art';
@@ -41,11 +41,14 @@ export function Game(_props: GameProps) {
   const [gallery, setGallery] = useState<SavedDrawing[]>([]);
   const [justSaved, setJustSaved] = useState(false);
   const [paperH, setPaperH] = useState(H);
-  const drawing = useRef(false);
+  /** The one pointer drawing right now; a second finger or a palm must not join the line. */
+  const drawing = useRef<number | null>(null);
+  const savedTimer = useRef(0);
   const svgRef = useRef<SVGSVGElement>(null);
+  useEffect(() => () => window.clearTimeout(savedTimer.current), []);
 
   useEffect(() => {
-    setGallery(readJson<SavedDrawing[]>(KEY, []));
+    setGallery(cleanGallery(readJson<unknown>(KEY, [])));
   }, []);
 
   // The paper fills the space it is given; its drawing height follows its shape.
@@ -88,7 +91,8 @@ export function Game(_props: GameProps) {
     setStrokes([]);
     setCleared(null);
     setJustSaved(true);
-    window.setTimeout(() => setJustSaved(false), 1500);
+    window.clearTimeout(savedTimer.current);
+    savedTimer.current = window.setTimeout(() => setJustSaved(false), 1500);
   };
   const thick = width === WIDTHS[1];
   const clear = () => {
@@ -124,23 +128,24 @@ export function Game(_props: GameProps) {
             role="img"
             aria-label={t.paper}
             onPointerDown={(e) => {
+              if (drawing.current !== null) return;
               const [x, y] = pos(e);
               if (tool === 'stamp') {
                 setStrokes((s) => [...s, makeStamp(stamp, colour, width, x, y, paperH)]);
                 return;
               }
               e.currentTarget.setPointerCapture(e.pointerId);
-              drawing.current = true;
+              drawing.current = e.pointerId;
               const mark = tool === 'eraser' ? { colour: ERASER, width: eraserWidth(width), pts: [] } : { colour, width, pts: [] };
               setStrokes((s) => [...s, addPoint(mark, x, y, paperH)]);
             }}
             onPointerMove={(e) => {
-              if (!drawing.current) return;
+              if (drawing.current !== e.pointerId) return;
               const [x, y] = pos(e);
               setStrokes((s) => [...s.slice(0, -1), addPoint(s[s.length - 1]!, x, y, paperH)]);
             }}
-            onPointerUp={() => (drawing.current = false)}
-            onPointerCancel={() => (drawing.current = false)}
+            onPointerUp={(e) => e.pointerId === drawing.current && (drawing.current = null)}
+            onPointerCancel={(e) => e.pointerId === drawing.current && (drawing.current = null)}
           >
             <rect width={W} height={paperH} fill={PAPER} />
             <Strokes strokes={strokes} />

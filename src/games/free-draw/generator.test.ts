@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addPoint, addToGallery, GALLERY_MAX, H, makeStamp, stampScale, STAMPS, W, WIDTHS, ERASER, eraserWidth, type DrawStroke } from './generator';
+import { addPoint, addToGallery, cleanGallery, GALLERY_MAX, H, makeStamp, stampScale, STAMPS, W, WIDTHS, ERASER, eraserWidth, type DrawStroke } from './generator';
 
 const empty: DrawStroke = { colour: '#3a82cc', width: 6, pts: [] };
 
@@ -32,5 +32,20 @@ describe('free draw', () => {
     const e = addPoint({ colour: ERASER, width: eraserWidth(WIDTHS[0]), pts: [] }, 10, 10);
     expect(e.colour).toBe('#fbf7f2');
     expect(e.width).toBeGreaterThan(WIDTHS[1]);
+  });
+
+  it('cleans a saved gallery: malformed data is dropped, good drawings are kept', () => {
+    expect(cleanGallery('nope')).toEqual([]);
+    expect(cleanGallery({ a: 1 })).toEqual([]);
+    const line: DrawStroke = { colour: '#3a82cc', width: 6, pts: [1, 2, 30, 40] };
+    const stamp: DrawStroke = { colour: '#e0605a', width: 16, pts: [5, 5], stamp: 'star' };
+    const raw = [
+      { id: 1 },
+      { id: 2, strokes: [{ colour: '#000', width: 6, pts: [1, 2, 3] }] },
+      { id: 3, strokes: [{ ...stamp, stamp: 'dragon' }] },
+      { id: 4, strokes: [line, { colour: 5, width: 6, pts: [] }], h: 520 },
+      { id: 5, strokes: [stamp], h: -1 },
+    ];
+    expect(cleanGallery(raw)).toEqual([{ id: 4, strokes: [line], h: 520 }, { id: 5, strokes: [stamp] }]);
   });
 });
