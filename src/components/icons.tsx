@@ -109,6 +109,7 @@ const paths = {
   pencil: <path d="M4 20l1-4L16 5l3 3L8 19ZM14 7l3 3" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   eraser: <path d="m14.5 4.5 5 5-9 9H6l-2.5-2.5a1.4 1.4 0 0 1 0-2ZM9 10l5 5M10.5 18.5H20" />,
+  stop: <rect x="6.5" y="6.5" width="11" height="11" rx="2.5" />,
   expand: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
   shrink: <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />,
 } as const;

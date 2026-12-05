@@ -64,6 +64,7 @@ const en = {
     'sunbeam-mirrors': { title: 'Sunbeam mirrors', blurb: 'Turn mirrors to light a flower' },
     'lantern-circuit': { title: 'Lantern circuit', blurb: 'Close the loop, light the lantern' },
     'raindrop-run': { title: 'Raindrop run', blurb: 'Tilt ramps to fill the bucket' },
+    'rain-music': { title: 'Rain music', blurb: 'Tap drops to make a tune' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -351,6 +352,24 @@ const en = {
       bucket: 'Into the bucket!',
       rolling: 'Rolling…',
       scene: 'Rain scene: a cloud, ramps and a bucket below',
+    },
+    rainMusic: {
+      prompt: 'Tap drops, then play',
+      askSound: 'Turn on sound?',
+      soundYes: 'Yes, sound on',
+      soundNo: 'Not now',
+      grid: 'Rain music: 8 beats, 5 notes',
+      drop: (beat: number, note: string) => `Beat ${beat}, ${note} note`,
+      notes: ['highest', 'high', 'middle', 'low', 'lowest'] as string[],
+      play: 'Play',
+      stop: 'Stop',
+      slower: 'Slower',
+      clear: 'Clear',
+      save: 'Save tune',
+      saved: 'Saved',
+      tunes: 'My tunes',
+      empty: 'Saved tunes appear here.',
+      load: (n: number) => `Play tune ${n}`,
     },
   },
 };

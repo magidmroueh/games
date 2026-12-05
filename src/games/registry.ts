@@ -20,6 +20,7 @@ import { shapeHarbour } from './shape-harbour';
 import { sunbeamMirrors } from './sunbeam-mirrors';
 import { lanternCircuit } from './lantern-circuit';
 import { raindropRun } from './raindrop-run';
+import { rainMusic } from './rain-music';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -48,6 +49,7 @@ export const GAMES: GameDef[] = [
   // Create
   snowflakeMaker,
   freeDraw,
+  rainMusic,
 ];
 
 export function getGame(id: string): GameDef | undefined {

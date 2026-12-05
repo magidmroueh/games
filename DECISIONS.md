@@ -70,3 +70,11 @@ A 4×3 board with 64 px cells and one loop around the edge, with the battery on 
 
 ## Raindrop run
 The motion is simple and deterministic, with no physics engine. The drop falls straight down. When it meets a ramp it rolls to the ramp's lower end, then falls straight down again. The angle matters in two ways: a steeper ramp is narrower, so it can miss the drop, and its lower end lands elsewhere. Each ramp has 3 or 4 fixed angles (never flat, so the drop never stops). A tap moves to the next angle, and small dots show which one is set. "Go" plays the run slowly (120 scene units a second); with reduced motion it jumps straight to the end. A miss shows a soft ripple and a note, and the drop drifts back to the cloud. I read "a gap to cross" (L3) as an open gap in the ground between the cloud and the bucket, which the ramps must carry the drop across. Tests check every tilt combination: some tilt wins, every winning tilt uses every ramp, and no puzzle starts solved.
+
+## Rain music
+- **Grid:** 8 beats by 5 notes. Eight 56 px drops need about 480 px, but a phone gives about 300, so on narrow screens the grid turns sideways: beats run downward and the 5 notes are columns. Where there is room (tablet or desktop), it is the 8×5 grid as specified. Every drop is a 56 px button either way.
+- **Sound:** notes come from a five-note (pentatonic) scale, A G E D C, using soft triangle tones from Web Audio with no audio files. A test checks that no two notes are a semitone apart.
+- **Tempo:** 520 ms per beat, or 800 ms with "Slower".
+- **Asking about sound:** while sound is off, a single "Turn on sound?" card appears each time the game opens. "Yes" turns on the global sound setting, so it matches grown-up settings. "Not now" hides the card, and everything still works visually.
+- **No surprise audio:** the audio context is created only inside a tap (Play, a drop, or "Yes"). A browser check confirmed no context exists on load.
+- **Saved tunes:** up to 6 are kept in localStorage, newest first; data is cleaned on load, and tapping a saved tune loads it.

@@ -15,12 +15,12 @@ function audio(): AudioContext | null {
   return ctx;
 }
 
-function tone(freq: number, start: number, duration: number, gain = 0.05) {
+function tone(freq: number, start: number, duration: number, gain = 0.05, type: OscillatorType = 'sine') {
   const a = audio();
   if (!a) return;
   const osc = a.createOscillator();
   const g = a.createGain();
-  osc.type = 'sine';
+  osc.type = type;
   osc.frequency.value = freq;
   const t0 = a.currentTime + start;
   g.gain.setValueAtTime(0, t0);
@@ -45,4 +45,18 @@ export function playSound(name: SoundName) {
     tone(523.25, 0.18, 0.6);
     tone(659.25, 0.36, 0.8);
   }
+}
+
+/**
+ * One soft musical note (rain music). Plays only when sound is on, and only ever
+ * from a tap or a loop the child started with a tap.
+ */
+export function playNote(freq: number) {
+  if (!getProgress().sound) return;
+  tone(freq, 0, 0.9, 0.06, 'triangle');
+}
+
+/** Wake the audio context inside a tap so later notes can play (iOS needs this). */
+export function unlockAudio() {
+  audio();
 }
