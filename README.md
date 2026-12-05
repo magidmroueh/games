@@ -83,6 +83,10 @@ A grown-up sets the child's age once, in the small gear menu. The level then app
 
 The dots beside each game's title show the current level. Every puzzle is generated from a seed, so the games never run out. The same seed always gives the same puzzle.
 
+## Play time
+
+Grown-ups can set **play time before a rest** in settings (Off, 10, 15, 20 or 30 minutes; 15 by default). Only time on a game screen counts, and there is no countdown on screen. When the time is used up, the child finishes the puzzle they are on, then sees a calm *Time for a rest* card. The games stay locked until a grown-up unlocks more time with a press-and-hold and a quick sum. Changing the setting needs the same check.
+
 ## Privacy
 
 Nothing leaves the device. There are no accounts, no analytics, no tracking, no cookies, no backend and no environment variables. The only things stored are in the browser's `localStorage`:

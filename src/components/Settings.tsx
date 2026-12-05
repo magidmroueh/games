@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AdultGate } from './AdultGate';
+import { LIMIT_OPTIONS, minutesUsed, usePlaytime } from '~/lib/playtime';
 import { Card, Eyebrow, Title } from './ui';
 import { Icon } from './icons';
 import { m } from '~/i18n/messages';
@@ -111,7 +113,38 @@ export function SettingsPanel() {
         />
       </div>
 
+      <PlaytimeSetting />
+
       <p className="text-[13px] text-[var(--ink-mute)]">{m.settings.privacy}</p>
     </Card>
+  );
+}
+
+/** The play-time limit. Changing it needs the grown-up check, so a child can't switch it off. */
+function PlaytimeSetting() {
+  const { state, setLimit } = usePlaytime();
+  const [pending, setPending] = useState<number | null>(null);
+  return (
+    <div className="flex flex-col gap-2">
+      <Eyebrow>{m.settings.playtime}</Eyebrow>
+      <Segmented<number>
+        label={m.settings.playtime}
+        value={pending ?? state.limitMin}
+        onChange={(v) => setPending(v === state.limitMin ? null : v)}
+        options={LIMIT_OPTIONS.map((v) => ({ value: v, label: v === 0 ? m.settings.playtimeOff : m.settings.playtimeMin(v) }))}
+      />
+      {pending !== null ? (
+        <AdultGate
+          purpose={m.settings.playtimeChange}
+          onCancel={() => setPending(null)}
+          onPass={() => {
+            setLimit(pending);
+            setPending(null);
+          }}
+        />
+      ) : (
+        state.limitMin > 0 && <p className="text-[13px] text-[var(--ink-mute)]">{m.settings.playtimeUsed(minutesUsed(state), state.limitMin)}</p>
+      )}
+    </div>
   );
 }

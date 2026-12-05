@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Eyebrow } from '~/components/ui';
 import { GearButton, SettingsPanel } from '~/components/Settings';
+import { RestCard } from '~/components/RestCard';
+import { usePlaytime } from '~/lib/playtime';
 import { GAMES } from '~/games/registry';
 import { CATEGORIES, tintStyle, type GameDef } from '~/games/types';
 import { m } from '~/i18n/messages';
@@ -10,6 +12,7 @@ export const Route = createFileRoute('/')({ component: Home });
 
 function Home() {
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const { locked } = usePlaytime();
   return (
     <main className="mx-auto flex w-full max-w-[420px] flex-col gap-4 px-5 pt-4 pb-12 sm:max-w-[560px]">
       <header className="flex items-center justify-between gap-3 pt-2">
@@ -22,7 +25,9 @@ function Home() {
 
       {settingsOpen && <SettingsPanel />}
 
-      {CATEGORIES.map((cat) => {
+      {locked && <RestCard />}
+
+      {!locked && CATEGORIES.map((cat) => {
         const games = GAMES.filter((g) => g.meta.category === cat);
         if (!games.length) return null;
         return (

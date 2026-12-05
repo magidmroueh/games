@@ -3,9 +3,11 @@ import { Link } from '@tanstack/react-router';
 import { Card, Eyebrow, PillButton, Title } from './ui';
 import { Icon } from './icons';
 import { RestArt } from './art';
+import { RestCard } from './RestCard';
 import { GearButton, SettingsPanel } from './Settings';
 import { m } from '~/i18n/messages';
 import { useProgress } from '~/lib/useProgress';
+import { FREE_PLAY_GRACE_MS, usePlayClock, usePlaytime } from '~/lib/playtime';
 import { playSound } from '~/lib/sound';
 import { cn } from '~/lib/utils';
 import { puzzleSeed, tintStyle, type GameDef } from '~/games/types';
@@ -53,7 +55,34 @@ export function GameShell({ game }: { game: GameDef }) {
   const [showNext, setShowNext] = useState(false);
   const [done, setDone] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // Play-time limit: the rest card replaces the game at the next natural stop.
+  const { locked } = usePlaytime();
+  const [rest, setRest] = useState(false);
+  const [finishing, setFinishing] = useState(false);
   const nextRef = useRef<HTMLButtonElement>(null);
+  usePlayClock(session !== null && !done && !rest);
+
+  // Opened while time is already up: rest straight away.
+  useEffect(() => {
+    if (session !== null && locked && !finishing) {
+      if (meta.freePlay) setFinishing(true);
+      else if (!solved && index === 0 && !rest) setRest(true);
+    }
+    // only on first mount of a session
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session]);
+
+  // Free play (drawing, music) has no "next": time runs out → a short, quiet grace to finish, then rest.
+  useEffect(() => {
+    if (!meta.freePlay || !locked || rest) return;
+    setFinishing(true);
+    const id = window.setTimeout(() => setRest(true), FREE_PLAY_GRACE_MS);
+    return () => window.clearTimeout(id);
+  }, [meta.freePlay, locked, rest]);
+
+  useEffect(() => {
+    if (!locked) setFinishing(false);
+  }, [locked]);
 
   // Session number is client-only (localStorage), so the puzzle mounts after hydration.
   useEffect(() => {
@@ -85,6 +114,12 @@ export function GameShell({ game }: { game: GameDef }) {
   const goNext = () => {
     setSolved(false);
     setShowNext(false);
+    if (locked) {
+      // Time is up: the puzzle just finished was the last one for now.
+      setRest(true);
+      setIndex((i) => i + 1);
+      return;
+    }
     if (index + 1 >= PUZZLES_PER_SESSION) {
       playSound('done');
       setDone(true);
@@ -92,6 +127,7 @@ export function GameShell({ game }: { game: GameDef }) {
   };
 
   const restart = () => {
+    if (locked) return setRest(true);
     setSession(nextSession(meta.id));
     setIndex(0);
     setDone(false);
@@ -111,7 +147,22 @@ export function GameShell({ game }: { game: GameDef }) {
 
       {settingsOpen && <SettingsPanel />}
 
-      {done ? (
+      {finishing && !rest && (
+        <div className="qg-fade-up flex items-center justify-center gap-2 rounded-full bg-[var(--surface)] px-4 py-2 text-[15px] font-medium text-[var(--ink-soft)] shadow-[var(--shadow-sm)]" role="status">
+          <Icon name="moon" className="h-5 w-5 text-[var(--color-accent-500)]" />
+          {m.rest.finishUp}
+        </div>
+      )}
+
+      {rest ? (
+        <RestCard showHome onUnlocked={() => {
+          setRest(false);
+          setFinishing(false);
+          setDone(false);
+          setSession(nextSession(meta.id));
+          setIndex(0);
+        }} />
+      ) : done ? (
         <AllDoneCard onAgain={restart} />
       ) : (
         <Card className={cn('flex flex-col gap-4', meta.freePlay ? 'p-2 sm:p-3' : 'p-3 sm:p-4')}>
@@ -170,7 +221,7 @@ function AllDoneCard({ onAgain }: { onAgain: () => void }) {
       <div className="flex flex-wrap justify-center gap-3 pt-2">
         <Link
           to="/"
-          className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--color-primary-500)] px-6 font-display text-[18px] font-semibold text-[var(--ink-on-primary)] shadow-[var(--shadow-sm)] hover:bg-[var(--action-hover)]"
+          className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--action)] px-6 font-display text-[18px] font-semibold text-[var(--ink-on-primary)] shadow-[var(--shadow-sm)] hover:bg-[var(--action-hover)]"
         >
           <Icon name="back" />
           {m.common.home}
