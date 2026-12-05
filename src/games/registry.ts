@@ -17,6 +17,7 @@ import { paperBoat } from './paper-boat';
 import { freeDraw } from './free-draw';
 import { coinJar } from './coin-jar';
 import { shapeHarbour } from './shape-harbour';
+import { sunbeamMirrors } from './sunbeam-mirrors';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -39,6 +40,7 @@ export const GAMES: GameDef[] = [
   colourMixer,
   seedLab,
   shadowClock,
+  sunbeamMirrors,
   // Create
   snowflakeMaker,
   freeDraw,

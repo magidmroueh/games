@@ -61,6 +61,7 @@ const en = {
     'free-draw': { title: 'Free draw', blurb: 'Draw anything you like' },
     'coin-jar': { title: 'Coin jar', blurb: 'Drop in just the right coins' },
     'shape-harbour': { title: 'Shape harbour', blurb: 'Fit the shapes into a picture' },
+    'sunbeam-mirrors': { title: 'Sunbeam mirrors', blurb: 'Turn mirrors to light a flower' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -297,6 +298,18 @@ const en = {
       piece: (shape: string, n: number) => `${shape}, piece ${n}`,
       pieces: 'Pieces',
       shapes: { triangle: 'Triangle', square: 'Square', rectangle: 'Rectangle', shape: 'Shape' },
+    },
+    sunbeam: {
+      prompt: 'Light up the flower',
+      promptTwo: 'Light up both flowers',
+      open: 'The flower opens!',
+      bothOpen: 'Both flowers open!',
+      board: 'Sunbeam board. Tap a mirror to turn it.',
+      mirror: (n: number, angle: string) => `Mirror ${n}, ${angle}. Tap to turn.`,
+      angles: ['lying flat', 'leaning right', 'standing up', 'leaning left'] as string[],
+      flowerOpen: 'Flower in the light',
+      flowerClosed: 'Flower waiting for light',
+      litCount: (n: number) => `${n} of 2 flowers in the light`,
     },
   },
 };
