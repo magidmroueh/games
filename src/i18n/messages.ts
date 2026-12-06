@@ -126,6 +126,7 @@ const en = {
     'pixel-quilt': { title: 'Pixel quilt', blurb: 'Copy a little square picture' },
     'mirror-half': { title: 'Mirror half', blurb: 'Fill in the other half' },
     'pattern-tiles': { title: 'Pattern tiles', blurb: 'Draw one tile, make wallpaper' },
+    'bridge-builder': { title: 'Bridge builder', blurb: 'Make triangles so the cart can cross' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -688,6 +689,24 @@ const en = {
       gallery: 'My designs',
       galleryEmpty: 'Saved designs appear here.',
       load: (n: number) => `Open design ${n}`,
+    },
+    bridge: {
+      prompt: 'Fix the bridge',
+      promptTwo: 'Build triangles, then go',
+      promptHeavy: 'Two rows of triangles',
+      holds: 'The bridge holds!',
+      board: (heavy: boolean, open: number, pile: number) =>
+        `A bridge between two cliffs${heavy ? ' for a heavy cart' : ''}. ${open} empty ${open === 1 ? 'place' : 'places'} for a beam${pile >= 0 ? `, ${pile} ${pile === 1 ? 'beam' : 'beams'} in the pile` : ''}.`,
+      slot: (i: number, n: number, road: boolean) => `Empty place ${i} of ${n}, ${road ? 'in the road' : 'under the road'}. Tap to put a beam here.`,
+      placed: (i: number) => `Your beam ${i}. Tap to take it back.`,
+      beam: 'Beam. Drag it to an empty place.',
+      pile: (n: number) => `Pile of beams, ${n} left`,
+      go: 'Send the cart across',
+      goHeavy: 'Send the heavy cart across',
+      gap: 'The road has a gap.',
+      needTriangle: 'Each joint on the road needs a triangle.',
+      needSecond: 'A heavy cart needs a second row of triangles.',
+      noBeams: 'No beams left. Tap one of yours to take it back.',
     },
   },
 };
