@@ -140,3 +140,14 @@ Weights hang at whole distances 1–4. Heavier chime tubes are drawn longer, and
 - **Placing:** drag from the tray, or tap a weight then a mark (also with the keyboard). Tap a hung weight to take it off.
 - **Uniqueness:** tests check that exactly one placement balances each puzzle and that the empty beam always tips.
 - **Known limit:** the four right-side marks are about 34 px apart on a phone. Each mark's target is 56 px tall but only as wide as that spacing, and a drag snaps to the nearest open mark.
+
+## Windmill gears
+- **Animation:** the gears really mesh. Each gear turns at the first gear's speed × (its teeth ÷ the first gear's teeth); neighbours turn opposite ways, and each gear's starting phase puts teeth into gaps. The windmill's blades sit on the first gear's axle. A run is slow (2.6 s per turn of the first gear); with reduced motion it jumps to the end.
+- **Flow:** pick a guess, then press Go. The gears always run, so after a wrong guess the child sees what really happens. That guess fades and another can be tried. L3 shows turn counters on the first and last gear during the run.
+- **Level details:** L1 direction uses arrow pictures, no words. L2 shows tooth counts. L3 uses tooth counts of 8, 12, 16 or 24, so answers are whole numbers or halves (shown as ½).
+- **Hint:** never gives the answer. For the 3-choice questions it fades one wrong choice while two remain. For the 2-arrow direction question it shows which way the second gear turns, only in chains of 3 or more, so it never shows the last gear.
+
+## Stepping stones
+- **Generator:** builds the layers, then checks every route, wrong ones included, so no total ever goes below 0, above the level's ceiling (20 at L1, 100 after), or into a fraction. It keeps the puzzle only if exactly one route lands on the target. Division therefore appears only where every value reaching it divides evenly; a test checks this.
+- **Moves:** hop up one row at a time. Tapping an earlier row re-picks it and clears the rows after it. The running total shows on the stone you stand on, with a small frog. A complete route that misses just says where it landed.
+- **L3 hidden start:** I read "works backwards from the target" as one fixed route with a hidden start, and three possible starts to choose from. All three are safe on the route (never negative or fractional), and only one lands on the lily pad.
