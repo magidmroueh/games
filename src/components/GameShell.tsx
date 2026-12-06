@@ -7,7 +7,7 @@ import { RestCard } from './RestCard';
 import { GearButton, SettingsPanel } from './Settings';
 import { m } from '~/i18n/messages';
 import { useProgress } from '~/lib/useProgress';
-import { FREE_PLAY_GRACE_MS, usePlayClock, usePlaytime } from '~/lib/playtime';
+import { usePlayClock, usePlaytime } from '~/lib/playtime';
 import { playSound } from '~/lib/sound';
 import { clearSavedPuzzle, PuzzleShellContext, type ShellHelpers } from '~/lib/puzzle';
 import { readJson, writeJson } from '~/lib/storage';
@@ -64,7 +64,6 @@ export function GameShell({ game }: { game: GameDef }) {
   // Play-time limit: the rest card replaces the game at the next natural stop.
   const { locked } = usePlaytime();
   const [rest, setRest] = useState(false);
-  const [finishing, setFinishing] = useState(false);
   const nextRef = useRef<HTMLButtonElement>(null);
   usePlayClock(session !== null && !done && !rest);
   // Never more puzzles than this level has genuinely different ones.
@@ -99,27 +98,10 @@ export function GameShell({ game }: { game: GameDef }) {
     clearSavedPuzzle(meta.id);
   }, [meta.resume, meta.id, done]);
 
-  // Opened while time is already up: rest straight away.
+  // Time is up: the rest card replaces the game at once, mid-puzzle or mid-drawing.
   useEffect(() => {
-    if (session !== null && locked && !finishing) {
-      if (meta.freePlay) setFinishing(true);
-      else if (!solved && !rest) setRest(true);
-    }
-    // only on first mount of a session
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session]);
-
-  // Free play (drawing, music) has no "next": time runs out → a short, quiet grace to finish, then rest.
-  useEffect(() => {
-    if (!meta.freePlay || !locked || rest) return;
-    setFinishing(true);
-    const id = window.setTimeout(() => setRest(true), FREE_PLAY_GRACE_MS);
-    return () => window.clearTimeout(id);
-  }, [meta.freePlay, locked, rest]);
-
-  useEffect(() => {
-    if (!locked) setFinishing(false);
-  }, [locked]);
+    if (session !== null && locked && !rest) setRest(true);
+  }, [session, locked, rest]);
 
   // Session number is client-only (localStorage), so the puzzle mounts after hydration.
   useEffect(() => {
@@ -190,21 +172,9 @@ export function GameShell({ game }: { game: GameDef }) {
 
       {settingsOpen && <SettingsPanel />}
 
-      {finishing && !rest && (
-        <div className="qg-fade-up flex items-center justify-center gap-2 rounded-full bg-[var(--surface)] px-4 py-2 text-[15px] font-medium text-[var(--ink-soft)] shadow-[var(--shadow-sm)]" role="status">
-          <Icon name="moon" className="h-5 w-5 text-[var(--color-accent-500)]" />
-          {m.rest.finishUp}
-        </div>
-      )}
-
       {rest ? (
-        <RestCard showHome onUnlocked={() => {
-          setRest(false);
-          setFinishing(false);
-          setDone(false);
-          setSession(nextSession(meta.id));
-          setIndex(0);
-        }} />
+        // After a grown-up unlocks more time, the child returns to the same puzzle.
+        <RestCard showHome onUnlocked={() => setRest(false)} />
       ) : done ? (
         <AllDoneCard onAgain={restart} />
       ) : (

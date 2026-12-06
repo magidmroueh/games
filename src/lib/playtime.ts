@@ -19,8 +19,6 @@ export const DEFAULT_PLAYTIME: PlaytimeState = { limitMin: 15, usedMs: 0 };
 /** Longest gap one tick may count, so a sleeping device or a paused tab adds nothing. */
 export const MAX_TICK_MS = 10_000;
 export const TICK_MS = 5_000;
-/** Free-play games (drawing, music) get this long after the limit to finish what they are making. */
-export const FREE_PLAY_GRACE_MS = 2 * 60_000;
 
 export const clean = (raw: Partial<PlaytimeState> | null | undefined): PlaytimeState => ({
   limitMin: LIMIT_OPTIONS.includes(raw?.limitMin as (typeof LIMIT_OPTIONS)[number]) ? (raw!.limitMin as number) : DEFAULT_PLAYTIME.limitMin,

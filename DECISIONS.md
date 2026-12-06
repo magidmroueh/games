@@ -93,12 +93,11 @@ The words stay as screen-reader labels, and levels 2 and 3 keep them. Prompts ar
 Every page carries Open Graph and Twitter card tags, built from one helper (`src/lib/share.ts`), so shared links on LinkedIn, WhatsApp, X and others show a title, a line of text and a picture. Game pages use the game's own title and blurb. The picture, `public/og-image.jpg`, is 2400×1260 (a 1200×630 layout at 2×, so it stays sharp on high-resolution screens), a 90%-quality JPEG of about half a megabyte so every app accepts it. It is made by `scripts/og-image.mjs` from the real home-screen thumbnails, so it can be regenerated when the games change. Crawlers need absolute URLs, so the site address lives in one constant. The image is kept out of the offline cache because players never need it.
 
 ## Play-time limit
-A grown-up setting: play time before a rest (Off, 10, 15, 20 or 30 minutes; default 15). Children never see a countdown, so it is not a game timer and does not break the "no timers" rule.
+A grown-up setting: play time before a rest (Off, 10, 15, 20 or 30 minutes; default 15). Children never see a countdown, so it is not a game timer.
 - **What counts:** only time on a visible game screen counts, checked every 5 s. Home, a background tab and a sleeping device don't count, and any gap over 10 s is ignored. The count is stored on this device only.
-- **At the limit:** a puzzle in progress is never cut off. When the child taps Next, a calm "Time for a rest" card with the resting-moon picture appears instead of the next puzzle. Drawing and music games have no "next", so a quiet "Time to finish up" note with a moon icon appears, and the rest card follows 2 minutes later, giving time to save the picture.
-- **Staying locked:** the home screen shows the rest card instead of the games. Opening a game directly does the same.
-- **Unlocking:** only a grown-up can unlock (the owner chose this over a daily reset). Unlocking starts a fresh allowance.
-- **Adult check:** unlocking, and changing the limit, both need a press-and-hold of 3 seconds followed by a two-digit sum with a carry (e.g. 27 + 48). The hold is the main barrier for small children; the sum stops most older ones. A wrong answer just shows a new sum.
+- **At the limit:** the game stops at once. The calm "Time for a rest" card, with the resting-moon picture, replaces the game the moment time is up, mid-puzzle or mid-drawing. There used to be a "finish this puzzle first" rule and a 2-minute grace for drawing and music, but the owner found children could stay in one game far past the limit, so both were removed.
+- **Staying locked:** the home screen and every game show the rest card until a grown-up unlocks more time. Unlocking gives a fresh allowance and returns the child to the same puzzle. Brain teasers also restore their saved progress.
+- **Adult check:** unlocking, and changing the limit, both need a press-and-hold of 3 seconds followed by a two-digit sum with a carry.
 
 ## Brain teasers: shared helpers
 - **Opt-in:** a game uses the `usePuzzle` hook (`src/lib/puzzle.tsx`) to get a move history, saved progress and hints. Games that don't call it are untouched.

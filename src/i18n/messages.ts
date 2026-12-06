@@ -71,7 +71,6 @@ const en = {
   rest: {
     title: 'Time for a rest',
     sub: 'Lovely playing. The games will be here later.',
-    finishUp: 'Time to finish up',
     grownUps: 'Grown-ups: more time',
     unlockPurpose: 'To unlock more play time, show you are a grown-up.',
   },
