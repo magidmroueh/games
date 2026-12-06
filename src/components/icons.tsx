@@ -146,6 +146,7 @@ const paths = {
   turn: <path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4" />,
   pinwheel: <path d="M12 12V3.5L7 8ZM12 12h8.5L16 7ZM12 12v8.5L17 16ZM12 12H3.5L8 17Z" />,
   bridge: <path d="M2.5 9h19M4 9l4 6 4-6 4 6 4-6M8 15h8M2.5 9v10M21.5 9v10" />,
+  tower: <path d="M7 20.5h10M8 20.5v-5h8v5M9 15.5v-4.5h6v4.5M10 11V7h4v4M12 7V3.5" />,
 } as const;
 
 export type IconName = keyof typeof paths;

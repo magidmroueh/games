@@ -127,6 +127,7 @@ const en = {
     'mirror-half': { title: 'Mirror half', blurb: 'Fill in the other half' },
     'pattern-tiles': { title: 'Pattern tiles', blurb: 'Draw one tile, make wallpaper' },
     'bridge-builder': { title: 'Bridge builder', blurb: 'Make triangles so the cart can cross' },
+    'tall-tower': { title: 'Tall tower', blurb: 'Stack blocks that stand in the breeze' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -707,6 +708,19 @@ const en = {
       needTriangle: 'Each joint on the road needs a triangle.',
       needSecond: 'A heavy cart needs a second row of triangles.',
       noBeams: 'No beams left. Tap one of yours to take it back.',
+    },
+    tower: {
+      prompt: 'Stack up to the flag',
+      promptHeavy: 'Keep the heavy block low',
+      stands: 'It stands in the breeze!',
+      breeze: 'Here comes a gentle breeze…',
+      offCentre: 'A block’s middle must sit over the block below.',
+      tooWide: 'A block much wider than the one below sways.',
+      heavyHigh: 'The heavy block wants to be in the bottom two.',
+      area: (have: number, target: number) => `Building place. The tower is ${have} of ${target} steps tall; the flag marks the top.`,
+      pile: 'Blocks to stack',
+      block: (w: number, h: number, heavy: boolean) => `${heavy ? 'Heavy stone block' : h > 1 ? 'Tall block' : 'Block'}, ${w} wide`,
+      takeTop: 'Take the top block off',
     },
   },
 };
