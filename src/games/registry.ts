@@ -44,6 +44,7 @@ import { mirrorHalf } from './mirror-half';
 import { patternTiles } from './pattern-tiles';
 import { bridgeBuilder } from './bridge-builder';
 import { tallTower } from './tall-tower';
+import { leverLift } from './lever-lift';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -98,6 +99,7 @@ export const GAMES: GameDef[] = [
   patternTiles,
   bridgeBuilder,
   tallTower,
+  leverLift,
 ];
 
 export function getGame(id: string): GameDef | undefined {

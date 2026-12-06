@@ -128,6 +128,7 @@ const en = {
     'pattern-tiles': { title: 'Pattern tiles', blurb: 'Draw one tile, make wallpaper' },
     'bridge-builder': { title: 'Bridge builder', blurb: 'Make triangles so the cart can cross' },
     'tall-tower': { title: 'Tall tower', blurb: 'Stack blocks that stand in the breeze' },
+    'lever-lift': { title: 'Lever lift', blurb: 'Slide the pivot, lift the crate' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -721,6 +722,25 @@ const en = {
       pile: 'Blocks to stack',
       block: (w: number, h: number, heavy: boolean) => `${heavy ? 'Heavy stone block' : h > 1 ? 'Tall block' : 'Block'}, ${w} wide`,
       takeTop: 'Take the top block off',
+    },
+    lever: {
+      prompt: 'Lift the crate',
+      promptTwo: 'Slide the pivot, then push',
+      promptThree: 'Find the smallest push',
+      lifted: 'Up it goes!',
+      stays: 'The crate stays down. Try the pivot closer to it.',
+      staysOne: 'The crate stays down. Try the other spot.',
+      staysThree: 'The crate stays down. Move the pivot or pick a bigger push.',
+      smaller: 'It lifts! Could a smaller push do it?',
+      pickPush: 'First pick a push.',
+      board: (weight: number | null, push: number | null) =>
+        `A plank on a pivot, a crate on the left${weight === null ? '' : ` weighing ${weight}`} and a push on the right${push === null ? '' : ` of ${push}`}.`,
+      spot: (i: number, tried: boolean) => `Pivot spot ${i}${tried ? ', tried' : ''}. Tap to put the pivot here and push.`,
+      pivot: 'Pivot. Use the arrow keys or drag to slide it.',
+      where: (crate: number, push: number) => `${crate} ${crate === 1 ? 'step' : 'steps'} from the crate, ${push} from the push`,
+      pushes: 'Pushes',
+      pushName: (i: number, n: number) => `${['Small', 'Medium', 'Large'][i]} push, ${n}`,
+      push: 'Push down',
     },
   },
 };
