@@ -40,6 +40,7 @@ import { compassWalk } from './compass-walk';
 import { worldPuzzle } from './world-puzzle';
 import { birdsEyeView } from './birds-eye-view';
 import { planetLineUp } from './planet-line-up';
+import { dayAndNight } from './day-and-night';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -90,6 +91,7 @@ export const GAMES: GameDef[] = [
   worldPuzzle,
   birdsEyeView,
   planetLineUp,
+  dayAndNight,
 ];
 
 export function getGame(id: string): GameDef | undefined {
