@@ -93,3 +93,37 @@ describe('nature content: tracks and trees', () => {
     expect(by.maple!.leaf.shape).toBe('palmate');
   });
 });
+
+describe('nature content: food chains', () => {
+  const { living, short, long, webs } = nature.food;
+  const ids = living.map((l) => l.id);
+
+  it('names every living thing once, with what it eats', () => {
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(new Set(living.map((l) => l.name)).size).toBe(ids.length);
+    expect(new Set(living.map((l) => l.plural)).size).toBe(ids.length);
+    for (const l of living) {
+      expect(l.name).toMatch(/^[a-z][a-z ]*$/);
+      expect(l.plural).toMatch(/^[a-z][a-z ]*$/);
+      if (l.kind === 'plant') expect(l.eats).toEqual([]);
+      else expect(l.eats.length).toBeGreaterThan(0);
+      for (const e of l.eats) {
+        expect(ids).toContain(e);
+        expect(e).not.toBe(l.id);
+      }
+    }
+  });
+
+  it('never has two living things that eat each other', () => {
+    for (const a of living) for (const b of a.eats) expect(living.find((l) => l.id === b)!.eats).not.toContain(a.id);
+  });
+
+  it('has enough chains and webs, every member known', () => {
+    expect(short.length).toBeGreaterThanOrEqual(5);
+    expect(long.length).toBeGreaterThanOrEqual(4);
+    expect(webs.length).toBeGreaterThanOrEqual(3);
+    for (const c of [...short, ...long, ...webs.flatMap((w) => [...w.arms.flat(), ...w.tail])]) for (const id of [c].flat()) expect(ids).toContain(id);
+    expect(new Set(short.map((c) => c.join())).size).toBe(short.length);
+    expect(new Set(long.map((c) => c.join())).size).toBe(long.length);
+  });
+});

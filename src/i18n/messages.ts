@@ -122,6 +122,7 @@ const en = {
     'sentence-train': { title: 'Sentence train', blurb: 'Put the words in order' },
     'life-circles': { title: 'Life circles', blurb: 'Put each life in order' },
     'whose-tracks': { title: 'Whose tracks?', blurb: 'Read the prints and leaves' },
+    'pond-dinner': { title: 'Pond dinner', blurb: 'Who eats whom?' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -606,6 +607,31 @@ const en = {
       trail: (clue: string) => `A trail of footprints. ${clue}`,
       choices: 'Choices',
       found: (name: string, clue: string) => `A ${name}! ${clue}`,
+    },
+    pondDinner: {
+      prompt: 'Build the food chain',
+      webPrompt: 'Build the food web',
+      startPlant: 'Start with a plant',
+      arrows: 'A plant first. Arrows point to the eater.',
+      board: 'Food chain. Put each living thing just before the one that eats it, starting with a plant.',
+      webBoard: 'Food web. Two short chains, each a plant and the animal that eats it. Both animals are eaten by the same animal, which is eaten by the last one.',
+      slot: (n: number) => `Empty place ${n}`,
+      plantSlot: (n: number) => `Empty place ${n}, for a plant`,
+      placed: (n: number, name: string) => `Place ${n}: ${name}`,
+      gonePlace: (n: number, name: string) => `Place ${n}: ${name}, gone away`,
+      tray: 'Living things',
+      thing: (name: string) => `Living thing: ${name}`,
+      notThere: 'Not there. Who eats whom?',
+      chainDone: (names: string[]) => names.join(' → '),
+      question: (gone: string, asked: string) => `If the ${gone} leave, what happens to the ${asked}?`,
+      answers: 'Answers',
+      more: (x: string) => `More ${x}`,
+      fewer: (x: string) => `Fewer ${x}`,
+      same: 'The same',
+      becauseMore: (eater: string, eaten: string) =>
+        `${eater.charAt(0).toUpperCase()}${eater.slice(1)} eat ${eaten}. With no ${eater}, more ${eaten} are left.`,
+      becauseFewer: (eater: string, food: string) =>
+        `Here, ${eater} eat only ${food}. With no ${food}, there is less food, so fewer ${eater}.`,
     },
   },
 };

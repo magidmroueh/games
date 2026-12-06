@@ -70,6 +70,34 @@ export interface Tree {
   clue: string;
 }
 
+/** Plants and animals in Pond dinner. */
+export type LivingId =
+  | 'algae' | 'grass' | 'leaves' | 'flowers' | 'rose'
+  | 'tadpole' | 'grasshopper' | 'fly' | 'aphid' | 'caterpillar' | 'rabbit'
+  | 'ladybird' | 'fish' | 'frog' | 'spider' | 'blue-tit'
+  | 'heron' | 'snake' | 'sparrowhawk' | 'fox';
+
+export interface Living {
+  id: LivingId;
+  /** Lower-case name for one, e.g. "fly". */
+  name: string;
+  /** Lower-case name for many, e.g. "flies" (or "grass"). */
+  plural: string;
+  kind: 'plant' | 'animal';
+  /** What it eats, among the living things here. Plants eat nothing. */
+  eats: LivingId[];
+}
+
+/**
+ * A small food web: two short chains (a plant and its eater) that both feed the same animal,
+ * which is then eaten by a top animal.
+ */
+export interface FoodWeb {
+  arms: [[LivingId, LivingId], [LivingId, LivingId]];
+  /** The shared animal, then the animal that eats it. */
+  tail: [LivingId, LivingId];
+}
+
 export interface NatureContent {
   /** Life circles. */
   stages: LifeStage[];
@@ -82,4 +110,14 @@ export interface NatureContent {
     alike: TrackAnimalId[];
   };
   trees: Tree[];
+  /** Pond dinner. Chains run from a plant to the animal that eats it, and so on. */
+  food: {
+    living: Living[];
+    /** Level 1: three links. */
+    short: LivingId[][];
+    /** Level 2: four links. */
+    long: LivingId[][];
+    /** Level 3. */
+    webs: FoodWeb[];
+  };
 }

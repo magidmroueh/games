@@ -38,6 +38,7 @@ import { rhymeKites } from './rhyme-kites';
 import { sentenceTrain } from './sentence-train';
 import { lifeCircles } from './life-circles';
 import { whoseTracks } from './whose-tracks';
+import { pondDinner } from './pond-dinner';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -87,6 +88,7 @@ export const GAMES: GameDef[] = [
   // Nature
   lifeCircles,
   whoseTracks,
+  pondDinner,
 ];
 
 export function getGame(id: string): GameDef | undefined {

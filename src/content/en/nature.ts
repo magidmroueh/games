@@ -142,4 +142,54 @@ export const nature: NatureContent = {
       clue: 'Beeches have oval leaves with wavy edges, and beechnuts in a spiky case.',
     },
   ],
+  // Who eats what. Sources: The Wildlife Trusts species pages (common frog, grass snake, grey heron,
+  // seven-spot ladybird, field grasshopper, hoverflies, garden spider, red fox, rabbit); RSPB bird pages
+  // (blue tit: caterpillars, aphids and spiders; sparrowhawk: small birds; grey heron: fish and amphibians);
+  // Froglife (tadpoles graze algae; fish eat tadpoles); RHS "Aphids" (aphids feed on the sap of plants
+  // such as roses); Butterfly Conservation (caterpillars eat leaves). Only well-known links are listed.
+  food: {
+    living: [
+      { id: 'algae', name: 'algae', plural: 'algae', kind: 'plant', eats: [] },
+      { id: 'grass', name: 'grass', plural: 'grass', kind: 'plant', eats: [] },
+      { id: 'leaves', name: 'leaves', plural: 'leaves', kind: 'plant', eats: [] },
+      { id: 'flowers', name: 'flowers', plural: 'flowers', kind: 'plant', eats: [] },
+      { id: 'rose', name: 'rose bush', plural: 'rose bushes', kind: 'plant', eats: [] },
+      { id: 'tadpole', name: 'tadpole', plural: 'tadpoles', kind: 'animal', eats: ['algae'] },
+      { id: 'grasshopper', name: 'grasshopper', plural: 'grasshoppers', kind: 'animal', eats: ['grass'] },
+      // Hoverflies drink nectar and eat pollen from flowers.
+      { id: 'fly', name: 'fly', plural: 'flies', kind: 'animal', eats: ['flowers'] },
+      { id: 'aphid', name: 'aphid', plural: 'aphids', kind: 'animal', eats: ['rose'] },
+      { id: 'caterpillar', name: 'caterpillar', plural: 'caterpillars', kind: 'animal', eats: ['leaves'] },
+      { id: 'rabbit', name: 'rabbit', plural: 'rabbits', kind: 'animal', eats: ['grass'] },
+      { id: 'ladybird', name: 'ladybird', plural: 'ladybirds', kind: 'animal', eats: ['aphid'] },
+      { id: 'fish', name: 'fish', plural: 'fish', kind: 'animal', eats: ['tadpole'] },
+      { id: 'frog', name: 'frog', plural: 'frogs', kind: 'animal', eats: ['grasshopper', 'fly'] },
+      { id: 'spider', name: 'spider', plural: 'spiders', kind: 'animal', eats: ['fly'] },
+      { id: 'blue-tit', name: 'blue tit', plural: 'blue tits', kind: 'animal', eats: ['caterpillar', 'aphid', 'spider'] },
+      { id: 'heron', name: 'heron', plural: 'herons', kind: 'animal', eats: ['fish', 'frog'] },
+      { id: 'snake', name: 'grass snake', plural: 'grass snakes', kind: 'animal', eats: ['frog', 'fish'] },
+      { id: 'sparrowhawk', name: 'sparrowhawk', plural: 'sparrowhawks', kind: 'animal', eats: ['blue-tit'] },
+      { id: 'fox', name: 'fox', plural: 'foxes', kind: 'animal', eats: ['rabbit'] },
+    ],
+    short: [
+      ['rose', 'aphid', 'ladybird'],
+      ['algae', 'tadpole', 'fish'],
+      ['leaves', 'caterpillar', 'blue-tit'],
+      ['grass', 'rabbit', 'fox'],
+      ['grass', 'grasshopper', 'frog'],
+      ['flowers', 'fly', 'spider'],
+    ],
+    long: [
+      ['algae', 'tadpole', 'fish', 'heron'],
+      ['grass', 'grasshopper', 'frog', 'snake'],
+      ['leaves', 'caterpillar', 'blue-tit', 'sparrowhawk'],
+      ['flowers', 'fly', 'spider', 'blue-tit'],
+      ['flowers', 'fly', 'frog', 'heron'],
+    ],
+    webs: [
+      { arms: [['grass', 'grasshopper'], ['flowers', 'fly']], tail: ['frog', 'heron'] },
+      { arms: [['rose', 'aphid'], ['leaves', 'caterpillar']], tail: ['blue-tit', 'sparrowhawk'] },
+      { arms: [['grass', 'grasshopper'], ['flowers', 'fly']], tail: ['frog', 'snake'] },
+    ],
+  },
 };
