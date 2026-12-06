@@ -46,9 +46,9 @@ export function Lobby() {
       </header>
       <div className="qg-no-scrollbar flex min-h-0 flex-1 flex-col justify-between gap-[1.6vh] overflow-y-auto">
         {GROUPS.map((group) => (
-          <section key={group.id} className="flex min-h-0 flex-1 flex-col gap-[1vh]" aria-label={t.groups[group.id]}>
+          <section key={group.id} className="flex flex-1 flex-col gap-[1vh]" aria-label={t.groups[group.id]}>
             <h2 className="n-sm font-medium uppercase tracking-[0.12em] text-[var(--n-ink-mute)]">{t.groups[group.id]}</h2>
-            <div className="grid min-h-0 flex-1 grid-cols-4 gap-[1.4vw]">
+            <div className="grid flex-1 grid-cols-4 gap-[1.4vw]">
               {group.games.map((id) => {
                 const ok = NIGHT_GAMES[id].available();
                 return (
@@ -57,7 +57,7 @@ export function Lobby() {
                     type="button"
                     aria-disabled={!ok}
                     onClick={() => set((x) => openGame(x, id))}
-                    className={cn('n-card flex min-h-0 flex-col justify-center gap-[0.6vh] p-[1.4vh_1.4vw] text-left', !ok && 'opacity-55')}
+                    className={cn('n-card flex min-h-[max(8vh,44px)] flex-col justify-center gap-[0.6vh] p-[1.4vh_1.4vw] text-left', !ok && 'opacity-55')}
                   >
                     <span className="flex min-w-0 items-center gap-[0.8vw]">
                       <GameGlyph id={id} color={GROUP_TINT[group.id]} />
