@@ -112,6 +112,7 @@ const en = {
     'windmill-gears': { title: 'Windmill gears', blurb: 'Guess how the gears will turn' },
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
     'quiet-pairs': { title: 'Quiet pairs', blurb: 'Turn two cards, find a pair' },
+    'what-changed': { title: 'What changed?', blurb: 'Look, then spot the change' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -490,6 +491,19 @@ const en = {
       number: (n: number) => `the number ${n}`,
       dots: (n: number) => `${n} ${n === 1 ? 'dot' : 'dots'}`,
       allFound: 'All the pairs are found!',
+    },
+    whatChanged: {
+      study: 'Look closely at everything',
+      ready: 'Ready',
+      find: 'Tap what changed',
+      findTwo: 'Find the two changes',
+      curtain: 'The curtain is closed…',
+      oneMore: 'One more to find.',
+      found: 'You found it!',
+      foundAll: 'You found them both!',
+      scene: 'The scene',
+      thing: (colour: string, name: string) => `${colour} ${name}`,
+      empty: 'Empty spot',
     },
   },
 };

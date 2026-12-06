@@ -20,7 +20,17 @@ export interface AnimalWithYoung {
   young: string;
 }
 
+/** Everyday objects in the "what changed" scene. Each can be drawn in any scene colour. */
+export type SceneThingId =
+  | 'ball' | 'cup' | 'hat' | 'sock' | 'book' | 'kite' | 'boat' | 'bell'
+  | 'car' | 'umbrella' | 'bucket' | 'mitten' | 'drum' | 'house' | 'balloon' | 'star';
+
+/** Colours used in the "what changed" scene. */
+export type ColourId = 'red' | 'blue' | 'yellow' | 'green' | 'purple';
+
 export interface MemoryContent {
   pairThings: NamedThing<PairThingId>[];
   animals: AnimalWithYoung[];
+  sceneThings: NamedThing<SceneThingId>[];
+  colours: NamedThing<ColourId>[];
 }
