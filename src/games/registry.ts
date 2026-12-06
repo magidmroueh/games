@@ -39,6 +39,9 @@ import { sentenceTrain } from './sentence-train';
 import { compassWalk } from './compass-walk';
 import { worldPuzzle } from './world-puzzle';
 import { birdsEyeView } from './birds-eye-view';
+import { pixelQuilt } from './pixel-quilt';
+import { mirrorHalf } from './mirror-half';
+import { patternTiles } from './pattern-tiles';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -88,6 +91,9 @@ export const GAMES: GameDef[] = [
   compassWalk,
   worldPuzzle,
   birdsEyeView,
+  pixelQuilt,
+  mirrorHalf,
+  patternTiles,
 ];
 
 export function getGame(id: string): GameDef | undefined {
