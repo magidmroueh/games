@@ -37,7 +37,7 @@ function Home() {
   useRememberScroll();
   const { locked } = usePlaytime();
   return (
-    <main className="mx-auto flex w-full max-w-[420px] flex-col gap-4 px-5 pt-4 pb-12 sm:max-w-[560px]">
+    <main className="mx-auto flex w-full max-w-[460px] flex-col gap-4 px-5 pt-4 pb-12 min-[600px]:max-w-[760px] min-[600px]:px-8 lg:max-w-[1100px] xl:max-w-[1360px] 2xl:max-w-[1640px]">
       <header className="flex items-center justify-between gap-3 pt-2">
         <div>
           <h1 className="font-display text-[28px] font-bold tracking-[-0.005em] text-[var(--ink)]">{m.app.name}</h1>
@@ -58,7 +58,7 @@ function Home() {
             <Eyebrow id={`cat-${cat}`} className="px-1 pt-2">
               {m.categories[cat]}
             </Eyebrow>
-            <ul className="grid grid-cols-2 gap-3">
+            <ul className="grid grid-cols-2 gap-3 min-[600px]:grid-cols-3 min-[600px]:gap-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
               {games.map((g) => (
                 <li key={g.meta.id}>
                   <GameCard game={g} />

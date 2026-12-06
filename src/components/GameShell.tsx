@@ -176,7 +176,7 @@ export function GameShell({ game }: { game: GameDef }) {
   };
 
   return (
-    <main className="mx-auto flex w-full max-w-[420px] flex-col gap-4 px-5 pt-4 pb-10 sm:max-w-[560px]">
+    <main className="mx-auto flex w-full max-w-[460px] flex-col gap-4 px-5 pt-4 pb-10 sm:max-w-[600px] lg:max-w-[720px]">
       <header className="flex items-center gap-3">
         <BackButton />
         <div className="min-w-0 flex-1">

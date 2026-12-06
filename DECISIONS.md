@@ -161,3 +161,6 @@ I added a row of topic chips under the header, then removed it at the owner's re
 
 ## Back to home keeps your place
 The in-game Back button and the "Home" buttons open the home page as a new navigation, which used to start at the top. Home now remembers its scroll position for the browser tab (sessionStorage, nothing leaves the device) and restores it on return, so a child comes back to the same spot in the list. The browser's own back button lands in the same place.
+
+## Responsive home page
+The home grid grows with the screen: 2 columns on phones, 3 from 600 px (small tablets), 4 from 1024 px, 5 from 1280 px and 6 from 1536 px. The page width grows with it, and cards keep their size and look. Game pages also get a little more room on bigger screens (up to 720 px). Boards stay their comfortable size inside, so no game changes.
