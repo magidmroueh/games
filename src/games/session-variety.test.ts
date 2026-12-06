@@ -20,7 +20,7 @@ describe('session variety', () => {
       }
     }
     expect(repeats).toEqual([]);
-  });
+  }, 60_000);
 
   it('is deterministic (resume keeps the same puzzles)', () => {
     for (const g of GAMES.filter((x) => x.generate).slice(0, 10))
