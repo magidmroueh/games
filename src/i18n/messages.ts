@@ -89,6 +89,7 @@ const en = {
     'weather-grid': { title: 'Weather grid', blurb: 'Each weather once per line' },
     'island-bridges': { title: 'Island bridges', blurb: 'Join every island just right' },
     'lantern-numbers': { title: 'Lantern numbers', blurb: 'Light lanterns to make a number' },
+    'wind-chime': { title: 'Wind chime', blurb: 'Hang weights to level the beam' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -413,6 +414,21 @@ const en = {
       secondRow: 'Second row',
       yourRow: 'Your row',
       litNow: 'Lit now:',
+    },
+    chime: {
+      promptWeight: 'Hang a weight to balance',
+      promptMark: 'Find the balancing spot',
+      beam: (left: string, right: string, state: string) => `Chime beam. Left: ${left}. Right: ${right}. ${state}`,
+      side: (items: string[]) => items.join(' and '),
+      hung: (w: number, d: number) => `weight ${w} at ${d}`,
+      nothing: 'nothing yet',
+      level: 'The beam is level.',
+      leftDown: 'The left side is lower.',
+      rightDown: 'The right side is lower.',
+      mark: (d: number) => `Mark ${d} on the right`,
+      takeOff: (w: number) => `Take off weight ${w}`,
+      weight: (w: number) => `Weight ${w}`,
+      tray: 'Weights',
     },
   },
 };

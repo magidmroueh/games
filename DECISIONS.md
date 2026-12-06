@@ -130,3 +130,13 @@ Lanterns hang biggest first (32 16 8 4 2 1) with the value written on each. The 
 - **L3:** shows the two lit rows with their sums, so the child adds two numbers and then lights the answer.
 - **Hint:** for lighting puzzles it rings the biggest lantern in the wrong state. For "which number" questions a safe move would be the answer itself, so the hint only fades one wrong choice (with the dotted outline). It does so only while two wrong choices remain, so it never reveals the answer.
 - **Known limit:** six lanterns in one row are about 50 px wide on a 390 px phone (each is 80 px tall). They stay in one row because the order is the lesson.
+
+## Wind chime
+Weights hang at whole distances 1–4. Heavier chime tubes are drawn longer, and each shows its number.
+- **Tilt:** computed directly from right minus left of weight × distance, capped at 13° and eased over 1.2 s, so it tips slowly toward the heavier side. There is no physics simulation.
+- **L1:** one open mark at the same distance as the left weight, so only the weights need to match.
+- **L2:** one left weight, and either an open mark at another distance (pick the weight) or one tray weight (pick the mark). Once level, the two products show quietly ("3 × 2 = 6 · 2 × 3 = 6").
+- **L3:** the spec allowed "two weights on one side" or "a smaller second beam". I chose two weights on one side as the simpler, calmer reading.
+- **Placing:** drag from the tray, or tap a weight then a mark (also with the keyboard). Tap a hung weight to take it off.
+- **Uniqueness:** tests check that exactly one placement balances each puzzle and that the empty beam always tips.
+- **Known limit:** the four right-side marks are about 34 px apart on a phone. Each mark's target is 56 px tall but only as wide as that spacing, and a drag snaps to the nearest open mark.
