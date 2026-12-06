@@ -92,6 +92,9 @@ a {
   50% { opacity: 0.9; }
 }
 .qg-hint { animation: qg-hint 1.5s ease-in-out 2; }
+/* Horizontal chip rows scroll without a visible scrollbar. */
+.qg-no-scrollbar { scrollbar-width: none; }
+.qg-no-scrollbar::-webkit-scrollbar { display: none; }
 @keyframes qg-breathe {
   0%, 100% { opacity: 0.35; transform: scale(0.97); }
   50% { opacity: 0.6; transform: scale(1); }

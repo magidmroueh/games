@@ -7,6 +7,7 @@ import { usePlaytime } from '~/lib/playtime';
 import { GAMES } from '~/games/registry';
 import { CATEGORIES, tintStyle, type GameDef } from '~/games/types';
 import { m } from '~/i18n/messages';
+import { prefersReducedMotion } from '~/lib/motion';
 
 export const Route = createFileRoute('/')({ component: Home });
 
@@ -27,11 +28,13 @@ function Home() {
 
       {locked && <RestCard />}
 
+      {!locked && <TopicChips />}
+
       {!locked && CATEGORIES.map((cat) => {
         const games = GAMES.filter((g) => g.meta.category === cat);
         if (!games.length) return null;
         return (
-          <section key={cat} aria-labelledby={`cat-${cat}`} className="flex flex-col gap-3">
+          <section key={cat} id={`topic-${cat}`} aria-labelledby={`cat-${cat}`} className="flex scroll-mt-20 flex-col gap-3">
             <Eyebrow id={`cat-${cat}`} className="px-1 pt-2">
               {m.categories[cat]}
             </Eyebrow>
@@ -46,6 +49,34 @@ function Home() {
         );
       })}
     </main>
+  );
+}
+
+/**
+ * One row of topic chips that stays at the top while scrolling. A tap scrolls to that group
+ * (a jump with reduced motion). Every game stays one tap away on this page: chips only scroll.
+ */
+function TopicChips() {
+  const topics = CATEGORIES.filter((c) => GAMES.some((g) => g.meta.category === c));
+  return (
+    <nav aria-label={m.home.topics} className="sticky top-0 z-10 -mx-5 bg-[var(--bg)]/85 py-2 backdrop-blur">
+      <ul className="qg-no-scrollbar flex gap-2 overflow-x-auto scroll-px-5 px-5">
+        {topics.map((c) => (
+          <li key={c} className="shrink-0">
+            <a
+              href={`#topic-${c}`}
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById(`topic-${c}`)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+              }}
+              className="inline-flex min-h-11 items-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] px-4 text-[15px] font-medium text-[var(--ink-soft)] shadow-[var(--shadow-sm)] hover:bg-[var(--surface-sunken)]"
+            >
+              {m.categories[c]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 

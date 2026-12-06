@@ -1,9 +1,14 @@
 import type { ComponentType } from 'react';
 import type { Level } from '~/lib/rng';
 
-export type Category = 'math' | 'logic' | 'science' | 'teasers' | 'create';
+export type Category =
+  | 'math' | 'logic' | 'science' | 'teasers' | 'create'
+  | 'words' | 'geography' | 'memory' | 'feelings' | 'music' | 'art' | 'everyday' | 'nature' | 'space' | 'building';
 /** Home screen order. */
-export const CATEGORIES: readonly Category[] = ['math', 'logic', 'science', 'teasers', 'create'];
+export const CATEGORIES: readonly Category[] = [
+  'math', 'logic', 'science', 'teasers', 'create',
+  'words', 'geography', 'memory', 'feelings', 'music', 'art', 'everyday', 'nature', 'space', 'building',
+];
 
 export interface GameProps {
   level: Level;

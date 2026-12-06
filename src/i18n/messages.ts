@@ -10,6 +10,15 @@ const en = {
     description: '22 calm learning games for kids aged 5 to 10: counting, logic, science and drawing. No ads, no scores, no timers. Works offline.',
     shareImageAlt: 'Quiet Games: calm learning games for kids, with pictures of a few of the games',
   },
+  /** Shown once when a sound game opens while sound is off. */
+  soundPrompt: {
+    ask: 'Turn on sound?',
+    yes: 'Yes, sound on',
+    no: 'Not now',
+  },
+  home: {
+    topics: 'Topics',
+  },
   common: {
     back: 'Back to games',
     next: 'Next',
@@ -28,6 +37,16 @@ const en = {
     science: 'Science',
     teasers: 'Brain teasers',
     create: 'Create',
+    words: 'Words',
+    geography: 'Geography',
+    memory: 'Memory',
+    feelings: 'Feelings',
+    music: 'Music',
+    art: 'Art',
+    everyday: 'Everyday life',
+    nature: 'Nature',
+    space: 'Space',
+    building: 'Building',
   },
   settings: {
     title: 'Grown-up settings',
