@@ -158,3 +158,9 @@ With 15 groups the home page is long, so a single row of topic chips (one per gr
 ## Shared pieces for the topic games
 - **Sound prompt:** `SoundPrompt` is the one calm "Turn on sound?" card for games marked [sound]. "Yes" turns on the app-wide sound setting inside the tap, so audio may start. Audio never starts without a tap, and every sound game has a visual equivalent.
 - **Content folder:** language-dependent content and real-world facts live in `src/content/` (types in `<topic>.types.ts`, English data in `en/<topic>.ts`, each fact with a source comment). Games import only from `~/content`, so a new language is a new folder.
+
+## Quiet pairs
+- **Turning cards:** tap a card and it turns over slowly (0.7 s). Two cards can be up at once. A pair stays face up with a soft green edge and one glow. Two cards that don't match stay up for about 1.3 s so they can be remembered, then simply turn back, slowly. Taps are ignored while two cards are up, so nothing ever flips by surprise.
+- **Levels:** L1 has 6 cards in a 3 × 2 grid, L2 12 cards in a 4 × 3 grid, L3 16 cards in a 4 × 4 grid. On a 390 px phone each card is about 66 px wide, so all stay above 56 px.
+- **L3 related pairs:** each deal mixes 3–5 animal pairs (grown-up and young) with number pairs (a numeral and its dot pattern, 1–9). The young are drawn smaller, with bigger eyes, and the tadpole, chick and duckling have their own look. Because the young can look alike at a glance, L3 animal cards also show their name under the picture (ages 9–10 read). Animal names and their young's names are in `src/content/en/memory.ts`, with a dictionary source comment.
+- **Tests:** every deal is complete pairs; only the two cards of a pair are related, so there is never a second possible match; L1–L2 pairs are identical and L3 pairs never are; every content word has a picture.

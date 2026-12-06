@@ -111,6 +111,7 @@ const en = {
     'wind-chime': { title: 'Wind chime', blurb: 'Hang weights to level the beam' },
     'windmill-gears': { title: 'Windmill gears', blurb: 'Guess how the gears will turn' },
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
+    'quiet-pairs': { title: 'Quiet pairs', blurb: 'Turn two cards, find a pair' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -478,6 +479,17 @@ const en = {
       stone: (op: string, total: number | null) => (total === null ? `Stone ${op}` : `Stone ${op}, total ${total}`),
       landed: 'Right on the lily pad!',
       missed: (n: number) => `You reach ${n}. Try another stone.`,
+    },
+    quietPairs: {
+      prompt: 'Find the matching pairs',
+      promptRelated: 'Match what belongs together',
+      board: 'Cards',
+      faceDown: (i: number) => `Card ${i}, face down`,
+      faceUp: (i: number, what: string) => `Card ${i}: ${what}`,
+      matched: (i: number, what: string) => `Card ${i}: ${what}, matched`,
+      number: (n: number) => `the number ${n}`,
+      dots: (n: number) => `${n} ${n === 1 ? 'dot' : 'dots'}`,
+      allFound: 'All the pairs are found!',
     },
   },
 };
