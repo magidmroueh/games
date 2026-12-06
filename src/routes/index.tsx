@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Eyebrow } from '~/components/ui';
 import { GearButton, SettingsPanel } from '~/components/Settings';
@@ -10,8 +10,31 @@ import { m } from '~/i18n/messages';
 
 export const Route = createFileRoute('/')({ component: Home });
 
+const SCROLL_KEY = 'games-home-scroll';
+
+/** Coming back from a game returns to the same place in the list, not the top. */
+function useRememberScroll() {
+  useEffect(() => {
+    const y = Number(sessionStorage.getItem(SCROLL_KEY)) || 0;
+    // after the router's own scroll handling for this navigation
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => y && window.scrollTo(0, y)));
+    let pending = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(() => sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY))));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(id);
+      cancelAnimationFrame(pending);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+}
+
 function Home() {
   const [settingsOpen, setSettingsOpen] = useState(false);
+  useRememberScroll();
   const { locked } = usePlaytime();
   return (
     <main className="mx-auto flex w-full max-w-[420px] flex-col gap-4 px-5 pt-4 pb-12 sm:max-w-[560px]">

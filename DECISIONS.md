@@ -158,3 +158,6 @@ I added a row of topic chips under the header, then removed it at the owner's re
 ## Shared pieces for the topic games
 - **Sound prompt:** `SoundPrompt` is the one calm "Turn on sound?" card for games marked [sound]. "Yes" turns on the app-wide sound setting inside the tap, so audio may start. Audio never starts without a tap, and every sound game has a visual equivalent.
 - **Content folder:** language-dependent content and real-world facts live in `src/content/` (types in `<topic>.types.ts`, English data in `en/<topic>.ts`, each fact with a source comment). Games import only from `~/content`, so a new language is a new folder.
+
+## Back to home keeps your place
+The in-game Back button and the "Home" buttons open the home page as a new navigation, which used to start at the top. Home now remembers its scroll position for the browser tab (sessionStorage, nothing leaves the device) and restores it on return, so a child comes back to the same spot in the list. The browser's own back button lands in the same place.
