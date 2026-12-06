@@ -178,3 +178,14 @@ Birds sit on a wire. Tapping a bird makes it sing one soft note (the shared `pla
 - **Moving:** drag a bird, or tap it and then a step (also with the keyboard). Dropping onto a taken step swaps the birds; tapping a bird on a step while another is picked does the same. A bird can go back to the wire by dropping it there.
 - **Checking:** nothing is judged until every step holds a bird. If the order is wrong, only the birds on wrong steps hop back to the wire after 0.7 s, with "A few birds hopped back. Listen again." Right birds stay.
 - **Fit:** five 56 px steps and five 56 px birds fit one row on a 390 px phone with no gap between the wire birds.
+- **No words on options:** birds, steps and the wave are all pictures; colour names live only in aria-labels.
+
+## Echo tune
+A short tune is drawn as coloured dots on a simple three-line stave. The child taps Listen (a speaker icon, then a repeat icon, always available), then rebuilds the tune by tapping note tiles into the empty places in order.
+- **Notes:** a pentatonic set, C4 D4 E4 G4 A4 C5, played with the shared soft triangle `playNote`. D, G and C5 sit on the three lines; C4, E and A in the spaces (C4 just under the bottom line). Each note also has its own colour, always together with its height, never instead of it.
+- **Tiles:** each tile is a tiny three-line stave with one dot, so the tiles match the big stave by height. Tiles are the tune's own notes, shuffled, each used once; L2 and L3 add one spare tile that is not in the tune. Tapping a tile plays it and puts it in the first empty place; tapping a placed note takes it back. Tests rebuild every tune from its tiles.
+- **Levels:** L1 has 3 notes moving by one step; L2 has 4–5 notes moving by one or two steps; L3 has 6 notes with at least two leaps and one leap of three or more steps. No note repeats straight after itself, so every move is clear.
+- **L3 hidden:** the stave shows the dots until the first listen ends, then they fade to dotted circles 1.2 s later. On every replay each dot shows at its height only while it sounds, the visual twin of hearing it, so the game stays solvable with sound off.
+- **Silent play:** during every playback the sounding dot grows and gets a soft halo, in time with the notes.
+- **Checking:** nothing is judged until every place is full. Then only the notes in wrong places slide back to the tray after 0.7 s, with "A few notes slid back. Listen again." Right notes stay.
+- **Known limit:** at L3 the six answer places share one row, so each is about 44 px wide (56 px tall) on a 390 px phone. One row keeps the tune readable left to right; the tray tiles stay 56 px.

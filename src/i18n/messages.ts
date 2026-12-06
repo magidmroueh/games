@@ -113,6 +113,7 @@ const en = {
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
     'rhythm-rain': { title: 'Rhythm rain', blurb: 'Tap back the long and short drops' },
     'high-or-low': { title: 'High or low', blurb: 'Line up the birds by their song' },
+    'echo-tune': { title: 'Echo tune', blurb: 'Hear a little tune, build it back' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -508,6 +509,22 @@ const en = {
       wave: (colour: string, wiggles: number) => `${colour} bird’s song: a wave with ${wiggles} wiggles. More wiggles is higher.`,
       again: 'A few birds hopped back. Listen again.',
       done: 'From low to high!',
+    },
+    echoTune: {
+      prompt: 'Listen, then build the tune',
+      listen: 'Listen',
+      listenAgain: 'Listen again',
+      noteNames: ['lowest', 'low', 'lower middle', 'middle', 'high', 'highest'] as string[],
+      stave: (notes: string) => `Tune on the stave: ${notes}`,
+      hiddenStave: (n: number) => `Hidden tune of ${n} notes. Tap Listen to hear it again.`,
+      answer: (notes: string) => `Your tune: ${notes}`,
+      empty: 'empty',
+      slot: (i: number, name: string) => `Place ${i}: ${name} note. Tap to take it back.`,
+      slotEmpty: (i: number) => `Place ${i}: empty`,
+      tile: (name: string) => `${name} note tile. Tap to hear it and place it.`,
+      tray: 'Note tiles',
+      again: 'A few notes slid back. Listen again.',
+      done: 'That’s the tune!',
     },
   },
 };
