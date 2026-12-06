@@ -111,6 +111,7 @@ const en = {
     'wind-chime': { title: 'Wind chime', blurb: 'Hang weights to level the beam' },
     'windmill-gears': { title: 'Windmill gears', blurb: 'Guess how the gears will turn' },
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
+    'compass-walk': { title: 'Compass walk', blurb: 'Follow the steps to find it' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -478,6 +479,21 @@ const en = {
       stone: (op: string, total: number | null) => (total === null ? `Stone ${op}` : `Stone ${op}, total ${total}`),
       landed: 'Right on the lily pad!',
       missed: (n: number) => `You reach ${n}. Try another stone.`,
+    },
+    compass: {
+      follow: 'Follow the steps',
+      findStart: (ref: string) => `Start at ${ref}`,
+      found: (thing: string) => `You found ${thing}!`,
+      map: 'Map. North is at the top.',
+      steps: 'Steps',
+      step: (n: number, dir: string) => `${n} ${dir}`,
+      stepLabel: (i: number, text: string, done: boolean) => `Step ${i}: ${text}${done ? ', done' : ''}`,
+      square: (parts: string[]) => parts.join(', '),
+      you: 'you are here',
+      walked: 'walked',
+      lookAgain: 'Look at the next step.',
+      notStart: (ref: string) => `That is ${ref}. Look again.`,
+      compass: 'Compass',
     },
   },
 };

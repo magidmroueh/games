@@ -158,3 +158,12 @@ With 15 groups the home page is long, so a single row of topic chips (one per gr
 ## Shared pieces for the topic games
 - **Sound prompt:** `SoundPrompt` is the one calm "Turn on sound?" card for games marked [sound]. "Yes" turns on the app-wide sound setting inside the tap, so audio may start. Audio never starts without a tap, and every sound game has a visual equivalent.
 - **Content folder:** language-dependent content and real-world facts live in `src/content/` (types in `<topic>.types.ts`, English data in `en/<topic>.ts`, each fact with a source comment). Games import only from `~/content`, so a new language is a new folder.
+
+## Compass walk
+- **Map:** a 5×5 grass map with five landmarks (tree, house, pond, …). North is always at the top, with a compass rose beside the steps. The hidden spot is never under a landmark or on the start.
+- **Walking:** the child walks one square at a time by tapping the next square. Only the square in the current step's direction moves the walker; any other square just gets the soft dotted outline and a calm note. Tapping the last footprint steps back one square. When the last step ends, the hidden thing (a kite, a nest or a chest) appears with the glow. I chose guided steps over "tap where you think it ends" because counting square by square is the lesson, and nothing can go wrong.
+- **Steps never cross:** the generator rejects routes that leave the map, revisit a square, or undo the previous step (same or opposite direction twice in a row). Tests walk every route square by square.
+- **L1:** 2 steps in 4 directions, shown as an arrow plus 1–3 hollow dots that fill in as the child walks. The words ("2 north") are only in aria-labels.
+- **L2:** 4 written steps in 4 directions ("3 east"), with small progress dots.
+- **L3:** the start is given as a grid reference ("Start at C1"): letters A–E across the top, numbers 1–5 down the side, row 1 at the top (read like a book). The child taps that square first; a wrong square says which square it is ("That is B2"). Then 3 steps in 8 directions, at least one in-between (north-east and so on), 1–2 squares each.
+- **Known limit:** at L3 the row-number column takes 20 px, so squares are about 52 px on a 390 px phone instead of 56 px. L1 and L2 squares are 56 px.
