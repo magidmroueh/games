@@ -41,6 +41,7 @@ import { worldPuzzle } from './world-puzzle';
 import { birdsEyeView } from './birds-eye-view';
 import { planetLineUp } from './planet-line-up';
 import { dayAndNight } from './day-and-night';
+import { gravityHop } from './gravity-hop';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -92,6 +93,7 @@ export const GAMES: GameDef[] = [
   birdsEyeView,
   planetLineUp,
   dayAndNight,
+  gravityHop,
 ];
 
 export function getGame(id: string): GameDef | undefined {

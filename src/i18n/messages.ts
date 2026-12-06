@@ -125,6 +125,7 @@ const en = {
     'birds-eye-view': { title: "Bird's-eye view", blurb: 'Match the scene to its map' },
     'planet-line-up': { title: 'Planet line-up', blurb: 'Put the planets in order' },
     'day-and-night': { title: 'Day and night', blurb: 'Spin the Earth into day and night' },
+    'gravity-hop': { title: 'Gravity hop', blurb: 'Jump on the Moon and Mars' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -678,6 +679,29 @@ const en = {
       tiltHint: (tilt: number) => `Earth's axis is tilted ${tilt}°. Drag to lean it.`,
       doneTilt: (summer: boolean, hemisphere: string, h: number) =>
         summer ? `Leaning toward the Sun: long days in the ${hemisphere}, about ${h} hours.` : `Leaning away from the Sun: short days in the ${hemisphere}, about ${h} hours.`,
+    },
+    gravityHop: {
+      guess: 'Guess, then jump',
+      higherOrLower: (where: string) => `Higher or lower on ${where}?`,
+      highestFirst: 'Tap the highest jump first',
+      howManyTimes: 'How many times higher?',
+      scene: (names: string[]) => `The same jump on ${names.join(' and ')}. Drag up or down in a picture to guess how high the jump goes.`,
+      guessLabel: (name: string) => `Your guess for ${name}`,
+      guessValue: (times: number) => `${times} times as high as a jump on Earth`,
+      jump: 'Jump',
+      jumpAgain: 'Jump again',
+      choices: 'Choices',
+      higher: (than: string) => `Higher than on ${than}`,
+      lower: (than: string) => `Lower than on ${than}`,
+      times: (n: number) => `${n}×`,
+      timesLabel: (n: number) => `About ${n} times higher`,
+      pickedLabel: (name: string, n: number) => `${name}, number ${n}`,
+      lookAgain: 'Look at the lines again.',
+      noGround: 'Jupiter has no solid ground, so that jump is make-believe.',
+      doneCompare: (higher: boolean, where: string) =>
+        higher ? `Higher on ${where}: it pulls less.` : `Lower on ${where}: it pulls more.`,
+      doneOrder: 'Less pull, higher jump!',
+      doneTimes: (n: number, where: string) => `About ${n} times higher on ${where}!`,
     },
   },
 };
