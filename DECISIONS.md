@@ -164,3 +164,29 @@ The in-game Back button and the "Home" buttons open the home page as a new navig
 
 ## Responsive home page
 The home grid grows with the screen: 2 columns on phones, 3 from 600 px (small tablets), 4 from 1024 px, 5 from 1280 px and 6 from 1536 px. The page width grows with it, and cards keep their size and look. Game pages also get a little more room on bigger screens (up to 720 px). Boards stay their comfortable size inside, so no game changes.
+## Breathing cloud
+A guided breath, not a game: free play, no levels, nothing to get right.
+- **Flow:** pick 5, 10 or 15 breaths (numbers only, so non-readers can choose). A soft cloud with a sleepy face grows for 4 s while "Breathe in" shows, then shrinks for 6 s with "Breathe out". A sine ease keeps the turn at the top and bottom soft.
+- **No countdown:** no seconds or timer appear anywhere. A small row of dots fills in one by one as breaths finish. A soft Stop button goes back to the choice at any time.
+- **Ending:** a still screen ("Quiet and calm", "Your cloud is resting now."), the resting cloud, every dot filled, and a gentle "Breathe again". No sound, no praise burst.
+- **Reduced motion:** the cloud keeps one size and only fades slowly between dim and bright on the same 4 s / 6 s rhythm. The motion is driven by requestAnimationFrame with inline styles, so the global reduced-motion CSS does not freeze it.
+- **Hidden tab:** time only advances while frames run (each step is capped at 250 ms), so leaving the tab pauses the breath rather than jumping ahead.
+- **Tests:** the pure `breathAt(elapsed, breaths)` helper is tested for phase boundaries, breath counting, the end state, smooth growth and odd input.
+
+## Feeling faces
+A one-sentence everyday situation with a small picture, and four simple faces. The child picks how the person might feel.
+- **Any fair answer counts:** each situation in `src/content/en/feelings.ts` lists every feeling that fairly fits (for example a birthday cake accepts happy, surprised and proud). Feelings are personal, so the game never says a reasonable feeling is wrong. A face that doesn't fit just fades softly.
+- **L1 faces:** always the same four basic faces: happy, sad, angry and surprised. I picked surprised over worried for L1 because its face (round eyes, open mouth) is the easiest to tell apart for 5-year-olds. Worried comes in at L2. L1 faces have no word labels (the name is in the aria-label). The situation is text a grown-up can read, with a picture.
+- **L2:** four of the eight feelings, with word labels. Exactly one of them fits, so the choice is clear.
+- **L3 mixed feelings:** two faces fit and two don't. The child picks two; a fitting face stays highlighted, one that doesn't fit fades, and any two fitting faces finish the puzzle ("Happy and sad, both at once.").
+- **Faces:** original SVG faces with a different colour and a different brow, eye and mouth shape for each feeling (shy has pink cheeks and a sideways glance, proud has a lifted chin and a tiny star).
+- **Tone:** situations are everyday and gentle: lost teddies, a friend moving away, a first day at school, a wave washing away a sandcastle. Nothing about loss of life, harm or fear.
+- **Tests:** every acceptable answer is a real feeling; each puzzle has four different faces with at least one that fits (exactly one at L2); every L3 puzzle has a valid pair; every situation is used. Data tests check unique ids and texts, one short sentence each, known pictures and enough situations per level.
+
+## Weather inside
+Free play, no levels, nothing to get right. The child picks today's inner weather from six pictures (sunny, cloudy, foggy, rainy, stormy, windy), then sees three of six calm ideas (take a deep breath, drink some water, have a stretch, draw it, hug someone, tell a grown-up), each with a picture.
+- **Ideas only:** choosing an idea shows it large with a "Done" button. There is no other advice text, and the ideas don't depend on the weather: any weather is fine to have. A "Back" button lets the child skip the ideas.
+- **Stormy:** drawn as a calm grey cloud with a small yellow flash, so it never looks scary.
+- **Saved on the device only:** `games-weather-inside-v1` in localStorage holds just the weather names of the last 7 entries (no dates, no ideas, nothing else). They show as a small row of weather icons, oldest on the left. Bad or old saved data is cleaned on load; the helper is tested.
+- **One entry per visit:** if the child goes Back and picks a different weather in the same visit, it replaces that visit's entry instead of adding another, so changing your mind doesn't fill the row.
+- **Labels:** weather pictures carry a small word under them for grown-ups. The picture is the main choice, so non-readers can play.
