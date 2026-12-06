@@ -130,6 +130,9 @@ const paths = {
       <path d="M9 6.5 3.5 18H9ZM15 6.5 20.5 18H15Z" />
     </>
   ),
+  tiles: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
+  turn: <path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4" />,
+  pinwheel: <path d="M12 12V3.5L7 8ZM12 12h8.5L16 7ZM12 12v8.5L17 16ZM12 12H3.5L8 17Z" />,
 } as const;
 
 export type IconName = keyof typeof paths;
