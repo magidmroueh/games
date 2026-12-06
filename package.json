@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node scripts/postbuild.mjs",
+    "build": "node scripts/night/build-questions.mjs && vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "check": "bun run type-check && bun run lint && bun run test && bun run build"
+    "check": "bun run type-check && bun run lint && bun run test && bun run build",
+    "night:map": "node scripts/night/world-map.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",

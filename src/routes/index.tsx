@@ -3,6 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { Eyebrow } from '~/components/ui';
 import { GearButton, SettingsPanel } from '~/components/Settings';
 import { RestCard } from '~/components/RestCard';
+import { NightCard } from '~/components/NightCard';
 import { usePlaytime } from '~/lib/playtime';
 import { GAMES } from '~/games/registry';
 import { CATEGORIES, tintStyle, type GameDef } from '~/games/types';
@@ -79,6 +80,7 @@ function Home() {
           </section>
         );
       })}
+      <NightCard />
     </main>
   );
 }

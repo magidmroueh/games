@@ -92,7 +92,9 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   // After hydration, tint the browser bar for a manual light/dark choice.
-  useEffect(() => syncThemeColor(getStoredPreference()), []);
+  useEffect(() => {
+    if (!window.location.pathname.startsWith('/night')) syncThemeColor(getStoredPreference());
+  }, []);
   // Tell the startup safety net that the app is running.
   useEffect(() => {
     (window as unknown as { __qgReady?: boolean }).__qgReady = true;

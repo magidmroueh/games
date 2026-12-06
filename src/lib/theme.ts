@@ -62,6 +62,7 @@ export const themeInitScript = `
     var stored = localStorage.getItem('${THEME_STORAGE_KEY}');
     var pref = (stored === 'light' || stored === 'dark') ? stored : 'system';
     var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (location.pathname.indexOf('/night') === 0) dark = true; // Game night is always dark
     var theme = dark ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.colorScheme = theme;
