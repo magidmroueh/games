@@ -165,3 +165,10 @@ With 15 groups the home page is long, so a single row of topic chips (one per gr
 - **Content:** the words and clues live in `src/content/en/words.ts`. Each L1/L2 word has an id that keys its original picture in the game's art; a test checks every id has one.
 - **Layout:** pads sit on a nudged 3 × 3 grid inside the pond. Tests check pads never overlap on the smallest phone and stay inside the pond. Pads are 60 px.
 - **Letters:** lower-case, as children first learn to read them.
+
+## Rhyme kites
+- **Play:** kites with words float in a 3-column sky. Drag a string from one kite to another, or tap one kite and then another (also with the keyboard). If the words rhyme, a coloured string stays tied between them. If not, the string slides softly back as a dashed grey line and a calm note says to try another kite.
+- **Levels:** L1 has 3 pairs of short words spelled alike at the end (cat, hat). Ages 5–6 can't read yet, so every L1 kite is bigger and shows a picture of its word, with the word only small underneath; a child can match by saying the pictures aloud. Only the rhyme words marked `pictures` in the data are used at L1, and their pictures are shared with Letter pond's art (`src/games/letter-pond/art.tsx`, the Words picture set), so each word is drawn once. L2 has 4 pairs spelled alike plus one spare kite with no partner; a quiet line under the prompt says so, so the child knows one is left over. L3 has 4 pairs that rhyme with different spellings (blue, shoe); each pair is chosen so the last two letters differ.
+- **Unambiguous pairs:** rhyme groups live in `src/content/en/words.ts`, each with a sound. Every pair and the spare come from different groups, and the sounds are all different, so no kite rhymes with a kite outside its pair. Tests check this for every puzzle, and check the data: no repeated words or sounds, same-spelling words end with their own ending and never another group's.
+- **Spelling traps at L3:** some kites look alike but don't rhyme (toe and shoe, eight and night). That is on purpose: L3 is about the sound, not the spelling.
+- **Colours:** kite colours are decorative and never hint at the pairs.

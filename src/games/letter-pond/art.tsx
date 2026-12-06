@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-/** Original flat pictures for the level 1 and 2 words, keyed by the word id in the content data. viewBox 0 0 64 64. */
+/** Original flat pictures for the Words games, keyed by the word id in the content data. viewBox 0 0 64 64. */
 const INK = '#4a3f35';
 export const PICTURES: Record<string, ReactNode> = {
   cat: (
@@ -185,6 +185,97 @@ export const PICTURES: Record<string, ReactNode> = {
       <rect x="44" y="18" width="7" height="10" fill={INK} />
       <path d="M2 50h60" stroke="#a8774a" strokeWidth="2" />
       <circle cx="16" cy="46" r="5" fill={INK} /><circle cx="36" cy="46" r="5" fill={INK} /><circle cx="50" cy="46" r="5" fill={INK} />
+    </g>
+  ),
+  // Pictures for the level 1 rhyme kites and sentence train (other Words games use them too).
+  bat: (
+    <g>
+      <path d="M32 26c-8-10-20-12-28-6 4 2 6 6 5 10 4-3 9-2 11 2 2-4 7-5 12-6Z" fill="#7d6bc2" />
+      <path d="M32 26c8-10 20-12 28-6-4 2-6 6-5 10-4-3-9-2-11 2-2-4-7-5-12-6Z" fill="#7d6bc2" />
+      <ellipse cx="32" cy="32" rx="8" ry="10" fill="#5c4d9e" />
+      <path d="M26 24l2-6 3 5M38 24l-2-6-3 5" fill="#5c4d9e" />
+      <circle cx="29" cy="29" r="1.6" fill="#ffffff" /><circle cx="35" cy="29" r="1.6" fill="#ffffff" />
+    </g>
+  ),
+  frog: (
+    <g>
+      <ellipse cx="32" cy="40" rx="22" ry="15" fill="#4fb05a" />
+      <circle cx="21" cy="22" r="9" fill="#4fb05a" /><circle cx="43" cy="22" r="9" fill="#4fb05a" />
+      <circle cx="21" cy="22" r="5" fill="#ffffff" /><circle cx="43" cy="22" r="5" fill="#ffffff" />
+      <circle cx="22" cy="23" r="2.6" fill={INK} /><circle cx="44" cy="23" r="2.6" fill={INK} />
+      <path d="M22 40c6 5 14 5 20 0" stroke="#2f7a3a" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  log: (
+    <g>
+      <rect x="8" y="22" width="44" height="22" rx="4" fill="#a8774a" />
+      <path d="M14 28h20M20 38h24" stroke="#7d5532" strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx="52" cy="33" rx="7" ry="11" fill="#e0b98a" stroke="#a8774a" strokeWidth="2" />
+      <ellipse cx="52" cy="33" rx="3" ry="5" fill="none" stroke="#a8774a" strokeWidth="1.5" />
+    </g>
+  ),
+  bun: (
+    <g>
+      <path d="M8 40c0-14 11-22 24-22s24 8 24 22Z" fill="#e0a35e" />
+      <rect x="8" y="38" width="48" height="10" rx="5" fill="#c9824f" />
+      <path d="M22 26l2 1M32 23l2 1M42 27l2 1M27 32l2 1M38 32l2 1" stroke="#fbf3e2" strokeWidth="2" strokeLinecap="round" />
+    </g>
+  ),
+  sled: (
+    <g>
+      <rect x="10" y="24" width="42" height="9" rx="3" fill="#e85d5d" />
+      <path d="M16 33v8M44 33v8" stroke="#7d5532" strokeWidth="3" />
+      <path d="M6 44h46c6 0 8-4 8-8" stroke="#6a6358" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <path d="M4 54c10-3 22-3 32 0s16 3 24 0" stroke="#bfe3f5" strokeWidth="3" fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  snake: (
+    <g>
+      <path d="M8 50c8 6 18 2 18-6s-14-8-14-16 10-12 20-10 8 8 2 10" stroke="#5cb36d" strokeWidth="9" fill="none" strokeLinecap="round" />
+      <circle cx="38" cy="25" r="7" fill="#5cb36d" />
+      <circle cx="40" cy="23" r="1.8" fill={INK} />
+      <path d="M45 26l6 1-3 3M51 27l1 3" stroke="#e85d5d" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  sock: (
+    <g>
+      <path d="M22 8h18v28c0 10-6 18-16 18h-6a8 8 0 0 1 0-16h4Z" fill="#9fd3ec" />
+      <rect x="22" y="8" width="18" height="8" fill="#f4efe7" />
+      <path d="M22 24h18M22 30h18" stroke="#5fb0d6" strokeWidth="3" />
+    </g>
+  ),
+  dish: (
+    <g>
+      <ellipse cx="32" cy="38" rx="26" ry="10" fill="#e4f2fb" stroke="#9fc8de" strokeWidth="2" />
+      <ellipse cx="32" cy="36" rx="16" ry="5" fill="#ffffff" />
+      <circle cx="26" cy="34" r="4" fill="#5cb36d" /><circle cx="36" cy="35" r="4" fill="#f0904f" />
+    </g>
+  ),
+  box: (
+    <g>
+      <path d="M10 24 32 14l22 10v26L32 58 10 50Z" fill="#d9a066" />
+      <path d="M10 24 32 34l22-10M32 34v24" stroke="#a8774a" strokeWidth="2" fill="none" />
+      <path d="M10 24 32 14l22 10-22 10Z" fill="#e8b981" />
+    </g>
+  ),
+  bell: (
+    <g>
+      <path d="M32 10c-10 0-14 10-14 20v10l-6 6h40l-6-6V30c0-10-4-20-14-20Z" fill="#ffc93c" stroke="#e0a82e" strokeWidth="2" />
+      <circle cx="32" cy="50" r="5" fill="#e0a82e" />
+      <circle cx="32" cy="8" r="3" fill="#e0a82e" />
+    </g>
+  ),
+  shell: (
+    <g>
+      <path d="M32 54 10 30c4-12 12-18 22-18s18 6 22 18Z" fill="#f4b3c2" stroke="#e2788f" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M32 54 20 20M32 54V13M32 54 44 20M32 54 14 28M32 54 50 28" stroke="#e2788f" strokeWidth="1.5" />
+      <rect x="26" y="50" width="12" height="6" rx="3" fill="#e2788f" />
+    </g>
+  ),
+  ring: (
+    <g>
+      <circle cx="32" cy="38" r="16" fill="none" stroke="#e0a82e" strokeWidth="6" />
+      <path d="M32 8 40 16 32 24 24 16Z" fill="#9fd3ec" stroke="#5fb0d6" strokeWidth="2" strokeLinejoin="round" />
     </g>
   ),
 };

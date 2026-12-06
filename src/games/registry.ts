@@ -28,6 +28,7 @@ import { windChime } from './wind-chime';
 import { windmillGears } from './windmill-gears';
 import { steppingStones } from './stepping-stones';
 import { letterPond } from './letter-pond';
+import { rhymeKites } from './rhyme-kites';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -66,6 +67,7 @@ export const GAMES: GameDef[] = [
   rainMusic,
   // Words
   letterPond,
+  rhymeKites,
 ];
 
 export function getGame(id: string): GameDef | undefined {

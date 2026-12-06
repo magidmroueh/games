@@ -112,6 +112,7 @@ const en = {
     'windmill-gears': { title: 'Windmill gears', blurb: 'Guess how the gears will turn' },
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
     'letter-pond': { title: 'Letter pond', blurb: 'Hop the letters to spell a word' },
+    'rhyme-kites': { title: 'Rhyme kites', blurb: 'Tie together kites that rhyme' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -490,6 +491,16 @@ const en = {
       sofar: (so: string, n: number) => `${n} letters. So far: ${so || 'none yet'}`,
       notYet: 'Not that one yet. Try another pad.',
       done: (w: string) => `You spelled ${w}!`,
+    },
+    rhymeKites: {
+      prompt: 'Tie kites that rhyme',
+      spare: 'One kite has no rhyme.',
+      sky: 'Sky with kites. Drag a string from a kite to one that rhymes, or tap two kites.',
+      kite: (w: string) => `Kite: ${w}`,
+      tied: (w: string, other: string) => `Kite: ${w}, tied to ${other}`,
+      rhyme: (a: string, b: string) => `${a} and ${b} rhyme!`,
+      noRhyme: "Those two don't rhyme. Try another kite.",
+      done: 'Every rhyme is tied!',
     },
   },
 };
