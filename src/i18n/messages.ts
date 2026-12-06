@@ -112,6 +112,7 @@ const en = {
     'windmill-gears': { title: 'Windmill gears', blurb: 'Guess how the gears will turn' },
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
     'rhythm-rain': { title: 'Rhythm rain', blurb: 'Tap back the long and short drops' },
+    'high-or-low': { title: 'High or low', blurb: 'Line up the birds by their song' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -494,6 +495,19 @@ const en = {
       nothingYet: 'none yet',
       again: 'Listen again, then try once more.',
       done: 'Just like the rain!',
+    },
+    highLow: {
+      prompt: 'Sort birds low to high',
+      colours: ['Blue', 'Purple', 'Green', 'Yellow', 'Red', 'Teal'] as string[],
+      bird: (colour: string) => `${colour} bird on the wire. Tap to hear it sing.`,
+      birdOnStep: (colour: string, step: number) => `${colour} bird on step ${step}. Tap to hear it sing.`,
+      step: (k: number, n: number) => (k === 1 ? 'Step 1, the lowest' : k === n ? `Step ${k}, the highest` : `Step ${k}`),
+      stairs: 'Staircase, lowest step on the left',
+      wire: 'Wire',
+      tapToHear: 'Tap a bird to hear its song.',
+      wave: (colour: string, wiggles: number) => `${colour} bird’s song: a wave with ${wiggles} wiggles. More wiggles is higher.`,
+      again: 'A few birds hopped back. Listen again.',
+      done: 'From low to high!',
     },
   },
 };
