@@ -1,0 +1,331 @@
+Topic,Type,Question,Answer,Detail,Difficulty,Status,Source
+General knowledge,Number,How many bones does an adult human body have?,206,bones,Easy,Checked,https://en.wikipedia.org/wiki/Human_skeleton
+General knowledge,Number,How many keys does a standard piano have?,88,keys,Easy,Checked,https://en.wikipedia.org/wiki/Piano
+General knowledge,Number,How many squares are on a chessboard?,64,squares,Easy,Checked,https://en.wikipedia.org/wiki/Chessboard
+General knowledge,Number,How many letters are in the Greek alphabet?,24,letters,Medium,Checked,https://en.wikipedia.org/wiki/Greek_alphabet
+General knowledge,Number,"How long is a marathon, in kilometres?",42.195,km,Medium,Checked,https://en.wikipedia.org/wiki/Marathon
+General knowledge,Number,"How long is the Channel Tunnel between England and France, in kilometres?",50.45,km,Hard,Checked,https://www.eurostar.com/uk-en/travel-info/the-channel-tunnel
+General knowledge,Year,The Titanic sinks,1912,,Easy,Checked,https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
+General knowledge,Year,The first modern Olympic Games are held in Athens,1896,,Medium,Checked,https://en.wikipedia.org/wiki/1896_Summer_Olympics
+General knowledge,Year,The first people walk on the Moon,1969,,Easy,Checked,https://en.wikipedia.org/wiki/Apollo_11
+General knowledge,Year,The Berlin Wall falls,1989,,Easy,Checked,https://en.wikipedia.org/wiki/Berlin_Wall
+General knowledge,Year,Euro notes and coins enter circulation,2002,,Medium,Checked,https://en.wikipedia.org/wiki/Euro
+General knowledge,Year,The Eiffel Tower opens to the public,1889,,Hard,Checked,https://britannica.com/topic/eiffel-tower-paris-france
+General knowledge,Compare,Which is taller: the Eiffel Tower or the Berlin TV tower?,Berlin TV tower,368 m against 330 m,Medium,Checked,https://www.visitberlin.de/en/berlin-television-tower
+General knowledge,Compare,Which is longer: a marathon or the Channel Tunnel?,Channel Tunnel,50.45 km against 42.195 km,Hard,Checked,https://www.eurostar.com/uk-en/travel-info/the-channel-tunnel
+General knowledge,Compare,Which is heavier: a litre of water or a litre of olive oil?,Water,"Oil is less dense, which is why it floats on water",Easy,Checked,https://en.wikipedia.org/wiki/Olive_oil
+General knowledge,Compare,Which has more strings: a violin or a standard guitar?,Guitar,6 against 4,Easy,Checked,https://en.wikipedia.org/wiki/Guitar
+General knowledge,Compare,Which has more legs: a spider or a crab?,Crab,"10 against 8, counting the claws",Medium,Checked,https://en.wikipedia.org/wiki/Decapoda
+General knowledge,Compare,Which takes longer: Venus turning once on its axis or Venus going once around the Sun?,Turning once on its axis,About 243 Earth days against about 225,Hard,Checked,https://en.wikipedia.org/wiki/Venus
+General knowledge,True or false,"Botanically, bananas are berries.",True,"Strawberries, on the other hand, are not",Medium,Checked,https://www.livescience.com/57477-why-are-bananas-considered-berries.html
+General knowledge,True or false,An octopus has three hearts.,True,"Two pump blood through the gills, one to the rest of the body",Medium,Checked,https://en.wikipedia.org/wiki/Octopus
+General knowledge,True or false,Goldfish have a three second memory.,False,They can remember things for months,Easy,Checked,https://livescience.com/goldfish-memory.html
+General knowledge,True or false,The Great Wall of China can be seen from the Moon with the naked eye.,False,"It is too narrow, and astronauts have confirmed it",Easy,Checked,https://www.nasa.gov/image-article/great-wall
+General knowledge,True or false,Honey can stay edible for thousands of years.,True,Its low water content stops it from spoiling. Edible honey has been found in ancient tombs,Medium,Checked,https://en.wikipedia.org/wiki/Honey
+General knowledge,True or false,Lightning never strikes the same place twice.,False,Tall buildings are struck many times a year,Easy,Checked,"https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"
+General knowledge,Place,Where is Reykjavik?,Iceland,"64.15, -21.94",Easy,Checked,Map lookup (Google Maps)
+General knowledge,Place,Where is Timbuktu?,Mali,"16.77, -3.01",Hard,Checked,Map lookup (Google Maps)
+General knowledge,Place,Where is Marrakech?,Morocco,"31.63, -7.98",Medium,Checked,Map lookup (Google Maps)
+General knowledge,Place,Where is Machu Picchu?,Peru,"-13.16, -72.55",Medium,Checked,Map lookup (Google Maps)
+General knowledge,Place,Where is Mount Kilimanjaro?,Tanzania,"-3.07, 37.35",Medium,Checked,Map lookup (Google Maps)
+General knowledge,Place,Where is the Sydney Opera House?,Australia,"-33.86, 151.21",Easy,Checked,Map lookup (Google Maps)
+World geography,Number,How many countries share a land border with Germany?,9,countries,Medium,Checked,https://en.wikipedia.org/wiki/Germany
+World geography,Number,How many states does the USA have?,50,states,Easy,Checked,https://en.wikipedia.org/wiki/United_States
+World geography,Number,"How high is Mount Everest, in metres?",8849,m,Medium,Checked,https://en.wikipedia.org/wiki/Mount_Everest
+World geography,Number,How many federal states does Germany have?,16,states,Easy,Checked,https://en.wikipedia.org/wiki/Germany
+World geography,Number,Through how many countries does the Danube flow?,10,countries,Hard,Checked,https://en.wikipedia.org/wiki/Danube
+World geography,Number,How many countries are there in Africa?,54,"countries, UN members",Hard,Checked,https://en.wikipedia.org/wiki/Africa
+World geography,Year,The Suez Canal opens,1869,,Hard,Checked,https://en.wikipedia.org/wiki/Suez_Canal
+World geography,Year,The Panama Canal opens,1914,,Medium,Checked,https://en.wikipedia.org/wiki/Panama_Canal
+World geography,Year,Hillary and Tenzing reach the summit of Everest,1953,,Medium,Checked,https://en.wikipedia.org/wiki/Mount_Everest
+World geography,Year,Roald Amundsen reaches the South Pole,1911,,Hard,Checked,https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition
+World geography,Year,The Channel Tunnel opens,1994,,Medium,Checked,https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/the-channel-tunnel
+World geography,Year,Germany is reunified,1990,,Easy,Checked,https://en.wikipedia.org/wiki/Germany
+World geography,Compare,Which is larger by area: Greenland or Australia?,Australia,About 7.7 million km² against about 2.2 million km²,Easy,Checked,https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area
+World geography,Compare,Which river is longer: the Rhine or the Elbe?,Rhine,"About 1,230 km against about 1,090 km",Medium,Checked,https://en.wikipedia.org/wiki/Rhine
+World geography,Compare,Which city lies further north: Berlin or London?,Berlin,About 52.5° north against 51.5° north,Medium,Checked,https://en.wikipedia.org/wiki/Berlin
+World geography,Compare,Which country is bigger by area: France or Spain?,France,"About 551,000 km² against about 506,000 km², mainland France only",Medium,Checked,https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area
+World geography,Compare,Which lake is deeper: Lake Baikal or Lake Constance?,Lake Baikal,"About 1,640 m against about 250 m",Easy,Checked,https://en.wikipedia.org/wiki/Lake_Baikal
+World geography,Compare,Which mountain is higher: Mont Blanc or the Zugspitze?,Mont Blanc,"About 4,800 m against 2,962 m",Easy,Checked,https://en.wikipedia.org/wiki/Mont_Blanc
+World geography,True or false,Istanbul lies on two continents.,True,"Europe and Asia, divided by the Bosphorus",Easy,Checked,https://en.wikipedia.org/wiki/Istanbul
+World geography,True or false,The Sahara is the largest desert on Earth.,False,Antarctica is the largest desert. The Sahara is the largest hot desert,Hard,Checked,https://en.wikipedia.org/wiki/Sahara
+World geography,True or false,Africa is the only continent that lies in all four hemispheres.,True,It crosses both the equator and the prime meridian,Hard,Checked,https://en.wikipedia.org/wiki/Africa
+World geography,True or false,Sydney is the capital of Australia.,False,The capital is Canberra,Easy,Checked,https://en.wikipedia.org/wiki/Canberra
+World geography,True or false,Russia and the USA are less than 100 km apart at their closest point.,True,The two Diomede Islands in the Bering Strait are about 4 km apart,Medium,Checked,https://en.wikipedia.org/wiki/Diomede_Islands
+World geography,True or false,The shore of the Dead Sea lies below sea level.,True,"More than 400 m below, the lowest land on Earth",Easy,Checked,https://en.wikipedia.org/wiki/Dead_Sea
+World geography,Place,Where is Cape Town?,South Africa,"-33.92, 18.42",Easy,Checked,Map lookup (Google Maps)
+World geography,Place,Where is Ulaanbaatar?,Mongolia,"47.92, 106.92",Hard,Checked,Map lookup (Google Maps)
+World geography,Place,Where is Lake Titicaca?,On the border of Peru and Bolivia,"-15.8, -69.4",Medium,Checked,Map lookup (Google Maps)
+World geography,Place,Where is Mount Fuji?,Japan,"35.36, 138.73",Easy,Checked,Map lookup (Google Maps)
+World geography,Place,Where is the Strait of Gibraltar?,Between Spain and Morocco,"35.97, -5.5",Medium,Checked,Map lookup (Google Maps)
+World geography,Place,Where is the Zugspitze?,On the border of Germany and Austria,"47.42, 10.98",Medium,Checked,https://en.wikipedia.org/wiki/Zugspitze
+Science and nature,Number,How many planets are in our solar system?,8,planets,Easy,Checked,https://en.wikipedia.org/wiki/Solar_System
+Science and nature,Number,"At what temperature does water boil at sea level, in Fahrenheit?",212,°F,Medium,Checked,https://en.wikipedia.org/wiki/Fahrenheit
+Science and nature,Number,How many chromosomes does a human cell normally have?,46,chromosomes,Medium,Checked,https://en.wikipedia.org/wiki/Chromosome
+Science and nature,Number,"How fast does light travel, in kilometres per second?",299792,"km/s, about 300,000",Hard,Checked,https://en.wikipedia.org/wiki/Speed_of_light
+Science and nature,Number,How many legs does an insect have?,6,legs,Easy,Checked,https://en.wikipedia.org/wiki/Insect
+Science and nature,Number,How many elements are in the periodic table?,118,elements,Hard,Checked,https://en.wikipedia.org/wiki/Periodic_table
+Science and nature,Year,Darwin publishes On the Origin of Species,1859,,Hard,Checked,https://en.wikipedia.org/wiki/On_the_Origin_of_Species
+Science and nature,Year,Alexander Fleming discovers penicillin,1928,,Medium,Checked,https://en.wikipedia.org/wiki/Penicillin
+Science and nature,Year,The double helix structure of DNA is described,1953,,Medium,Checked,https://en.wikipedia.org/wiki/Nucleic_acid_double_helix
+Science and nature,Year,Einstein publishes his special theory of relativity,1905,,Hard,Checked,https://en.wikipedia.org/wiki/Special_relativity
+Science and nature,Year,"Dolly the sheep, the first mammal cloned from an adult cell, is born",1996,,Medium,Checked,https://en.wikipedia.org/wiki/Dolly_(sheep)
+Science and nature,Year,The first human heart transplant is performed,1967,,Hard,Checked,https://en.wikipedia.org/wiki/Heart_transplantation
+Science and nature,Compare,Which planet is larger: Jupiter or Saturn?,Jupiter,The largest planet in the solar system,Easy,Checked,https://en.wikipedia.org/wiki/Solar_System
+Science and nature,Compare,Where does sound travel faster: in air or in water?,In water,"About 1,480 m/s against about 343 m/s",Medium,Checked,https://en.wikipedia.org/wiki/Speed_of_sound
+Science and nature,Compare,Which planet orbits closer to the Sun: Venus or Mars?,Venus,"Venus is the second planet, Mars the fourth",Easy,Checked,https://en.wikipedia.org/wiki/Solar_System
+Science and nature,Compare,Who has more bones: an adult or a newborn baby?,A newborn baby,Around 270 against 206. Many fuse together as we grow,Medium,Checked,https://en.wikipedia.org/wiki/Human_skeleton
+Science and nature,Compare,Which is hotter: the surface of the Sun or a bolt of lightning?,A bolt of lightning,"Around 30,000 °C against around 5,500 °C",Hard,Checked,https://en.wikipedia.org/wiki/Lightning
+Science and nature,Compare,Which is bigger: the Moon or Pluto?,The Moon,"About 3,470 km across against about 2,380 km",Medium,Checked,https://en.wikipedia.org/wiki/Pluto
+Science and nature,True or false,Humans and dinosaurs lived at the same time.,False,They are separated by about 66 million years,Easy,Checked,"https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"
+Science and nature,True or false,"Venus is hotter than Mercury, even though Mercury is closer to the Sun.",True,Its thick atmosphere traps heat. The surface is about 465 °C,Medium,Checked,https://en.wikipedia.org/wiki/Atmosphere_of_Venus
+Science and nature,True or false,Sound can travel through empty space.,False,Sound needs a medium such as air or water,Easy,Checked,https://en.wikipedia.org/wiki/Sound
+Science and nature,True or false,"Botanically, a tomato is a fruit.",True,It grows from a flower and contains seeds,Easy,Checked,https://en.wikipedia.org/wiki/Tomato
+Science and nature,True or false,Bats are blind.,False,All bats can see. Many also use echolocation,Medium,Checked,"https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"
+Science and nature,True or false,Water expands when it freezes.,True,That is why ice floats and pipes burst,Easy,Checked,https://en.wikipedia.org/wiki/Properties_of_water
+Science and nature,Place,"Where is the Royal Observatory, historic home of the prime meridian?","Greenwich, London, England","51.477, -0.001",Medium,Checked,"https://en.wikipedia.org/wiki/Royal_Observatory,_Greenwich"
+Science and nature,Place,"Where is CERN, home of the Large Hadron Collider?","Near Geneva, on the border of Switzerland and France","46.23, 6.05",Medium,Checked,Map lookup (Google Maps)
+Science and nature,Place,Where is the Great Barrier Reef?,"Off the coast of Queensland, Australia","-18.29, 147.7",Easy,Checked,Map lookup (Google Maps)
+Science and nature,Place,Where is Chernobyl?,Ukraine,"51.39, 30.1",Medium,Checked,https://en.wikipedia.org/wiki/Chernobyl_disaster
+Science and nature,Place,Where is Cape Canaveral?,"Florida, USA","28.49, -80.58",Medium,Checked,Map lookup (Google Maps)
+Science and nature,Place,Where is Yellowstone National Park?,"Mostly in Wyoming, USA","44.43, -110.59",Hard,Checked,Map lookup (Google Maps)
+History,Number,How many wives did Henry VIII have?,6,wives,Easy,Checked,https://en.wikipedia.org/wiki/Wives_of_Henry_VIII
+History,Number,How many years did the Hundred Years' War last?,116,years,Hard,Checked,https://en.wikipedia.org/wiki/Hundred_Years%27_War
+History,Number,For how many years did the Berlin Wall stand?,28,"years, 1961 to 1989",Medium,Checked,https://en.wikipedia.org/wiki/Berlin_Wall
+History,Number,How many US presidents are carved into Mount Rushmore?,4,presidents,Easy,Checked,https://en.wikipedia.org/wiki/Mount_Rushmore
+History,Number,How many years did the First World War last?,4,"years, 1914 to 1918",Easy,Checked,https://en.wikipedia.org/wiki/World_War_I
+History,Number,How many ships sailed on Columbus's first voyage?,3,ships,Medium,Checked,https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus
+History,Year,Columbus first reaches the Americas,1492,,Easy,Checked,https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus
+History,Year,The French Revolution begins,1789,,Medium,Checked,https://en.wikipedia.org/wiki/French_Revolution
+History,Year,Gutenberg completes his printed Bible,1455,Approximate,Hard,Checked,https://en.wikipedia.org/wiki/Gutenberg_Bible
+History,Year,The First World War begins,1914,,Easy,Checked,https://en.wikipedia.org/wiki/World_War_I
+History,Year,The Berlin Wall is built,1961,,Medium,Checked,https://en.wikipedia.org/wiki/Berlin_Wall
+History,Year,The Western Roman Empire falls,476,,Hard,Checked,https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire
+History,Compare,Which is older: the University of Oxford or the Aztec Empire?,The University of Oxford,Teaching by 1096. The Aztec capital was founded in 1325,Hard,Checked,https://en.wikipedia.org/wiki/University_of_Oxford
+History,Compare,Cleopatra lived closer in time to which: the building of the Great Pyramid or the Moon landing?,The Moon landing,"About 2,000 years against about 2,500 years",Hard,Checked,https://en.wikipedia.org/wiki/Cleopatra
+History,Compare,Who reigned longer: Queen Victoria or Queen Elizabeth II?,Queen Elizabeth II,70 years against 63 years,Easy,Checked,https://en.wikipedia.org/wiki/Elizabeth_II
+History,Compare,Which happened first: the Chernobyl disaster or the fall of the Berlin Wall?,The Chernobyl disaster,1986 against 1989,Medium,Checked,https://en.wikipedia.org/wiki/Chernobyl_disaster
+History,Compare,Which came first: the printing press in Europe or Columbus's first voyage?,The printing press,Around 1440 against 1492,Medium,Checked,https://en.wikipedia.org/wiki/Printing_press
+History,Compare,Which happened first: the Moon landing or the Woodstock festival?,The Moon landing,July 1969 against August 1969,Hard,Checked,https://en.wikipedia.org/wiki/Woodstock
+History,True or false,Napoleon was unusually short.,False,He was about average height for a Frenchman of his time,Medium,Checked,https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history
+History,True or false,Vikings wore horned helmets into battle.,False,The horns were added by 19th century artists and costume designers,Easy,Checked,https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history
+History,True or false,The Great Fire of London happened in 1666.,True,It burned for four days in September,Medium,Checked,https://en.wikipedia.org/wiki/Great_Fire_of_London
+History,True or false,Cleopatra's family came from Egypt.,False,"Her dynasty, the Ptolemies, was Macedonian Greek",Hard,Checked,https://en.wikipedia.org/wiki/Cleopatra
+History,True or false,Albert Einstein failed maths at school.,False,He excelled at maths from a young age,Easy,Checked,https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_history
+History,True or false,Marie Curie won Nobel Prizes in two different sciences.,True,Physics in 1903 and Chemistry in 1911,Medium,Checked,https://en.wikipedia.org/wiki/Marie_Curie
+History,Place,Where is Pompeii?,"Near Naples, Italy","40.75, 14.49",Easy,Checked,Map lookup (Google Maps)
+History,Place,"Where is Waterloo, site of Napoleon's final defeat?",Belgium,"50.68, 4.41",Medium,Checked,Map lookup (Google Maps)
+History,Place,Where are the ruins of Troy?,Northwest Turkey,"39.96, 26.24",Hard,Checked,Map lookup (Google Maps)
+History,Place,Where was Checkpoint Charlie?,"Friedrichstrasse, Berlin","52.5075, 13.3904",Easy,Checked,Map lookup (Google Maps)
+History,Place,Where is the ancient city of Petra?,Jordan,"30.33, 35.44",Medium,Checked,Map lookup (Google Maps)
+History,Place,Where is Hiroshima?,Japan,"34.39, 132.46",Medium,Checked,Map lookup (Google Maps)
+Food and drink,Number,What is the highest number of Michelin stars a restaurant can hold?,3,stars,Easy,Checked,https://en.wikipedia.org/wiki/Michelin_Guide
+Food and drink,Number,"How hot can a habanero chilli get, in Scoville heat units?",350000,"units, the top of its range",Hard,Checked,https://en.wikipedia.org/wiki/Scoville_scale
+Food and drink,Number,How many millilitres are in a standard bottle of wine?,750,ml,Easy,Checked,https://en.wikipedia.org/wiki/Wine_bottle
+Food and drink,Number,How many grams is a German Pfund?,500,g,Medium,Checked,https://en.wikipedia.org/wiki/Pound_(mass)
+Food and drink,Number,How many kilocalories are in one gram of fat?,9,kcal,Hard,Checked,https://en.wikipedia.org/wiki/Food_energy
+Food and drink,Number,"At what temperature does water boil at sea level, in Celsius?",100,"°C, by the traditional definition",Easy,Checked,https://en.wikipedia.org/wiki/Celsius
+Food and drink,Year,Coca-Cola is invented,1886,,Medium,Checked,https://en.wikipedia.org/wiki/Coca-Cola
+Food and drink,Year,The first Michelin Guide is published,1900,,Hard,Checked,https://en.wikipedia.org/wiki/Michelin_Guide
+Food and drink,Year,Currywurst is invented in Berlin,1949,,Medium,Checked,https://en.wikipedia.org/wiki/Currywurst
+Food and drink,Year,The Bavarian beer purity law is issued,1516,,Medium,Checked,https://en.wikipedia.org/wiki/Reinheitsgebot
+Food and drink,Year,Nutella goes on sale under that name,1964,,Hard,Checked,https://en.wikipedia.org/wiki/Nutella
+Food and drink,Year,Instant noodles are invented in Japan,1958,,Hard,Checked,https://en.wikipedia.org/wiki/Instant_noodles
+Food and drink,Compare,Which has more caffeine: a cup of filter coffee or a single espresso?,A cup of filter coffee,"Roughly 115 to 175 mg against about 100 mg. Espresso is stronger per sip, but much smaller",Medium,Checked,https://en.wikipedia.org/wiki/Caffeine
+Food and drink,Compare,Which chilli is hotter: a jalapeño or a habanero?,Habanero,Many times hotter on the Scoville scale,Easy,Checked,https://en.wikipedia.org/wiki/Scoville_scale
+Food and drink,Compare,Which has more calories per gram: fat or sugar?,Fat,About 9 kcal against about 4 kcal,Easy,Checked,https://en.wikipedia.org/wiki/Food_energy
+Food and drink,Compare,Which came first: Coca-Cola or the Michelin Guide?,Coca-Cola,1886 against 1900,Medium,Checked,https://en.wikipedia.org/wiki/Coca-Cola
+Food and drink,Compare,Which has more vitamin C per 100 g: an orange or a red pepper?,A red pepper,More than twice as much,Hard,Checked,https://en.wikipedia.org/wiki/Bell_pepper
+Food and drink,Compare,Which came first: instant noodles or Nutella?,Instant noodles,1958 against 1964,Hard,Checked,https://en.wikipedia.org/wiki/Instant_noodles
+Food and drink,True or false,Peanuts are nuts.,False,"They are legumes, related to peas and beans",Medium,Checked,https://en.wikipedia.org/wiki/Peanut
+Food and drink,True or false,White chocolate contains no cocoa solids.,True,"It is made with cocoa butter, sugar and milk",Medium,Checked,https://en.wikipedia.org/wiki/White_chocolate
+Food and drink,True or false,The croissant was inspired by an Austrian pastry.,True,The crescent-shaped kipferl. The modern croissant was developed in France,Hard,Checked,https://en.wikipedia.org/wiki/Croissant
+Food and drink,True or false,Fortune cookies come from China.,False,They became popular in California and have Japanese roots,Medium,Checked,https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture
+Food and drink,True or false,The earliest cultivated carrots were not orange.,True,They were mostly purple or yellow,Hard,Checked,https://en.wikipedia.org/wiki/Carrot
+Food and drink,True or false,Most wasabi served outside Japan is really horseradish.,True,Real wasabi is expensive and loses its flavour quickly,Medium,Checked,https://en.wikipedia.org/wiki/Wasabi
+Food and drink,Place,"Where is Parma, home of Parma ham and Parmesan?",Northern Italy,"44.80, 10.33",Medium,Checked,Map lookup (Google Maps)
+Food and drink,Place,Where is the Champagne region?,"Northeast France, around Reims","49.25, 4.03",Medium,Checked,Map lookup (Google Maps)
+Food and drink,Place,"Where is Pilsen, birthplace of pilsner beer?",Czechia,"49.75, 13.38",Medium,Checked,Map lookup (Google Maps)
+Food and drink,Place,"Where is Darjeeling, known for its tea?",Northeast India,"27.04, 88.26",Hard,Checked,Map lookup (Google Maps)
+Food and drink,Place,"Where is Naples, home of pizza?",Southern Italy,"40.85, 14.27",Easy,Checked,Map lookup (Google Maps)
+Food and drink,Place,"Where is Tabasco, the state the sauce is named after?",Southern Mexico,"17.99, -92.93",Hard,Checked,Map lookup (Google Maps)
+Film and TV,Number,How many Harry Potter films are there?,8,films,Easy,Checked,https://en.wikipedia.org/wiki/Harry_Potter_(film_series)
+Film and TV,Number,How many Oscars did Titanic win?,11,Oscars,Medium,Checked,https://en.wikipedia.org/wiki/Titanic_(1997_film)
+Film and TV,Number,How many seasons of Friends were made?,10,seasons,Easy,Checked,https://en.wikipedia.org/wiki/Friends
+Film and TV,Number,How many seasons did Game of Thrones run?,8,seasons,Easy,Checked,https://en.wikipedia.org/wiki/Game_of_Thrones
+Film and TV,Number,How many episodes of Breaking Bad are there?,62,episodes,Hard,Checked,https://en.wikipedia.org/wiki/Breaking_Bad
+Film and TV,Number,In how many films did Daniel Craig play James Bond?,5,films,Medium,Checked,https://en.wikipedia.org/wiki/Daniel_Craig
+Film and TV,Year,The first Star Wars film reaches cinemas,1977,,Medium,Checked,https://en.wikipedia.org/wiki/Star_Wars_(film)
+Film and TV,Year,"Toy Story, the first fully computer-animated feature film, is released",1995,,Medium,Checked,https://en.wikipedia.org/wiki/Toy_Story
+Film and TV,Year,The Simpsons begins as its own series,1989,,Medium,Checked,https://en.wikipedia.org/wiki/The_Simpsons
+Film and TV,Year,The first Academy Awards ceremony is held,1929,,Hard,Checked,https://en.wikipedia.org/wiki/1st_Academy_Awards
+Film and TV,Year,Jurassic Park reaches cinemas,1993,,Medium,Checked,https://en.wikipedia.org/wiki/Jurassic_Park_(film)
+Film and TV,Year,"The Jazz Singer, the first feature film with spoken dialogue, is released",1927,,Hard,Checked,https://en.wikipedia.org/wiki/The_Jazz_Singer
+Film and TV,Compare,Which film is longer: The Godfather or Titanic?,Titanic,About 195 minutes against about 175 minutes,Medium,Checked,https://en.wikipedia.org/wiki/Titanic_(1997_film)
+Film and TV,Compare,Which was released first: The Matrix or Fight Club?,The Matrix,"Both 1999, but The Matrix came out in spring and Fight Club in autumn",Hard,Checked,https://en.wikipedia.org/wiki/The_Matrix
+Film and TV,Compare,Which character is older: Mickey Mouse or Donald Duck?,Mickey Mouse,1928 against 1934,Easy,Checked,https://en.wikipedia.org/wiki/Mickey_Mouse
+Film and TV,Compare,Which sitcom started first: Friends or Seinfeld?,Seinfeld,1989 against 1994,Medium,Checked,https://en.wikipedia.org/wiki/Seinfeld
+Film and TV,Compare,Which has more episodes: Friends or The Big Bang Theory?,The Big Bang Theory,279 against 236,Medium,Checked,https://en.wikipedia.org/wiki/The_Big_Bang_Theory
+Film and TV,Compare,Which started first: Sesame Street or the German crime series Tatort?,Sesame Street,1969 against 1970,Hard,Checked,https://en.wikipedia.org/wiki/Tatort
+Film and TV,True or false,"Darth Vader says the exact words ""Luke, I am your father.""",False,"The line is ""No, I am your father.""",Medium,Checked,https://www.lucasfilm.com/news/defining-moments-i-am-your-father/
+Film and TV,True or false,The Lion King borrows its plot from Shakespeare's Hamlet.,True,"A prince, a murdered king, and a scheming uncle",Medium,Checked,https://en.wikipedia.org/wiki/The_Lion_King
+Film and TV,True or false,Alfred Hitchcock never won an Oscar for Best Director.,True,He was nominated five times,Hard,Checked,https://en.wikipedia.org/wiki/Alfred_Hitchcock
+Film and TV,True or false,The same recorded scream has been reused in hundreds of films.,True,It is known as the Wilhelm scream and appears in more than 400 films,Medium,Checked,https://en.wikipedia.org/wiki/Wilhelm_scream
+Film and TV,True or false,Sean Connery was the first James Bond of the cinema film series.,True,He starred in Dr. No in 1962,Easy,Checked,https://en.wikipedia.org/wiki/Dr._No_(film)
+Film and TV,True or false,The Wizard of Oz was the first film made in colour.,False,Colour films existed decades before 1939,Medium,Checked,https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture
+Film and TV,Place,Where is the Hobbiton film set?,"Matamata, New Zealand","-37.87, 175.68",Medium,Checked,Map lookup (Google Maps)
+Film and TV,Place,Where is the Hollywood sign?,"Los Angeles, USA","34.13, -118.32",Easy,Checked,Map lookup (Google Maps)
+Film and TV,Place,"Where is Monument Valley, the backdrop of many classic westerns?","On the border of Arizona and Utah, USA","36.983, -110.1",Hard,Checked,https://en.wikipedia.org/wiki/Monument_Valley
+Film and TV,Place,"Where is Studio Babelsberg, one of the oldest large film studios in the world?","Potsdam, Germany","52.39, 13.12",Medium,Checked,https://en.wikipedia.org/wiki/Babelsberg_Studio
+Film and TV,Place,"Where is Cannes, home of the film festival?",The south coast of France,"43.55, 7.02",Easy,Checked,Map lookup (Google Maps)
+Film and TV,Place,"Where is Skellig Michael, Luke Skywalker's island hideaway?",Off the southwest coast of Ireland,"51.77, -10.54",Hard,Checked,Map lookup (Google Maps)
+Music,Number,How many symphonies did Beethoven complete?,9,symphonies,Medium,Checked,https://en.wikipedia.org/wiki/Ludwig_van_Beethoven
+Music,Number,How many members were in the Beatles?,4,members,Easy,Checked,https://en.wikipedia.org/wiki/The_Beatles
+Music,Number,How many lines does a standard musical staff have?,5,lines,Easy,Checked,https://en.wikipedia.org/wiki/Staff_(music)
+Music,Number,How many strings does a concert harp have?,47,strings,Hard,Checked,https://en.wikipedia.org/wiki/Pedal_harp
+Music,Number,"How many different notes are in one octave, counting black and white keys?",12,notes,Medium,Checked,https://en.wikipedia.org/wiki/Chromatic_scale
+Music,Number,How old was Mozart when he died?,35,years,Medium,Checked,https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart
+Music,Year,"The Beatles release their first single, Love Me Do",1962,,Medium,Checked,https://en.wikipedia.org/wiki/The_Beatles
+Music,Year,The Woodstock festival takes place,1969,,Easy,Checked,https://en.wikipedia.org/wiki/Woodstock
+Music,Year,MTV goes on air,1981,,Medium,Checked,https://en.wikipedia.org/wiki/MTV
+Music,Year,Michael Jackson releases Thriller,1982,,Medium,Checked,https://en.wikipedia.org/wiki/Thriller_(album)
+Music,Year,ABBA win the Eurovision Song Contest with Waterloo,1974,,Medium,Checked,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1974
+Music,Year,Beethoven's Ninth Symphony is first performed,1824,,Hard,Checked,https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)
+Music,Compare,Who was born first: Bach or Mozart?,Bach,1685 against 1756,Easy,Checked,https://en.wikipedia.org/wiki/Johann_Sebastian_Bach
+Music,Compare,Which instrument is larger: the viola or the violin?,The viola,Slightly bigger and tuned lower,Easy,Checked,https://en.wikipedia.org/wiki/Violin
+Music,Compare,Which plays lower notes: the cello or the double bass?,The double bass,The lowest string instrument in the orchestra,Easy,Checked,https://en.wikipedia.org/wiki/Double_bass
+Music,Compare,Which has more strings: a standard guitar or a mandolin?,A mandolin,"8 strings in four pairs, against 6",Hard,Checked,https://en.wikipedia.org/wiki/Mandolin
+Music,Compare,Which song was released first: Bohemian Rhapsody or Stairway to Heaven?,Stairway to Heaven,1971 against 1975,Medium,Checked,https://en.wikipedia.org/wiki/Stairway_to_Heaven
+Music,Compare,Who was born first: Elvis Presley or Johnny Cash?,Johnny Cash,1932 against 1935,Hard,Checked,https://en.wikipedia.org/wiki/Johnny_Cash
+Music,True or false,Beethoven had lost most of his hearing when he wrote his Ninth Symphony.,True,"His hearing had seriously declined by 1818, though he was never totally deaf",Easy,Checked,https://en.wikipedia.org/wiki/Ludwig_van_Beethoven
+Music,True or false,The Beatles came from Manchester.,False,They came from Liverpool,Easy,Checked,https://en.wikipedia.org/wiki/The_Beatles
+Music,True or false,A piano has strings inside it.,True,Felt hammers strike them when you press a key,Easy,Checked,https://en.wikipedia.org/wiki/Piano
+Music,True or false,Mozart composed Für Elise.,False,Beethoven did,Medium,Checked,https://en.wikipedia.org/wiki/Ludwig_van_Beethoven
+Music,True or false,A vinyl record plays from the centre outwards.,False,The needle starts at the outer edge,Easy,Checked,https://en.wikipedia.org/wiki/Phonograph_record
+Music,True or false,The saxophone is a woodwind instrument.,True,"It is made of brass, but it is played with a reed",Medium,Checked,https://en.wikipedia.org/wiki/Saxophone
+Music,Place,Where is Abbey Road Studios?,"London, England","51.532, -0.178",Easy,Checked,Map lookup (Google Maps)
+Music,Place,"Where is Graceland, the home of Elvis Presley?","Memphis, Tennessee, USA","35.05, -90.02",Medium,Checked,Map lookup (Google Maps)
+Music,Place,"Where is Salzburg, Mozart's birthplace?",Austria,"47.80, 13.04",Easy,Checked,Map lookup (Google Maps)
+Music,Place,"Where is Bayreuth, home of the Wagner festival?","Bavaria, Germany","49.95, 11.58",Medium,Checked,Map lookup (Google Maps)
+Music,Place,"Where is New Orleans, the birthplace of jazz?","Louisiana, USA","29.95, -90.07",Medium,Checked,Map lookup (Google Maps)
+Music,Place,Where is Liverpool?,Northwest England,"53.41, -2.99",Easy,Checked,Map lookup (Google Maps)
+Sports,Number,How many players does a football team have on the pitch?,11,players,Easy,Checked,https://en.wikipedia.org/wiki/Association_football
+Sports,Number,How many rings are on the Olympic flag?,5,rings,Easy,Checked,https://en.wikipedia.org/wiki/Olympic_symbols
+Sports,Number,"How long is an Olympic swimming pool, in metres?",50,m,Easy,Checked,https://en.wikipedia.org/wiki/Olympic-size_swimming_pool
+Sports,Number,"How high is a basketball hoop, in metres?",3.05,m,Hard,Checked,https://en.wikipedia.org/wiki/Basketball
+Sports,Number,How many holes does a standard golf course have?,18,holes,Easy,Checked,https://en.wikipedia.org/wiki/Golf_course
+Sports,Number,What is the highest possible break in snooker without fouls?,147,points,Medium,Checked,https://en.wikipedia.org/wiki/Maximum_break
+Sports,Year,The first football World Cup is played,1930,,Medium,Checked,https://en.wikipedia.org/wiki/1930_FIFA_World_Cup
+Sports,Year,"West Germany win their first World Cup, the Miracle of Bern",1954,,Medium,Checked,https://en.wikipedia.org/wiki/1954_FIFA_World_Cup_final
+Sports,Year,Usain Bolt runs 100 metres in 9.58 seconds in Berlin,2009,,Medium,Checked,https://en.wikipedia.org/wiki/Usain_Bolt
+Sports,Year,The first Tour de France is held,1903,,Hard,Checked,https://en.wikipedia.org/wiki/Tour_de_France
+Sports,Year,Berlin hosts the Summer Olympics,1936,,Medium,Checked,https://en.wikipedia.org/wiki/1936_Summer_Olympics
+Sports,Year,Germany hosts the football World Cup known as the summer fairy tale,2006,,Easy,Checked,https://en.wikipedia.org/wiki/2006_FIFA_World_Cup
+Sports,Compare,Which ball is heavier: a basketball or a football?,A basketball,Roughly 620 g against roughly 430 g,Medium,Checked,https://en.wikipedia.org/wiki/Ball_(association_football)
+Sports,Compare,Which is longer: an Olympic swimming pool or a basketball court?,An Olympic swimming pool,50 m against 28 m,Medium,Checked,https://en.wikipedia.org/wiki/Basketball
+Sports,Compare,Which sport has more players per team on the field: rugby union or football?,Rugby union,15 against 11,Medium,Checked,https://en.wikipedia.org/wiki/Rugby_union
+Sports,Compare,Which is faster: the fastest tennis serve or the fastest badminton smash?,The badminton smash,Over 400 km/h against about 260 km/h,Hard,Checked,https://en.wikipedia.org/wiki/Badminton
+Sports,Compare,Which is higher: a basketball hoop or the high jump world record?,A basketball hoop,3.05 m against 2.45 m,Medium,Checked,https://en.wikipedia.org/wiki/High_jump
+Sports,Compare,Which is longer: a tennis court or a cricket pitch?,A tennis court,23.77 m against 20.12 m,Hard,Checked,https://en.wikipedia.org/wiki/Tennis_court
+Sports,True or false,Golf has been played on the Moon.,True,Astronaut Alan Shepard hit golf balls there in 1971,Medium,Checked,https://en.wikipedia.org/wiki/Alan_Shepard
+Sports,True or false,The marathon has always been 42.195 km long.,False,The distance varied until it was fixed in 1921,Hard,Checked,https://en.wikipedia.org/wiki/Marathon
+Sports,True or false,Olympic gold medals are made of solid gold.,False,They are mostly silver with a thin gold coating,Easy,Checked,https://en.wikipedia.org/wiki/Gold_medal
+Sports,True or false,The International Olympic Committee recognises chess as a sport.,True,Although it has never been part of the Olympic Games,Hard,Checked,https://en.wikipedia.org/wiki/Chess
+Sports,True or false,"In football, you can score directly from a throw-in.",False,Another player must touch the ball first,Medium,Checked,https://en.wikipedia.org/wiki/Throw-in
+Sports,True or false,Darts players throw from 2.37 metres away.,True,The line they stand behind is called the oche,Hard,Checked,https://en.wikipedia.org/wiki/Darts
+Sports,Place,Where is Wimbledon?,"Southwest London, England","51.434, -0.214",Easy,Checked,Map lookup (Google Maps)
+Sports,Place,Where is the Olympiastadion Berlin?,"Westend, Berlin","52.5147, 13.2395",Easy,Checked,Map lookup (Google Maps)
+Sports,Place,Where is the Monaco Grand Prix held?,"Monaco, on the Mediterranean coast","43.74, 7.42",Easy,Checked,Map lookup (Google Maps)
+Sports,Place,"Where is Augusta National, home of the Masters golf tournament?","Georgia, USA","33.50, -82.02",Hard,Checked,Map lookup (Google Maps)
+Sports,Place,Where is the Maracanã stadium?,"Rio de Janeiro, Brazil","-22.91, -43.23",Medium,Checked,Map lookup (Google Maps)
+Sports,Place,"Where is Olympia, site of the ancient Olympic Games?",Western Greece,"37.64, 21.63",Medium,Checked,Map lookup (Google Maps)
+Technology and the internet,Number,How many bits are in a byte?,8,bits,Easy,Checked,https://en.wikipedia.org/wiki/Byte
+Technology and the internet,Number,How many characters did a tweet originally allow?,140,characters,Medium,Checked,https://en.wikipedia.org/wiki/Tweet_(social_media)
+Technology and the internet,Number,How many people founded Apple?,3,"Steve Jobs, Steve Wozniak and Ronald Wayne",Medium,Checked,https://en.wikipedia.org/wiki/Apple_Inc.
+Technology and the internet,Number,"How many bytes are in a kilobyte, counted the traditional binary way?",1024,bytes,Medium,Checked,https://en.wikipedia.org/wiki/Byte
+Technology and the internet,Number,How many megabytes did a standard 3.5 inch floppy disk hold?,1.44,MB,Hard,Checked,https://en.wikipedia.org/wiki/Floppy_disk
+Technology and the internet,Number,"Which error number does a website show for ""page not found""?",404,,Easy,Checked,https://en.wikipedia.org/wiki/HTTP_404
+Technology and the internet,Year,The first email is sent between two computers,1971,,Hard,Checked,https://en.wikipedia.org/wiki/Email
+Technology and the internet,Year,Tim Berners-Lee proposes the World Wide Web,1989,,Medium,Checked,https://en.wikipedia.org/wiki/World_Wide_Web
+Technology and the internet,Year,Google is founded,1998,,Medium,Checked,https://en.wikipedia.org/wiki/Google
+Technology and the internet,Year,The first iPhone goes on sale,2007,,Easy,Checked,https://en.wikipedia.org/wiki/IPhone_(1st_generation)
+Technology and the internet,Year,Wikipedia goes online,2001,,Medium,Checked,https://en.wikipedia.org/wiki/Wikipedia
+Technology and the internet,Year,The first SMS text message is sent,1992,,Hard,Checked,https://en.wikipedia.org/wiki/SMS
+Technology and the internet,Compare,Which company is older: Apple or Microsoft?,Microsoft,1975 against 1976,Hard,Checked,https://en.wikipedia.org/wiki/Microsoft
+Technology and the internet,Compare,Which launched first: YouTube or Facebook?,Facebook,2004 against 2005,Medium,Checked,https://en.wikipedia.org/wiki/Facebook
+Technology and the internet,Compare,Which is larger: a gigabyte or a terabyte?,A terabyte,About a thousand times larger,Easy,Checked,https://en.wikipedia.org/wiki/Terabyte
+Technology and the internet,Compare,Which came first: the DVD or the USB stick?,The DVD,Mid 1990s against 2000,Medium,Checked,https://en.wikipedia.org/wiki/DVD
+Technology and the internet,Compare,Which is older: Google or Wikipedia?,Google,1998 against 2001,Easy,Checked,https://en.wikipedia.org/wiki/Google
+Technology and the internet,Compare,Which came first: the Game Boy or the first public website?,The Game Boy,1989 against 1991,Hard,Checked,https://en.wikipedia.org/wiki/Game_Boy
+Technology and the internet,True or false,The first computer mouse was made of wood.,True,Douglas Engelbart built it in the 1960s,Medium,Checked,https://en.wikipedia.org/wiki/Douglas_Engelbart
+Technology and the internet,True or false,Bluetooth is named after a Viking king.,True,"Harald Bluetooth, who united Denmark and Norway",Medium,Checked,https://en.wikipedia.org/wiki/Bluetooth
+Technology and the internet,True or false,The first webcam was pointed at a coffee pot.,True,Cambridge researchers wanted to know when the pot was full,Hard,Checked,https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot
+Technology and the internet,True or false,"The very first text message read ""Hello world"".",False,"It read ""Merry Christmas"" and was sent in December 1992",Medium,Checked,https://en.wikipedia.org/wiki/SMS
+Technology and the internet,True or false,Email is older than the World Wide Web.,True,The first network email was sent in 1971. The Web was proposed in 1989,Easy,Checked,https://en.wikipedia.org/wiki/Email
+Technology and the internet,True or false,Apple's very first logo showed an apple with a bite taken out.,False,It showed Isaac Newton sitting under an apple tree,Hard,Checked,https://en.wikipedia.org/wiki/Apple_Inc.
+Technology and the internet,Place,Where is Silicon Valley?,"South of San Francisco, California, USA","37.39, -122.06",Easy,Checked,Map lookup (Google Maps)
+Technology and the internet,Place,"Where is Bletchley Park, where wartime codes were broken?","England, northwest of London","51.997, -0.741",Hard,Checked,Map lookup (Google Maps)
+Technology and the internet,Place,"Where is Shenzhen, where many of the world's electronics are made?","Southern China, next to Hong Kong","22.54, 114.06",Medium,Checked,Map lookup (Google Maps)
+Technology and the internet,Place,"Where is Redmond, home of Microsoft?","Near Seattle, Washington, USA","47.67, -122.12",Hard,Checked,Map lookup (Google Maps)
+Technology and the internet,Place,"Where is Bengaluru, India's technology capital?",Southern India,"12.97, 77.59",Medium,Checked,Map lookup (Google Maps)
+Technology and the internet,Place,"Where is Tallinn, the city where Skype was built?",Estonia,"59.44, 24.75",Medium,Checked,Map lookup (Google Maps)
+Art and literature,Number,How many sonnets are in Shakespeare's famous collection?,154,sonnets,Hard,Checked,https://en.wikipedia.org/wiki/Shakespeare%27s_sonnets
+Art and literature,Number,How many books are in the main Harry Potter series?,7,books,Easy,Checked,https://en.wikipedia.org/wiki/Harry_Potter
+Art and literature,Number,How many lines does a sonnet have?,14,lines,Medium,Checked,https://en.wikipedia.org/wiki/Sonnet
+Art and literature,Number,How many syllables does a traditional haiku have?,17,syllables,Medium,Checked,https://en.wikipedia.org/wiki/Haiku
+Art and literature,Number,How many years did Michelangelo spend painting the Sistine Chapel ceiling?,4,"years, 1508 to 1512",Hard,Checked,https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling
+Art and literature,Number,In how many volumes was The Lord of the Rings first published?,3,volumes,Easy,Checked,https://en.wikipedia.org/wiki/The_Lord_of_the_Rings
+Art and literature,Year,The Mona Lisa is stolen from the Louvre,1911,,Hard,Checked,https://en.wikipedia.org/wiki/Mona_Lisa
+Art and literature,Year,The first Harry Potter book is published,1997,,Medium,Checked,https://en.wikipedia.org/wiki/Harry_Potter
+Art and literature,Year,George Orwell's Nineteen Eighty-Four is published,1949,,Hard,Checked,https://en.wikipedia.org/wiki/Nineteen_Eighty-Four
+Art and literature,Year,"Goethe's Faust, Part One is published",1808,,Hard,Checked,https://en.wikipedia.org/wiki/Goethe%27s_Faust
+Art and literature,Year,Picasso paints Guernica,1937,,Medium,Checked,https://en.wikipedia.org/wiki/Guernica_(Picasso)
+Art and literature,Year,The Brothers Grimm publish their first collection of fairy tales,1812,,Hard,Checked,https://en.wikipedia.org/wiki/Grimms%27_Fairy_Tales
+Art and literature,Compare,Which is older: the Mona Lisa or the Sistine Chapel ceiling?,The Mona Lisa,Begun around 1503. The ceiling was painted from 1508,Hard,Checked,https://en.wikipedia.org/wiki/Mona_Lisa
+Art and literature,Compare,Who was born first: Shakespeare or Goethe?,Shakespeare,1564 against 1749,Easy,Checked,https://en.wikipedia.org/wiki/William_Shakespeare
+Art and literature,Compare,Which painting is bigger: the Mona Lisa or Rembrandt's The Night Watch?,The Night Watch,It is more than four metres wide. The Mona Lisa is 77 cm tall,Medium,Checked,https://en.wikipedia.org/wiki/The_Night_Watch
+Art and literature,Compare,Who lived longer: Picasso or Van Gogh?,Picasso,91 years against 37 years,Medium,Checked,https://en.wikipedia.org/wiki/Pablo_Picasso
+Art and literature,Compare,Which was published first: Dracula or Frankenstein?,Frankenstein,1818 against 1897,Medium,Checked,https://en.wikipedia.org/wiki/Frankenstein
+Art and literature,Compare,Which is older: the Brandenburg Gate or the Louvre as a public museum?,The Brandenburg Gate,Finished in 1791. The Louvre opened as a museum in 1793,Hard,Checked,https://en.wikipedia.org/wiki/Brandenburg_Gate
+Art and literature,True or false,The Mona Lisa has no visible eyebrows.,True,They may have faded or been cleaned away over the centuries,Medium,Checked,https://en.wikipedia.org/wiki/Mona_Lisa
+Art and literature,True or false,Frankenstein is the name of the monster.,False,Victor Frankenstein is the scientist. The creature has no name,Easy,Checked,https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture
+Art and literature,True or false,"Sherlock Holmes says ""Elementary, my dear Watson"" in the original stories.",False,The exact phrase never appears in Conan Doyle's books,Hard,Checked,https://en.wikipedia.org/wiki/Sherlock_Holmes
+Art and literature,True or false,Agatha Christie is the best-selling novelist of all time.,True,Her books have sold more than two billion copies,Medium,Checked,https://en.wikipedia.org/wiki/Agatha_Christie
+Art and literature,True or false,The Statue of Liberty was a gift from France.,True,It was dedicated in 1886,Easy,Checked,https://en.wikipedia.org/wiki/Statue_of_Liberty
+Art and literature,True or false,Michelangelo painted the Sistine Chapel ceiling lying on his back.,False,He stood on scaffolding and reached overhead,Hard,Checked,https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_arts_and_culture
+Art and literature,Place,Where is the Louvre?,"Paris, France","48.861, 2.336",Easy,Checked,Map lookup (Google Maps)
+Art and literature,Place,"Where is Stratford-upon-Avon, Shakespeare's birthplace?",Central England,"52.19, -1.71",Medium,Checked,Map lookup (Google Maps)
+Art and literature,Place,"Where is Giverny, home of Monet's water lily garden?","Normandy, France","49.08, 1.53",Hard,Checked,Map lookup (Google Maps)
+Art and literature,Place,"Where is Weimar, the city of Goethe and Schiller?","Thuringia, Germany","50.98, 11.33",Medium,Checked,Map lookup (Google Maps)
+Art and literature,Place,Where is the Uffizi Gallery?,"Florence, Italy","43.77, 11.26",Medium,Checked,Map lookup (Google Maps)
+Art and literature,Place,Where is Museum Island?,"Mitte, Berlin","52.52, 13.40",Easy,Checked,Map lookup (Google Maps)
+Words and language,Number,How many letters are in the English alphabet?,26,letters,Easy,Checked,https://en.wikipedia.org/wiki/English_alphabet
+Words and language,Number,"How many letters does the German alphabet have, counting ä, ö, ü and ß?",30,letters,Medium,Checked,https://en.wikipedia.org/wiki/German_orthography
+Words and language,Number,How many official languages does the European Union have?,24,languages,Hard,Checked,https://en.wikipedia.org/wiki/Languages_of_the_European_Union
+Words and language,Number,How many national languages does Switzerland have?,4,languages,Medium,Checked,https://en.wikipedia.org/wiki/Languages_of_Switzerland
+Words and language,Number,"How many letters are in ""supercalifragilisticexpialidocious""?",34,letters,Hard,Checked,https://en.wikipedia.org/wiki/Supercalifragilisticexpialidocious
+Words and language,Number,How many letters are in the Russian alphabet?,33,letters,Hard,Checked,https://en.wikipedia.org/wiki/Russian_alphabet
+Words and language,Year,The first Duden dictionary is published,1880,,Hard,Checked,https://en.wikipedia.org/wiki/Duden
+Words and language,Year,The first full edition of the Oxford English Dictionary is completed,1928,,Hard,Checked,https://en.wikipedia.org/wiki/Oxford_English_Dictionary
+Words and language,Year,The Rosetta Stone is discovered,1799,,Hard,Checked,https://en.wikipedia.org/wiki/Rosetta_Stone
+Words and language,Year,Esperanto is published,1887,,Hard,Checked,https://en.wikipedia.org/wiki/Esperanto
+Words and language,Year,Luther's German translation of the New Testament is published,1522,,Hard,Checked,https://en.wikipedia.org/wiki/Luther_Bible
+Words and language,Year,Shigetaka Kurita designs his famous set of 176 emoji in Japan,1999,,Medium,Checked,https://en.wikipedia.org/wiki/Emoji
+Words and language,Compare,Which has more native speakers: Spanish or English?,Spanish,"English has more speakers overall, but fewer native ones",Medium,Checked,https://en.wikipedia.org/wiki/List_of_languages_by_number_of_native_speakers
+Words and language,Compare,Which alphabet has more letters: German or English?,German,30 against 26,Easy,Checked,https://en.wikipedia.org/wiki/German_orthography
+Words and language,Compare,Which has more speakers worldwide: French or German?,French,French is widely spoken across Africa,Medium,Checked,https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers
+Words and language,Compare,Which country has more official languages: Switzerland or South Africa?,South Africa,12 against 4,Medium,Checked,https://en.wikipedia.org/wiki/Languages_of_South_Africa
+Words and language,Compare,Which has more characters to learn: Japanese kanji for everyday use or the Korean alphabet?,Japanese kanji,"About 2,000 against 24",Medium,Checked,https://en.wikipedia.org/wiki/J%C5%8Dy%C5%8D_kanji
+Words and language,Compare,Which alphabet has more letters: Greek or Hebrew?,Greek,24 against 22,Hard,Checked,https://en.wikipedia.org/wiki/Hebrew_alphabet
+Words and language,True or false,The dot over the letters i and j has its own name.,True,It is called a tittle,Hard,Checked,https://en.wikipedia.org/wiki/Tittle
+Words and language,True or false,"The word ""robot"" comes from Czech.",True,It first appeared in a 1920 play by Karel Čapek,Medium,Checked,https://en.wikipedia.org/wiki/Robot
+Words and language,True or false,Latin is still an official language somewhere in the world.,True,"Of the Holy See, the government of the Catholic Church in Vatican City",Medium,Checked,https://en.wikipedia.org/wiki/Holy_See
+Words and language,True or false,"""The quick brown fox jumps over the lazy dog"" uses every letter of the alphabet.",True,A sentence like this is called a pangram,Easy,Checked,https://en.wikipedia.org/wiki/The_quick_brown_fox_jumps_over_the_lazy_dog
+Words and language,True or false,"""Handy"" is the English word for a mobile phone.",False,"It is a German invention. In English, handy means useful",Easy,Checked,https://en.wikipedia.org/wiki/Pseudo-anglicism
+Words and language,True or false,Mandarin Chinese is written with an alphabet.,False,"It uses thousands of characters, each standing for a word or syllable",Easy,Checked,https://en.wikipedia.org/wiki/Chinese_characters
+Words and language,Place,Where was the Rosetta Stone found?,"Rashid, on the Nile delta in Egypt","31.40, 30.42",Hard,Checked,https://en.wikipedia.org/wiki/Rosetta_Stone
+Words and language,Place,Where is Basque spoken?,Northern Spain and southwest France,"43.0, -2.6",Medium,Checked,Map lookup (Google Maps)
+Words and language,Place,Where is Welsh spoken?,"Wales, in the west of Great Britain","52.3, -3.7",Easy,Checked,Map lookup (Google Maps)
+Words and language,Place,Where is the village with the 58-character name starting Llanfairpwll?,"Anglesey, north Wales","53.22, -4.20",Hard,Checked,https://en.wikipedia.org/wiki/Llanfairpwllgwyngyll
+Words and language,Place,"Where is Quechua, the language of the Incas, mainly spoken?","The Andes, especially Peru","-13.5, -72.0",Hard,Checked,Map lookup (Google Maps)
+Words and language,Place,"Where was Babylon, of the Tower of Babel story?","Iraq, south of Baghdad","32.54, 44.42",Medium,Checked,Map lookup (Google Maps)

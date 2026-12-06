@@ -469,6 +469,7 @@ A separate area for adults, played on one shared screen with one remote. It live
 - The owner tried the 12-game version on a TV and asked for one simple trivia game instead: no teams, no scores, random topics, random questions. The lobby, teams, scores, pause card and all twelve games were removed (they are in git history before this change).
 - /night opens straight on a question. "Show answer" reveals it, "Next question" picks another at random from every topic. No question repeats until all have been seen; then the pool starts over. The current question and the seen list are saved, so a reload resumes the same question.
 - The pool is every question we have that has a single answer to reveal: all four CSV types (year, compare, true/false, place), the CSV's number rows (parked before, now used), and the 70 hand-written "Guess the film" clues. Fun facts were dropped: they are statements, not questions. The other card decks (most likely to, would you rather, etc.) were removed with their games.
-- The CSV is still missing, so production shows only the film clues until content/night/questions.csv is added.
+- The questions come from the owner's "Game night question bank" Claude Sheet (330 rows, 30 per topic, all Checked), exported to content/night/questions.csv. All 330 parse: no overrides, no exclusions. Re-export the sheet to that file to update them.
+- A number row whose Detail is a list of names rather than a unit (the founders of Apple) shows the number as the answer and the names under it.
 - TV browsers (Samsung, LG) turn the remote into a pointer. The highlight now follows the pointer, so OK presses what the glow shows. Arrow keys still work where the browser passes them through.
 - Back asks "Leave game night?" with Stay as the default.

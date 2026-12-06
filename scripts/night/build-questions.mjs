@@ -23,7 +23,7 @@ const write = (url, data) => {
 };
 
 if (!existsSync(CSV)) {
-  console.warn('\n[night] content/night/questions.csv is missing: the trivia games will show "Questions coming soon".\n');
+  console.warn('\n[night] content/night/questions.csv is missing: Game night will only have the film clues.\n');
   write(OUT, { year: [], compare: [], truefalse: [], place: [] });
   write(OUT_NUMBERS, []);
   process.exit(0);

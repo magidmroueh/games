@@ -33,7 +33,7 @@ export interface PlaceQuestion extends Base {
   lat: number;
   lon: number;
 }
-/** Parked for a later version: parsed and validated, not used by any game. */
+/** Kept in its own file, numbers.json; the trivia screen shows them like the other types. */
 export interface NumberQuestion extends Base {
   question: string;
   answer: number;

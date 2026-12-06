@@ -35,8 +35,19 @@ export function buildPool(l: AskLabels): QuestionCard[] {
   for (const q of trivia.truefalse)
     pool.push({ id: q.id, topic: q.topic, ask: l.trueOrFalse, question: q.statement, answer: q.answer ? l.yes : l.no, detail: q.detail });
   for (const q of trivia.place) pool.push({ id: q.id, topic: q.topic, ask: '', question: q.question, answer: q.answer, detail: '' });
-  for (const q of numbers as NumberQuestion[])
-    pool.push({ id: q.id, topic: q.topic, ask: '', question: q.question, answer: `${formatNumber(q.answer)} ${q.unit}`.trim(), detail: '' });
+  for (const q of numbers as NumberQuestion[]) {
+    // The Detail column is mostly a unit ("bones", "km"), read after the number. A list of names
+    // ("Steve Jobs, Steve Wozniak and Ronald Wayne") is no unit: it goes under the answer instead.
+    const isNames = /^[A-Z].* and /.test(q.unit);
+    pool.push({
+      id: q.id,
+      topic: q.topic,
+      ask: '',
+      question: q.question,
+      answer: isNames ? formatNumber(q.answer) : `${formatNumber(q.answer)} ${q.unit}`.trim(),
+      detail: isNames ? q.unit : '',
+    });
+  }
   for (const r of movieRiddles) pool.push({ id: r.id, topic: 'film', ask: l.film, question: r.clue, answer: `${r.title} (${r.year})`, detail: '' });
   return pool;
 }
