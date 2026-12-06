@@ -120,6 +120,7 @@ const en = {
     'letter-pond': { title: 'Letter pond', blurb: 'Hop the letters to spell a word' },
     'rhyme-kites': { title: 'Rhyme kites', blurb: 'Tie together kites that rhyme' },
     'sentence-train': { title: 'Sentence train', blurb: 'Put the words in order' },
+    'clock-garden': { title: 'Clock garden', blurb: 'Move the hands, tell the time' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -583,6 +584,22 @@ const en = {
       notThere: 'That word fits somewhere else.',
       done: (s: string) => `“${s}”`,
       picture: (s: string) => `Picture: ${s}`,
+    },
+    clockGarden: {
+      set: 'Set the clock',
+      show: 'Show this time',
+      read: 'What time is it?',
+      later: 'Move the clock on',
+      now: (time: string) => `It is ${time}.`,
+      ask: (d: string) => `What time will it be in ${d}?`,
+      duration: (n: number) =>
+        n < 60 ? `${n} minutes` : n === 60 ? '1 hour' : n % 60 === 0 ? `${n / 60} hours` : `1 hour and ${n - 60} minutes`,
+      clock: 'Garden clock. Drag a hand, or focus it and use the arrow keys.',
+      clockStill: 'Garden clock',
+      hourHand: 'Short hand, for the hours',
+      minuteHand: 'Long hand, for the minutes',
+      target: (time: string) => `Make the clock look like this: ${time}`,
+      done: (time: string) => `Yes, ${time}!`,
     },
   },
 };

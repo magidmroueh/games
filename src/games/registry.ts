@@ -36,6 +36,7 @@ import { fireflyEcho } from './firefly-echo';
 import { letterPond } from './letter-pond';
 import { rhymeKites } from './rhyme-kites';
 import { sentenceTrain } from './sentence-train';
+import { clockGarden } from './clock-garden';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -82,6 +83,8 @@ export const GAMES: GameDef[] = [
   letterPond,
   rhymeKites,
   sentenceTrain,
+  // Everyday life
+  clockGarden,
 ];
 
 export function getGame(id: string): GameDef | undefined {
