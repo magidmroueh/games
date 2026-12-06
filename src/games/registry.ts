@@ -29,6 +29,7 @@ import { windmillGears } from './windmill-gears';
 import { steppingStones } from './stepping-stones';
 import { quietPairs } from './quiet-pairs';
 import { whatChanged } from './what-changed';
+import { fireflyEcho } from './firefly-echo';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -67,6 +68,7 @@ export const GAMES: GameDef[] = [
   rainMusic,
   quietPairs,
   whatChanged,
+  fireflyEcho,
 ];
 
 export function getGame(id: string): GameDef | undefined {

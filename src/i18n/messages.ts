@@ -113,6 +113,7 @@ const en = {
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
     'quiet-pairs': { title: 'Quiet pairs', blurb: 'Turn two cards, find a pair' },
     'what-changed': { title: 'What changed?', blurb: 'Look, then spot the change' },
+    'firefly-echo': { title: 'Firefly echo', blurb: 'Watch the glow, tap it back' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -504,6 +505,19 @@ const en = {
       scene: 'The scene',
       thing: (colour: string, name: string) => `${colour} ${name}`,
       empty: 'Empty spot',
+    },
+    fireflyEcho: {
+      prompt: 'Watch, then tap it back',
+      backwards: 'Watch, then tap it backwards',
+      watch: 'Watch',
+      watchAgain: 'Watch again',
+      meadow: 'Fireflies in the meadow',
+      firefly: (n: number) => `Firefly ${n}`,
+      watching: 'Watch the fireflies…',
+      yourTurn: 'Your turn.',
+      again: 'Let’s watch it once more.',
+      done: 'Just the same!',
+      progress: (n: number, total: number) => `${n} of ${total} tapped`,
     },
   },
 };
