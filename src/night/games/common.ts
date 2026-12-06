@@ -35,7 +35,7 @@ export function useGame<D>() {
 
 /**
  * Screen-level keys (for example Left for the previous card) that win over moving focus.
- * Only active while no panel is open. Return true from the handler when it used the key.
+ * Only active while no panel is open and the game is not over. Return true from the handler when it used the key.
  */
 export function useScreenKeys(handler: (key: string, e: KeyboardEvent) => boolean) {
   const { s } = useNight();
@@ -43,7 +43,8 @@ export function useScreenKeys(handler: (key: string, e: KeyboardEvent) => boolea
   useEffect(() => {
     ref.current = handler;
   });
-  const open = s.panels.length > 0;
+  // Off while a panel is open and on the end-of-game card.
+  const open = s.panels.length > 0 || !!s.game?.done;
   useEffect(() => {
     if (open) return;
     const onKey = (e: KeyboardEvent) => {

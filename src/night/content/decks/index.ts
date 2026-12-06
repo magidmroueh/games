@@ -6,3 +6,5 @@ export { likelyPrompts } from './most-likely-to';
 export { ratherPairs } from './would-you-rather';
 export { quietCards } from './quiet-questions';
 export { categorySets } from './city-country-river';
+export * from './movie-riddles';
+export * from './fun-facts';

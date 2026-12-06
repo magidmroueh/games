@@ -7,3 +7,4 @@ dist
 *.log
 .claude/settings.local.json
 .claude/worktrees/
+e2e-night-failure.png

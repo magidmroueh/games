@@ -17,4 +17,6 @@ export default tseslint.config(
     },
   },
   { files: ['scripts/**/*.mjs'], languageOptions: { globals: { ...globals.node } } },
+  // e2e scripts run in Node and pass small functions to the browser page.
+  { files: ['e2e/**/*.mjs'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
 );

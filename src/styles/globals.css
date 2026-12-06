@@ -204,3 +204,8 @@ a {
   to { opacity: 1; transform: translateY(0); }
 }
 .n-in { animation: n-slide-in 400ms ease-out both; }
+/* Short landscape screens (phones): drop the secondary lines so everything fits. */
+@media (max-height: 520px) {
+  .night .n-blurb { display: none; }
+  .night-safe { inset: 4vh 4vw; }
+}

@@ -44,7 +44,7 @@ export function Lobby() {
           {s.teamsOn && <NButton onClick={() => set((x) => openPanel(x, { kind: 'scores' }))}>{t.scoresButton}</NButton>}
         </div>
       </header>
-      <div className="flex min-h-0 flex-1 flex-col justify-between gap-[1.6vh]">
+      <div className="qg-no-scrollbar flex min-h-0 flex-1 flex-col justify-between gap-[1.6vh] overflow-y-auto">
         {GROUPS.map((group) => (
           <section key={group.id} className="flex min-h-0 flex-1 flex-col gap-[1vh]" aria-label={t.groups[group.id]}>
             <h2 className="n-sm font-medium uppercase tracking-[0.12em] text-[var(--n-ink-mute)]">{t.groups[group.id]}</h2>
@@ -57,13 +57,13 @@ export function Lobby() {
                     type="button"
                     aria-disabled={!ok}
                     onClick={() => set((x) => openGame(x, id))}
-                    className={cn('n-card flex min-h-0 items-center gap-[1.4vw] p-[1.6vh_1.6vw] text-left', !ok && 'opacity-55')}
+                    className={cn('n-card flex min-h-0 flex-col justify-center gap-[0.6vh] p-[1.4vh_1.4vw] text-left', !ok && 'opacity-55')}
                   >
-                    <GameGlyph id={id} color={GROUP_TINT[group.id]} />
-                    <span className="flex min-w-0 flex-col gap-[0.4vh]">
-                      <span className="font-display text-[clamp(16px,1.9vw,44px)] font-bold leading-tight">{t.games[id].title}</span>
-                      <span className="n-sm text-[var(--n-ink-soft)]">{ok ? t.games[id].blurb : t.comingSoon}</span>
+                    <span className="flex min-w-0 items-center gap-[0.8vw]">
+                      <GameGlyph id={id} color={GROUP_TINT[group.id]} />
+                      <span className="font-display text-[clamp(16px,1.7vw,40px)] font-bold leading-tight">{t.games[id].title}</span>
                     </span>
+                    <span className="n-sm n-blurb text-[var(--n-ink-soft)]">{ok ? t.games[id].blurb : t.comingSoon}</span>
                   </button>
                 );
               })}
@@ -71,7 +71,7 @@ export function Lobby() {
           </section>
         ))}
       </div>
-      <p className="n-sm shrink-0 text-[var(--n-ink-mute)]">{t.hintLobby}</p>
+      <p className="n-sm n-blurb shrink-0 text-[var(--n-ink-mute)]">{t.hintLobby}</p>
     </Layer>
   );
 }

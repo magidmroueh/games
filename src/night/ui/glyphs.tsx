@@ -85,7 +85,7 @@ export function GameGlyph({ id, color }: { id: GameId; color: string }) {
     ),
   };
   return (
-    <svg viewBox="0 0 64 64" className="h-[5.4vw] max-h-[11vh] min-h-8 w-[5.4vw] min-w-8 shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 64 64" className="h-[2.8vw] max-h-[7vh] min-h-6 w-[2.8vw] min-w-6 shrink-0" aria-hidden="true">
       {shapes[id]}
     </svg>
   );
