@@ -124,6 +124,12 @@ const paths = {
       <path d="M8.5 14a4.5 4.5 0 0 0 7 0M9.5 9.5h.01M14.5 9.5h.01" />
     </>
   ),
+  mirror: (
+    <>
+      <path d="M12 3v2.5M12 9v2.5M12 15v2.5M12 21v0" />
+      <path d="M9 6.5 3.5 18H9ZM15 6.5 20.5 18H15Z" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof paths;

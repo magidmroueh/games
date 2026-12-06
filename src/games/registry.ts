@@ -31,6 +31,7 @@ import { breathingCloud } from './breathing-cloud';
 import { feelingFaces } from './feeling-faces';
 import { weatherInside } from './weather-inside';
 import { pixelQuilt } from './pixel-quilt';
+import { mirrorHalf } from './mirror-half';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -71,6 +72,7 @@ export const GAMES: GameDef[] = [
   feelingFaces,
   weatherInside,
   pixelQuilt,
+  mirrorHalf,
 ];
 
 export function getGame(id: string): GameDef | undefined {

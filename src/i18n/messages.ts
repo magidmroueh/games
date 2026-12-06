@@ -115,6 +115,7 @@ const en = {
     'feeling-faces': { title: 'Feeling faces', blurb: 'How might they feel?' },
     'weather-inside': { title: 'Weather inside', blurb: 'What weather is inside you?' },
     'pixel-quilt': { title: 'Pixel quilt', blurb: 'Copy a little square picture' },
+    'mirror-half': { title: 'Mirror half', blurb: 'Fill in the other half' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -532,6 +533,19 @@ const en = {
       gallery: 'My pictures',
       galleryEmpty: 'Saved pictures appear here.',
       load: (n: number) => `Open picture ${n}`,
+    },
+    mirrorHalf: {
+      prompt: 'Finish the mirror picture',
+      promptTwo: 'Mirror it both ways',
+      kinds: {
+        v: 'The mirror line goes down the middle. The left half is drawn.',
+        h: 'The mirror line goes across the middle. The top half is drawn.',
+        d: 'The mirror line goes corner to corner. The lower left is drawn.',
+        vh: 'Two mirror lines, down and across. The top left quarter is drawn.',
+      } as Record<string, string>,
+      grid: (n: number, how: string) => `Mirror picture, ${n} by ${n}. ${how} Tap squares to colour the other side.`,
+      cell: (r: number, c: number, on: boolean) => `Row ${r}, column ${c}, ${on ? 'coloured' : 'empty'}`,
+      drawn: (r: number, c: number, on: boolean) => `Row ${r}, column ${c}, drawn ${on ? 'coloured' : 'empty'}`,
     },
   },
 };
