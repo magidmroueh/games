@@ -152,8 +152,8 @@ Weights hang at whole distances 1–4. Heavier chime tubes are drawn longer, and
 - **Moves:** hop up one row at a time. Tapping an earlier row re-picks it and clears the rows after it. The running total shows on the stone you stand on, with a small frog. A complete route that misses just says where it landed.
 - **L3 hidden start:** I read "works backwards from the target" as one fixed route with a hidden start, and three possible starts to choose from. All three are safe on the route (never negative or fractional), and only one lands on the lily pad.
 
-## Home topic chips
-With 15 groups the home page is long, so a single row of topic chips (one per group with games) sits under the header and stays pinned while scrolling. Each chip is a 44 px pill, the row scrolls sideways with no visible scrollbar, and a tap scrolls smoothly to the group (a jump with reduced motion). Picking a game is still one tap: every game stays on this one page, and chips only scroll; they never filter, open sub-pages or add steps. The ten new groups come after Create: Words, Geography, Memory, Feelings, Music, Art, Everyday life, Nature, Space, Building.
+## Home page: no topic navigation
+I added a row of topic chips under the header, then removed it at the owner's request: they didn't want topic navigation at the top of the home page. The groups simply follow one another, and every game stays one tap away on the same page. The ten new groups come after Create: Words, Geography, Memory, Feelings, Music, Art, Everyday life, Nature, Space, Building.
 
 ## Shared pieces for the topic games
 - **Sound prompt:** `SoundPrompt` is the one calm "Turn on sound?" card for games marked [sound]. "Yes" turns on the app-wide sound setting inside the tap, so audio may start. Audio never starts without a tap, and every sound game has a visual equivalent.
