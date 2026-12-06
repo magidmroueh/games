@@ -112,6 +112,7 @@ const en = {
     'windmill-gears': { title: 'Windmill gears', blurb: 'Guess how the gears will turn' },
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
     'breathing-cloud': { title: 'Breathing cloud', blurb: 'Breathe slowly with a cloud' },
+    'feeling-faces': { title: 'Feeling faces', blurb: 'How might they feel?' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -490,6 +491,14 @@ const en = {
       restTitle: 'Quiet and calm',
       restSub: 'Your cloud is resting now.',
       again: 'Breathe again',
+    },
+    feelingFaces: {
+      prompt: 'How might they feel?',
+      pickTwo: 'Pick two feelings that fit',
+      faces: 'Feelings',
+      oneMore: 'Now one more that fits.',
+      fits: (a: string) => `Yes, ${a.toLowerCase()} fits.`,
+      both: (a: string, b: string) => `${a} and ${b.toLowerCase()}, both at once.`,
     },
   },
 };

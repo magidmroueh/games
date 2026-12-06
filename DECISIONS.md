@@ -167,3 +167,13 @@ A guided breath, not a game: free play, no levels, nothing to get right.
 - **Reduced motion:** the cloud keeps one size and only fades slowly between dim and bright on the same 4 s / 6 s rhythm. The motion is driven by requestAnimationFrame with inline styles, so the global reduced-motion CSS does not freeze it.
 - **Hidden tab:** time only advances while frames run (each step is capped at 250 ms), so leaving the tab pauses the breath rather than jumping ahead.
 - **Tests:** the pure `breathAt(elapsed, breaths)` helper is tested for phase boundaries, breath counting, the end state, smooth growth and odd input.
+
+## Feeling faces
+A one-sentence everyday situation with a small picture, and four simple faces. The child picks how the person might feel.
+- **Any fair answer counts:** each situation in `src/content/en/feelings.ts` lists every feeling that fairly fits (for example a birthday cake accepts happy, surprised and proud). Feelings are personal, so the game never says a reasonable feeling is wrong. A face that doesn't fit just fades softly.
+- **L1 faces:** always the same four basic faces: happy, sad, angry and surprised. I picked surprised over worried for L1 because its face (round eyes, open mouth) is the easiest to tell apart for 5-year-olds. Worried comes in at L2. L1 faces have no word labels (the name is in the aria-label). The situation is text a grown-up can read, with a picture.
+- **L2:** four of the eight feelings, with word labels. Exactly one of them fits, so the choice is clear.
+- **L3 mixed feelings:** two faces fit and two don't. The child picks two; a fitting face stays highlighted, one that doesn't fit fades, and any two fitting faces finish the puzzle ("Happy and sad, both at once.").
+- **Faces:** original SVG faces with a different colour and a different brow, eye and mouth shape for each feeling (shy has pink cheeks and a sideways glance, proud has a lifted chin and a tiny star).
+- **Tone:** situations are everyday and gentle: lost teddies, a friend moving away, a first day at school, a wave washing away a sandcastle. Nothing about loss of life, harm or fear.
+- **Tests:** every acceptable answer is a real feeling; each puzzle has four different faces with at least one that fits (exactly one at L2); every L3 puzzle has a valid pair; every situation is used. Data tests check unique ids and texts, one short sentence each, known pictures and enough situations per level.
