@@ -7,6 +7,24 @@ import { m } from '~/i18n/messages';
 import { getStoredPreference, syncThemeColor, THEME_COLORS, themeInitScript } from '~/lib/theme';
 
 /**
+ * Small stand-ins for newer built-ins, for older tablet browsers (e.g. Amazon Fire / Kids browsers).
+ * Plain ES5, loaded before the app; each one only fills a gap.
+ */
+const polyfillScript = `(function(){
+  var g = typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : window);
+  if (typeof globalThis === 'undefined') { try { window.globalThis = g; } catch (x) {} }
+  if (!Object.hasOwn) Object.hasOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  if (!Object.fromEntries) Object.fromEntries = function (it) { var o = {}; Array.from(it).forEach(function (p) { o[p[0]] = p[1]; }); return o; };
+  if (!String.prototype.replaceAll) String.prototype.replaceAll = function (a, b) { if (a instanceof RegExp) return this.replace(a, b); return this.split(a).join(b); };
+  var at = function (i) { i = Math.trunc(i) || 0; if (i < 0) i += this.length; return i < 0 || i >= this.length ? undefined : this[i]; };
+  if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: at, writable: true, configurable: true });
+  if (!String.prototype.at) Object.defineProperty(String.prototype, 'at', { value: at, writable: true, configurable: true });
+  if (!Array.prototype.flat) Object.defineProperty(Array.prototype, 'flat', { value: function (d) { d = d === undefined ? 1 : d; return d < 1 ? this.slice() : this.reduce(function (a, v) { return a.concat(Array.isArray(v) ? v.flat(d - 1) : v); }, []); }, writable: true, configurable: true });
+  if (!Array.prototype.flatMap) Object.defineProperty(Array.prototype, 'flatMap', { value: function (f, t) { return this.map(f, t).flat(1); }, writable: true, configurable: true });
+  if (!g.queueMicrotask) g.queueMicrotask = function (f) { Promise.resolve().then(f); };
+})();`;
+
+/**
  * Safety net, plain old JavaScript so it runs on any browser, before the app loads.
  * If the app has not started within 12 s (for example a stale offline cache after an update),
  * clear the offline cache and reload once. If it still can't start, show a small note with the
@@ -91,6 +109,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: polyfillScript }} />
         {import.meta.env.PROD && <script dangerouslySetInnerHTML={{ __html: startupGuardScript }} />}
         <HeadContent />
         {/* Written here, not in head(): the router keeps only one meta per name. */}

@@ -15,13 +15,24 @@ const SCROLL_KEY = 'games-home-scroll';
 /** Coming back from a game returns to the same place in the list, not the top. */
 function useRememberScroll() {
   useEffect(() => {
-    const y = Number(sessionStorage.getItem(SCROLL_KEY)) || 0;
+    let y = 0;
+    try {
+      y = Number(sessionStorage.getItem(SCROLL_KEY)) || 0;
+    } catch {
+      /* storage may be blocked (kids browsers, private mode) */
+    }
     // after the router's own scroll handling for this navigation
     const id = requestAnimationFrame(() => requestAnimationFrame(() => y && window.scrollTo(0, y)));
     let pending = 0;
     const onScroll = () => {
       cancelAnimationFrame(pending);
-      pending = requestAnimationFrame(() => sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY))));
+      pending = requestAnimationFrame(() => {
+        try {
+          sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY)));
+        } catch {
+          /* storage may be blocked */
+        }
+      });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {

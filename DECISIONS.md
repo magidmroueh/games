@@ -424,3 +424,6 @@ A plank on a pivot with a crate on the left end and a push on the right end. The
 
 ## Startup safety net
 A tablet once showed the pages but no working app: the games stayed on their placeholder and the settings button didn't respond. The likeliest cause was a stale offline cache after several updates in a row. A tiny plain-JavaScript guard now loads before the app. If the app hasn't started within 12 s, it clears the offline cache and reloads once. If it still can't start, it shows a small note with the actual error (or the file that failed to load) and the browser name, so a grown-up can report it. The app tells the guard it's running from its first effect.
+
+## Older tablets: lower build target and small polyfills
+Some kids' tablets (e.g. Amazon Fire with its own browser) run older browser engines, so the page drew but the games never started. The build now targets Chrome 70 / Safari 12 / Firefox 68 syntax, and a tiny plain-ES5 script in the page head fills in a few newer built-ins (Object.hasOwn, replaceAll, at, flat, fromEntries, queueMicrotask) only where they are missing. Storage reads on the home page are wrapped so a blocked storage can't stop the app.

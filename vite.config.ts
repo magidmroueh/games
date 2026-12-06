@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 // so the site needs no server and works offline via the service worker.
 export default defineConfig({
   server: { port: 3000 },
+  // Older tablets (e.g. Amazon Fire / Kids browsers) run older engines: lower the syntax we ship.
+  build: { target: ['chrome70', 'safari12', 'firefox68', 'edge79'] },
   resolve: { tsconfigPaths: true },
   plugins: [
     tailwindcss(),
