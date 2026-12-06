@@ -123,6 +123,7 @@ const en = {
     'compass-walk': { title: 'Compass walk', blurb: 'Follow the steps to find it' },
     'world-puzzle': { title: 'World puzzle', blurb: 'Fit the lands into the map' },
     'birds-eye-view': { title: "Bird's-eye view", blurb: 'Match the scene to its map' },
+    'planet-line-up': { title: 'Planet line-up', blurb: 'Put the planets in order' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -626,6 +627,24 @@ const en = {
       choice: (n: number, what: string) => `Choice ${n}: ${what}`,
       choices: 'Choices',
       and: (items: string[]) => items.join(', '),
+    },
+    planetLineUp: {
+      fromSun: 'Nearest the Sun first',
+      bySize: 'Smallest to biggest',
+      byYear: 'Shortest year first',
+      lineFromSun: 'The line of planets, starting next to the Sun',
+      line: 'The line of planets',
+      tray: 'Planets to place',
+      place: (n: number) => `Place ${n}`,
+      placed: (n: number, name: string) => `Place ${n}: ${name}`,
+      tryAnother: 'Try another place.',
+      realDistance: 'Real distances are far, far bigger.',
+      realSize: (n: number) => `Really, Jupiter is about ${n} times as wide as Mercury.`,
+      yearIs: 'A year is one trip round the Sun.',
+      km: (n: number) => `${n.toLocaleString('en-GB')} km`,
+      doneDistance: 'All in order from the Sun!',
+      doneSize: 'From smallest to biggest!',
+      doneYear: 'Farther from the Sun, longer year!',
     },
   },
 };
