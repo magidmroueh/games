@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { geography } from './geography';
-import { CONTINENT_IDS, DIRECTIONS, EUROPE_COUNTRY_IDS, LANDMARK_IDS, OCEAN_IDS, TREASURE_IDS } from '../geography.types';
+import { CONTINENT_IDS, DIRECTIONS, EUROPE_COUNTRY_IDS, LANDMARK_IDS, OCEAN_IDS, SCENE_OBJECT_IDS, TREASURE_IDS } from '../geography.types';
 
 const allDistinct = (xs: string[]) => new Set(xs).size === xs.length;
 
@@ -36,6 +36,13 @@ describe('geography content', () => {
     for (let i = 1; i < list.length; i++) expect(list[i]!.area).toBeLessThan(list[i - 1]!.area);
     // Greece, the 13th, has 131,957 km² (CIA World Factbook).
     expect(list[list.length - 1]!.area).toBeGreaterThan(131_957);
+  });
+
+  it('names every bird\'s-eye-view object once', () => {
+    const o = geography.birdsEye.objects;
+    expect(Object.keys(o).sort()).toEqual([...SCENE_OBJECT_IDS].sort());
+    for (const id of SCENE_OBJECT_IDS) expect(o[id]).toMatch(/^an? [a-z]+$/);
+    expect(allDistinct(Object.values(o))).toBe(true);
   });
 
   it('in-between directions join their two neighbours', () => {

@@ -177,3 +177,12 @@ With 15 groups the home page is long, so a single row of topic chips (one per gr
 - **Tray:** each piece is scaled to fit a phone-sized tile, so small countries are enlarged in the tray but drop into a true-to-scale outline. L1 tiles show only the shape; L2 and L3 add the name under it. Antarctica is a thin strip in this projection, so its tile is thin too; the tile itself is still a 56 px target.
 - **Arctic label:** the Arctic Ocean surrounds the North Pole, which is the flat top edge of an Equal Earth map, so its label sits on that edge.
 - **Known limit:** the whole world is only about 320 px wide on a phone, so Europe's outline is about 55 × 35 px. Drops are forgiving (snapping) to make up for it, and tablets get a bigger map.
+
+## Bird's-eye view
+- **Objects:** six things (tree, house, car, tent, pond, rock), each drawn twice: from the side and from straight above (a tree is a round crown, a house a two-sided roof, a tent a square with a cross, and so on).
+- **Where you stand:** every map has a small eye on one edge with an arrow pointing in, so "from which side" is always shown, not assumed. At L1 and L2 the eye is on the south (bottom) edge, so the scene's left and right match the map's left and right. The maps show the objects in one row.
+- **L1:** a scene with 2 things; each wrong map swaps one thing for something not in the scene. Order does not count at L1, so only "which things are there" matters. Everything is pictures; words are only in aria-labels.
+- **L2:** a scene with 4 things; all three maps have the same four things. One wrong map is the mirror image (left and right swapped), the other swaps one pair of neighbours (or is another shuffle).
+- **L3 (reverse):** a 4 × 4 map with four things, each in its own row and column so every view has a clear left-to-right order, the eye on one side, and a written direction ("Seen from the east"; north is marked on the map). The three side views are what you would see from the stated side and from other sides (or a shuffle). Hidden objects are not modelled: a side view simply lists the things left to right.
+- **Exactly one:** tests check over many seeds per level that exactly one choice matches, that the choices are all different, and that the four views of a map follow the rule (facing north from the south, west is on the left; from the east, south is on the left; and so on).
+- **Wrong picks** fade softly, and the child can pick again.

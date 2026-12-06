@@ -113,6 +113,7 @@ const en = {
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
     'compass-walk': { title: 'Compass walk', blurb: 'Follow the steps to find it' },
     'world-puzzle': { title: 'World puzzle', blurb: 'Fit the lands into the map' },
+    'birds-eye-view': { title: "Bird's-eye view", blurb: 'Match the scene to its map' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -508,6 +509,18 @@ const en = {
       pieces: 'Pieces to place',
       space: (name: string) => `Space for ${name}`,
       placed: (name: string) => `${name}, in place`,
+    },
+    birdsEye: {
+      whichMap: 'Which map matches?',
+      seenFrom: (side: string) => `Seen from the ${side}`,
+      scene: (list: string) => `Side view, left to right: ${list}.`,
+      map: (list: string) => `Map from above, west to east: ${list}. You stand on the south side.`,
+      view: (list: string) => `Side view, left to right: ${list}`,
+      gridMap: (side: string, list: string) => `Map from above, north at the top. You stand on the ${side} side. ${list}.`,
+      at: (thing: string, row: number, col: number) => `${thing} in row ${row}, column ${col}`,
+      choice: (n: number, what: string) => `Choice ${n}: ${what}`,
+      choices: 'Choices',
+      and: (items: string[]) => items.join(', '),
     },
   },
 };

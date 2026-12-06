@@ -57,7 +57,17 @@ export interface WorldContent {
   europe: Record<EuropeCountryId, EuropeCountry>;
 }
 
+/** Things that appear in the bird's-eye-view scenes, each drawn from the side and from above. */
+export const SCENE_OBJECT_IDS = ['tree', 'house', 'car', 'tent', 'pond', 'rock'] as const;
+export type SceneObjectId = (typeof SCENE_OBJECT_IDS)[number];
+
+export interface BirdsEyeContent {
+  /** Names with an article, e.g. "a tree". */
+  objects: Record<SceneObjectId, string>;
+}
+
 export interface GeographyContent {
   compass: CompassContent;
   world: WorldContent;
+  birdsEye: BirdsEyeContent;
 }

@@ -72,4 +72,14 @@ export const geography: GeographyContent = {
       belarus: { name: 'Belarus', area: 207_600 },
     },
   },
+  birdsEye: {
+    objects: {
+      tree: 'a tree',
+      house: 'a house',
+      car: 'a car',
+      tent: 'a tent',
+      pond: 'a pond',
+      rock: 'a rock',
+    },
+  },
 };
