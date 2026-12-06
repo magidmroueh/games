@@ -3,10 +3,12 @@
 import { feelings } from './feelings';
 import { memory } from './memory';
 import { words } from './words';
+import { geography } from './geography';
 
 export const en = {
   // topic entries
   feelings,
   memory,
   words,
+  geography,
 };
