@@ -158,3 +158,10 @@ With 15 groups the home page is long, so a single row of topic chips (one per gr
 ## Shared pieces for the topic games
 - **Sound prompt:** `SoundPrompt` is the one calm "Turn on sound?" card for games marked [sound]. "Yes" turns on the app-wide sound setting inside the tap, so audio may start. Audio never starts without a tap, and every sound game has a visual equivalent.
 - **Content folder:** language-dependent content and real-world facts live in `src/content/` (types in `<topic>.types.ts`, English data in `en/<topic>.ts`, each fact with a source comment). Games import only from `~/content`, so a new language is a new folder.
+
+## Letter pond
+- **Play:** a picture (or, at L3, a short clue in quotes) sits above a row of empty letter boxes. Tapping a lily pad with the next letter makes the frog hop there and fills the next box. Any pad showing the right letter counts, so double letters (egg, apple) need no special care. A pad with another letter just bobs softly and a calm note says to try another; nothing is lost.
+- **Levels:** L1 uses 3-letter words with only their own letters. L2 uses 4–5-letter words plus 2 extra letters. L3 uses 6–7-letter words plus 2 extra letters, with no picture. Extra letters are never letters of the word, so a leftover pad is always clearly unused.
+- **Content:** the words and clues live in `src/content/en/words.ts`. Each L1/L2 word has an id that keys its original picture in the game's art; a test checks every id has one.
+- **Layout:** pads sit on a nudged 3 × 3 grid inside the pond. Tests check pads never overlap on the smallest phone and stay inside the pond. Pads are 60 px.
+- **Letters:** lower-case, as children first learn to read them.

@@ -111,6 +111,7 @@ const en = {
     'wind-chime': { title: 'Wind chime', blurb: 'Hang weights to level the beam' },
     'windmill-gears': { title: 'Windmill gears', blurb: 'Guess how the gears will turn' },
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
+    'letter-pond': { title: 'Letter pond', blurb: 'Hop the letters to spell a word' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -478,6 +479,17 @@ const en = {
       stone: (op: string, total: number | null) => (total === null ? `Stone ${op}` : `Stone ${op}, total ${total}`),
       landed: 'Right on the lily pad!',
       missed: (n: number) => `You reach ${n}. Try another stone.`,
+    },
+    letterPond: {
+      prompt: 'Hop to spell the word',
+      pond: 'Pond with lily pads. Tap the letters in order.',
+      pad: (l: string) => `Lily pad with the letter ${l}`,
+      usedPad: (l: string) => `Lily pad ${l}, already hopped`,
+      picture: (w: string) => `Picture: ${w}`,
+      clue: 'Clue',
+      sofar: (so: string, n: number) => `${n} letters. So far: ${so || 'none yet'}`,
+      notYet: 'Not that one yet. Try another pad.',
+      done: (w: string) => `You spelled ${w}!`,
     },
   },
 };
