@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Card, Eyebrow, PillButton, Title } from './ui';
 import { Icon } from './icons';
@@ -9,6 +9,8 @@ import { m } from '~/i18n/messages';
 import { useProgress } from '~/lib/useProgress';
 import { FREE_PLAY_GRACE_MS, usePlayClock, usePlaytime } from '~/lib/playtime';
 import { playSound } from '~/lib/sound';
+import { clearSavedPuzzle, PuzzleShellContext, type ShellHelpers } from '~/lib/puzzle';
+import { readJson, writeJson } from '~/lib/storage';
 import { cn } from '~/lib/utils';
 import { puzzleSeed, tintStyle, type GameDef } from '~/games/types';
 import type { Level } from '~/lib/rng';
@@ -16,6 +18,10 @@ import type { Level } from '~/lib/rng';
 export const PUZZLES_PER_SESSION = 5;
 /** Time for the game's own gentle "correct" animation before the next arrow appears. */
 const NEXT_DELAY_MS = 650;
+/** A lightbulb fades in after this long without a move (games with hints only). */
+export const HINT_IDLE_MS = 45_000;
+const RESUME_KEY = 'games-resume-v1';
+type Resume = Record<string, { session: number; index: number; level: number }>;
 
 export function BackButton() {
   return (
@@ -61,12 +67,42 @@ export function GameShell({ game }: { game: GameDef }) {
   const [finishing, setFinishing] = useState(false);
   const nextRef = useRef<HTMLButtonElement>(null);
   usePlayClock(session !== null && !done && !rest);
+  const perSession = meta.puzzles ?? PUZZLES_PER_SESSION;
+
+  // Optional helpers a puzzle can offer (undo, hint), registered by usePuzzle.
+  const [helpers, setHelpersState] = useState<ShellHelpers | null>(null);
+  const setHelpers = useCallback((h: ShellHelpers | null) => setHelpersState(h), []);
+  const [idle, setIdle] = useState(false);
+  const [hintsAsked, setHintsAsked] = useState(0);
+  // The lightbulb only fades in after a quiet spell without a move; any move (or using it) starts the wait again.
+  useEffect(() => {
+    setIdle(false);
+    if (!helpers?.hint || solved) return;
+    const id = window.setTimeout(() => setIdle(true), HINT_IDLE_MS);
+    return () => window.clearTimeout(id);
+  }, [helpers?.moves, helpers?.hint, solved, index, session, hintsAsked]);
+  const seed = session === null ? 0 : puzzleSeed(meta.id, session, index);
+  const shellCtx = useMemo(() => ({ gameId: meta.id, seed, level, setHelpers }), [meta.id, seed, level, setHelpers]);
+
+  // Resume: remember where this game's session is, so leaving and coming back keeps the same puzzle.
+  useEffect(() => {
+    if (!meta.resume || session === null) return;
+    const all = readJson<Resume>(RESUME_KEY, {});
+    writeJson(RESUME_KEY, { ...all, [meta.id]: { session, index, level } });
+  }, [meta.resume, meta.id, session, index, level]);
+  useEffect(() => {
+    if (!meta.resume || !done) return;
+    const all = readJson<Resume>(RESUME_KEY, {});
+    delete all[meta.id];
+    writeJson(RESUME_KEY, all);
+    clearSavedPuzzle(meta.id);
+  }, [meta.resume, meta.id, done]);
 
   // Opened while time is already up: rest straight away.
   useEffect(() => {
     if (session !== null && locked && !finishing) {
       if (meta.freePlay) setFinishing(true);
-      else if (!solved && index === 0 && !rest) setRest(true);
+      else if (!solved && !rest) setRest(true);
     }
     // only on first mount of a session
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -86,7 +122,13 @@ export function GameShell({ game }: { game: GameDef }) {
 
   // Session number is client-only (localStorage), so the puzzle mounts after hydration.
   useEffect(() => {
-    setSession(nextSession(meta.id));
+    const saved = meta.resume ? readJson<Resume>(RESUME_KEY, {})[meta.id] : undefined;
+    if (saved && saved.level === level) {
+      setSession(saved.session);
+      setIndex(saved.index);
+    } else setSession(nextSession(meta.id));
+    // once per game; a level change keeps the session and simply re-seeds the puzzle
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [meta.id, nextSession]);
 
   // A new age level mounts a fresh puzzle: forget that the old one was solved.
@@ -120,7 +162,7 @@ export function GameShell({ game }: { game: GameDef }) {
       setIndex((i) => i + 1);
       return;
     }
-    if (index + 1 >= PUZZLES_PER_SESSION) {
+    if (index + 1 >= perSession) {
       playSound('done');
       setDone(true);
     } else setIndex((i) => i + 1);
@@ -165,25 +207,42 @@ export function GameShell({ game }: { game: GameDef }) {
       ) : done ? (
         <AllDoneCard onAgain={restart} />
       ) : (
-        <Card className={cn('flex flex-col gap-4', meta.freePlay ? 'p-2 sm:p-3' : 'p-3 sm:p-4')}>
+        <Card className={cn('flex flex-col gap-4', meta.freePlay || meta.roomy ? 'p-2 sm:p-3' : 'p-3 sm:p-4')}>
           <section
             aria-label={title}
-            className={cn('relative flex min-h-[360px] flex-col overflow-hidden rounded-[var(--radius-lg)]', meta.freePlay ? 'p-2' : 'p-4')}
+            className={cn('relative flex min-h-[360px] flex-col overflow-hidden rounded-[var(--radius-lg)]', meta.freePlay || meta.roomy ? 'p-2' : 'p-4')}
             style={tintStyle(meta.tint)}
           >
             {session === null ? (
               <PlayPlaceholder />
             ) : (
-              <Component
-                key={`${session}-${index}-${level}`}
-                level={level}
-                seed={puzzleSeed(meta.id, session, index)}
-                onSolved={onSolved}
-              />
+              <PuzzleShellContext.Provider value={shellCtx}>
+                <Component key={`${session}-${index}-${level}`} level={level} seed={seed} onSolved={onSolved} />
+              </PuzzleShellContext.Provider>
             )}
           </section>
           {!meta.freePlay && (
-            <div className="flex h-16 items-center justify-end px-1">
+            <div className="flex h-16 items-center justify-end gap-3 px-1">
+              {helpers && !solved && (
+                <div className="mr-auto flex items-center gap-3">
+                  {helpers.canUndo && (
+                    <button type="button" onClick={helpers.undo} aria-label={m.common.undo}
+                      className="qg-fade-up inline-flex h-14 w-14 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--ink-soft)] shadow-[var(--shadow-sm)] hover:bg-[var(--surface-sunken)]">
+                      <Icon name="undo" className="h-6 w-6" />
+                    </button>
+                  )}
+                  {idle && helpers.hint && (
+                    <button type="button" aria-label={m.common.hint}
+                      onClick={() => {
+                        helpers.hint?.();
+                        setHintsAsked((n) => n + 1);
+                      }}
+                      className="qg-fade-up inline-flex h-14 w-14 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--color-secondary-600)] shadow-[var(--shadow-sm)] hover:bg-[var(--surface-sunken)]">
+                      <Icon name="bulb" className="h-6 w-6" />
+                    </button>
+                  )}
+                </div>
+              )}
               {showNext && (
                 <button
                   ref={nextRef}

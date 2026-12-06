@@ -19,11 +19,14 @@ const en = {
     allDoneSub: 'Time for a little rest.',
     level: (n: number) => `Level ${n} of 3`,
     reset: 'Start over',
+    undo: 'Undo last move',
+    hint: 'Show a hint',
   },
   categories: {
     math: 'Math',
     logic: 'Logic',
     science: 'Science',
+    teasers: 'Brain teasers',
     create: 'Create',
   },
   settings: {

@@ -1,9 +1,9 @@
 import type { ComponentType } from 'react';
 import type { Level } from '~/lib/rng';
 
-export type Category = 'math' | 'logic' | 'science' | 'create';
+export type Category = 'math' | 'logic' | 'science' | 'teasers' | 'create';
 /** Home screen order. */
-export const CATEGORIES: readonly Category[] = ['math', 'logic', 'science', 'create'];
+export const CATEGORIES: readonly Category[] = ['math', 'logic', 'science', 'teasers', 'create'];
 
 export interface GameProps {
   level: Level;
@@ -20,6 +20,12 @@ export interface GameMeta {
   tint: readonly [string, string];
   /** Free play has no puzzles and no "All done" card. */
   freePlay?: boolean;
+  /** Puzzles per session (default 5). Longer puzzles use fewer. */
+  puzzles?: number;
+  /** Keep the same session and puzzle when the child leaves and comes back. */
+  resume?: boolean;
+  /** Less padding around the play area, for big boards. */
+  roomy?: boolean;
 }
 
 export interface GameDef {

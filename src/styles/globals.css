@@ -86,6 +86,12 @@ a {
 .qg-glow { animation: qg-glow 600ms ease-in-out 1; }
 .qg-fade-up { animation: qg-fade-up 600ms ease-out both; }
 .qg-twinkle { animation: qg-twinkle 4s ease-in-out infinite; }
+/* A gentle hint: one soft, slow glow on the suggested move (3 s). */
+@keyframes qg-hint {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+.qg-hint { animation: qg-hint 1.5s ease-in-out 2; }
 @keyframes qg-breathe {
   0%, 100% { opacity: 0.35; transform: scale(0.97); }
   50% { opacity: 0.6; transform: scale(1); }

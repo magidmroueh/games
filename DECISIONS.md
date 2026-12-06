@@ -99,3 +99,12 @@ A grown-up setting: play time before a rest (Off, 10, 15, 20 or 30 minutes; defa
 - **Staying locked:** the home screen shows the rest card instead of the games. Opening a game directly does the same.
 - **Unlocking:** only a grown-up can unlock (the owner chose this over a daily reset). Unlocking starts a fresh allowance.
 - **Adult check:** unlocking, and changing the limit, both need a press-and-hold of 3 seconds followed by a two-digit sum with a carry (e.g. 27 + 48). The hold is the main barrier for small children; the sum stops most older ones. A wrong answer just shows a new sum.
+
+## Brain teasers: shared helpers
+- **Opt-in:** a game uses the `usePuzzle` hook (`src/lib/puzzle.tsx`) to get a move history, saved progress and hints. Games that don't call it are untouched.
+- **Undo:** a 56 px round button at the left of the bottom bar. It steps back one move at a time with no limit, and is hidden when there is nothing to undo or the puzzle is solved.
+- **Gentle hint:** after 45 s without a move, a lightbulb fades in next to Undo. It never opens by itself. Tapping it asks the game's `nextSafeMove(state)` for one move, which the game softly highlights for 3 s; the move is never made for the child. Any move, or using the hint, starts the 45 s wait again. Games with nothing safe to suggest (e.g. a single-answer question where the move would be the answer) offer no lightbulb at that moment.
+- **Resume:** these games keep their session and puzzle number, and the in-progress state is saved per game. Leaving and coming back returns to the same puzzle. A finished session clears it, and a different seed or level never restores stale progress.
+- **Sessions:** 3 puzzles instead of 5, because each takes longer.
+- **Levels:** the app has one age setting (5–6, 7–8, 9–10). Brain teasers are deliberately harder at each step: L1 is pitched at ages 6–7, L2 at 8–9 and L3 at 10+, matched to the same setting. With the default setting, they start at L1.
+- **Space:** brain-teaser boards get less padding, so big boards keep their 56 px targets where the screen allows.
