@@ -111,6 +111,7 @@ const en = {
     'wind-chime': { title: 'Wind chime', blurb: 'Hang weights to level the beam' },
     'windmill-gears': { title: 'Windmill gears', blurb: 'Guess how the gears will turn' },
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
+    'rhythm-rain': { title: 'Rhythm rain', blurb: 'Tap back the long and short drops' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -478,6 +479,21 @@ const en = {
       stone: (op: string, total: number | null) => (total === null ? `Stone ${op}` : `Stone ${op}, total ${total}`),
       landed: 'Right on the lily pad!',
       missed: (n: number) => `You reach ${n}. Try another stone.`,
+    },
+    rhythmRain: {
+      prompt: 'Listen, then tap it back',
+      listen: 'Listen',
+      listenAgain: 'Listen again',
+      long: 'Long drop',
+      short: 'Short drop',
+      buttons: 'Drop buttons',
+      pattern: (beats: string) => `Rain pattern: ${beats}`,
+      hiddenPattern: (n: number) => `Hidden rain pattern of ${n} beats. Tap Listen to hear it.`,
+      answer: (beats: string) => `Your drops: ${beats}`,
+      beatNames: { long: 'long', short: 'short', rest: 'rest' } as Record<string, string>,
+      nothingYet: 'none yet',
+      again: 'Listen again, then try once more.',
+      done: 'Just like the rain!',
     },
   },
 };
