@@ -51,6 +51,9 @@ import { marketList } from './market-list';
 import { lifeCircles } from './life-circles';
 import { whoseTracks } from './whose-tracks';
 import { pondDinner } from './pond-dinner';
+import { planetLineUp } from './planet-line-up';
+import { dayAndNight } from './day-and-night';
+import { gravityHop } from './gravity-hop';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -114,6 +117,9 @@ export const GAMES: GameDef[] = [
   lifeCircles,
   whoseTracks,
   pondDinner,
+  planetLineUp,
+  dayAndNight,
+  gravityHop,
 ];
 
 export function getGame(id: string): GameDef | undefined {
