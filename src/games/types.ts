@@ -55,32 +55,67 @@ export function puzzleSeed(gameId: string, session: number, index: number, attem
   return attempt === 0 ? base : (base ^ Math.imul(attempt, 0x27d4eb2d) ^ (attempt << 7)) >>> 0;
 }
 
-const MAX_REROLLS = 20;
+const MAX_REROLLS = 30;
 const sessionCache = new Map<string, number[]>();
+const lengthCache = new Map<string, number>();
+
+/** A puzzle's identity as a child sees it: the same question with its options in another order is the same puzzle. */
+export function puzzleKey(p: unknown): string {
+  const norm = (v: unknown): unknown =>
+    Array.isArray(v)
+      ? v.map((x) => JSON.stringify(norm(x))).sort()
+      : v && typeof v === 'object'
+        ? Object.fromEntries(Object.entries(v as Record<string, unknown>).sort(([x], [y]) => (x < y ? -1 : 1)).map(([k, x]) => [k, norm(x)]))
+        : v;
+  return JSON.stringify(norm(p));
+}
 
 /**
- * The seed for puzzle `index` of a session, chosen so the puzzle is not identical to an earlier
- * one in the same session (re-rolling up to 20 times). Pure and deterministic, so saved progress
- * and resume keep working. Games without a generator use the plain seed.
+ * How many puzzles a session has: the game's usual count, but never more than the number of
+ * genuinely different puzzles this level can make (some levels only have one or two).
+ */
+export function sessionLength(game: Pick<GameDef, 'meta' | 'generate'>, level: Level): number {
+  const want = game.meta.puzzles ?? 5;
+  const gen = game.generate;
+  if (!gen) return want;
+  const key = `${game.meta.id}|${level}`;
+  const hit = lengthCache.get(key);
+  if (hit) return hit;
+  const seen = new Set<string>();
+  // Probe a few seeds; stop as soon as there are enough different puzzles.
+  for (let k = 0; k < 24 && seen.size < want; k++) seen.add(puzzleKey(gen(level, puzzleSeed(game.meta.id, 1000 + k, k))));
+  const n = Math.max(1, Math.min(want, seen.size));
+  lengthCache.set(key, n);
+  return n;
+}
+
+/**
+ * The seed for puzzle `index` of a session, chosen so the puzzle is not the same (in any order)
+ * as an earlier one in the session, re-rolling up to 30 times. Pure and deterministic, so saved
+ * progress and resume keep working. Games without a generator use the plain seed.
  */
 export function sessionSeed(game: Pick<GameDef, 'meta' | 'generate'>, level: Level, session: number, index: number): number {
   const gen = game.generate;
   if (!gen) return puzzleSeed(game.meta.id, session, index);
   const key = `${game.meta.id}|${level}|${session}`;
   const seeds = sessionCache.get(key) ?? [];
-  const seen = new Set(seeds.map((sd) => JSON.stringify(gen(level, sd))));
+  const seen = new Set(seeds.map((sd) => puzzleKey(gen(level, sd))));
+  const seenExact = new Set(seeds.map((sd) => JSON.stringify(gen(level, sd))));
   for (let i = seeds.length; i <= index; i++) {
-    let chosen = puzzleSeed(game.meta.id, session, i);
-    for (let a = 0; a <= MAX_REROLLS; a++) {
+    let chosen: number | null = null;
+    let fallback: number | null = null;
+    for (let a = 0; a <= MAX_REROLLS && chosen === null; a++) {
       const sd = puzzleSeed(game.meta.id, session, i, a);
-      const k = JSON.stringify(gen(level, sd));
-      if (!seen.has(k)) {
-        chosen = sd;
-        seen.add(k);
-        break;
-      }
+      const p = gen(level, sd);
+      if (!seen.has(puzzleKey(p))) chosen = sd;
+      // If every candidate repeats in some order (order can matter, e.g. a rhythm), at least avoid an exact repeat.
+      else if (fallback === null && !seenExact.has(JSON.stringify(p))) fallback = sd;
     }
-    seeds.push(chosen);
+    const sd = chosen ?? fallback ?? puzzleSeed(game.meta.id, session, i);
+    const p = gen(level, sd);
+    seen.add(puzzleKey(p));
+    seenExact.add(JSON.stringify(p));
+    seeds.push(sd);
   }
   sessionCache.set(key, seeds);
   return seeds[index]!;

@@ -12,7 +12,7 @@ import { playSound } from '~/lib/sound';
 import { clearSavedPuzzle, PuzzleShellContext, type ShellHelpers } from '~/lib/puzzle';
 import { readJson, writeJson } from '~/lib/storage';
 import { cn } from '~/lib/utils';
-import { sessionSeed, tintStyle, type GameDef } from '~/games/types';
+import { sessionLength, sessionSeed, tintStyle, type GameDef } from '~/games/types';
 import type { Level } from '~/lib/rng';
 
 export const PUZZLES_PER_SESSION = 5;
@@ -67,7 +67,8 @@ export function GameShell({ game }: { game: GameDef }) {
   const [finishing, setFinishing] = useState(false);
   const nextRef = useRef<HTMLButtonElement>(null);
   usePlayClock(session !== null && !done && !rest);
-  const perSession = meta.puzzles ?? PUZZLES_PER_SESSION;
+  // Never more puzzles than this level has genuinely different ones.
+  const perSession = session === null ? (meta.puzzles ?? PUZZLES_PER_SESSION) : sessionLength(game, level);
 
   // Optional helpers a puzzle can offer (undo, hint), registered by usePuzzle.
   const [helpers, setHelpersState] = useState<ShellHelpers | null>(null);
