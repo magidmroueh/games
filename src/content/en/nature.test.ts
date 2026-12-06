@@ -43,3 +43,53 @@ describe('nature content: life cycles', () => {
     expect(cycles.find((c) => c.id === 'sunflower')!.living).toBe('plant');
   });
 });
+
+describe('nature content: tracks and trees', () => {
+  const { tracks, trees } = nature;
+
+  it('has five animals with different prints that match the sources', () => {
+    const ids = tracks.animals.map((a) => a.id);
+    expect(ids.sort()).toEqual(['cat', 'deer', 'dog', 'duck', 'fox']);
+    const prints = tracks.animals.map((a) => JSON.stringify(a.print));
+    expect(new Set(prints).size).toBe(prints.length);
+    const by = Object.fromEntries(tracks.animals.map((a) => [a.id, a.print]));
+    expect(by.duck).toMatchObject({ toes: 3, webbed: true });
+    expect(by.deer).toMatchObject({ toes: 2, hoof: true, outline: 'heart' });
+    expect(by.cat).toMatchObject({ toes: 4, claws: false, outline: 'round' });
+    expect(by.dog).toMatchObject({ toes: 4, claws: true });
+    expect(by.fox).toMatchObject({ toes: 4, claws: true, outline: 'oval' });
+    expect(by.dog!.lengthCm).toBeGreaterThan(by.fox!.lengthCm);
+    expect(by.fox!.lengthCm).toBeGreaterThan(by.cat!.lengthCm);
+    for (const a of tracks.animals) {
+      expect(a.name).toMatch(/^[a-z]+$/);
+      expect(a.clue).toMatch(/^[A-Z].{8,60}\.$/);
+    }
+  });
+
+  it('uses three animals per level, each set with three different prints', () => {
+    for (const set of [tracks.easy, tracks.alike]) {
+      expect(set).toHaveLength(3);
+      expect(new Set(set).size).toBe(3);
+      for (const id of set) expect(tracks.animals.map((a) => a.id)).toContain(id);
+    }
+    expect([...tracks.easy].sort()).toEqual(['cat', 'deer', 'duck']);
+    expect([...tracks.alike].sort()).toEqual(['cat', 'dog', 'fox']);
+  });
+
+  it('has the five trees, each with its own leaf shape, seed and description', () => {
+    expect(trees.map((t) => t.id).sort()).toEqual(['beech', 'birch', 'horse-chestnut', 'maple', 'oak']);
+    for (const key of ['name', 'clue'] as const) expect(new Set(trees.map((t) => t[key])).size).toBe(5);
+    expect(new Set(trees.map((t) => t.leaf.shape)).size).toBe(5);
+    expect(new Set(trees.map((t) => t.seed.name)).size).toBe(5);
+    for (const t of trees) {
+      // Screen-reader descriptions must not give the tree away.
+      expect(t.leaf.look.toLowerCase()).not.toContain(t.name.split(' ')[0]);
+      expect(t.seed.look.toLowerCase()).not.toContain(t.name.split(' ')[0]);
+      expect(t.clue).toMatch(/\.$/);
+    }
+    const by = Object.fromEntries(trees.map((t) => [t.id, t]));
+    expect(by.oak!.seed.name).toBe('acorn');
+    expect(by['horse-chestnut']!.seed.name).toBe('conker');
+    expect(by.maple!.leaf.shape).toBe('palmate');
+  });
+});

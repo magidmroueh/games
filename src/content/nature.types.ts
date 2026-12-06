@@ -32,8 +32,54 @@ export interface LifeCycle {
   detail: StageId[];
 }
 
+/** Animals whose footprints appear in Whose tracks. */
+export type TrackAnimalId = 'duck' | 'cat' | 'deer' | 'dog' | 'fox';
+
+/** What a footprint looks like, simplified. Used to draw it and to check that every choice has its own print. */
+export interface PrintShape {
+  /** Toe marks (a deer hoof counts its two halves). */
+  toes: number;
+  claws: boolean;
+  webbed: boolean;
+  hoof: boolean;
+  /** Overall outline of one print. */
+  outline: 'round' | 'oval' | 'fan' | 'heart';
+  /** Rough length of one print, in centimetres. */
+  lengthCm: number;
+}
+
+export interface TrackAnimal {
+  id: TrackAnimalId;
+  /** Lower-case name, e.g. "fox". */
+  name: string;
+  print: PrintShape;
+  /** One short sentence about the print, shown once it is found. */
+  clue: string;
+}
+
+export type TreeId = 'oak' | 'maple' | 'horse-chestnut' | 'birch' | 'beech';
+
+export interface Tree {
+  id: TreeId;
+  /** Name shown under the tree picture at level 3, e.g. "horse chestnut". */
+  name: string;
+  /** `look` describes the picture without naming the tree, for screen readers. */
+  leaf: { name: string; shape: 'lobed' | 'palmate' | 'compound' | 'triangle' | 'oval'; look: string };
+  seed: { name: string; look: string };
+  /** One short sentence linking the leaf and seed to the tree, shown once it is found. */
+  clue: string;
+}
+
 export interface NatureContent {
   /** Life circles. */
   stages: LifeStage[];
   cycles: LifeCycle[];
+  /** Whose tracks. */
+  tracks: {
+    animals: TrackAnimal[];
+    /** Level 1: three very different prints. Level 2: three alike prints. */
+    easy: TrackAnimalId[];
+    alike: TrackAnimalId[];
+  };
+  trees: Tree[];
 }

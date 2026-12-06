@@ -121,6 +121,7 @@ const en = {
     'rhyme-kites': { title: 'Rhyme kites', blurb: 'Tie together kites that rhyme' },
     'sentence-train': { title: 'Sentence train', blurb: 'Put the words in order' },
     'life-circles': { title: 'Life circles', blurb: 'Put each life in order' },
+    'whose-tracks': { title: 'Whose tracks?', blurb: 'Read the prints and leaves' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -597,6 +598,14 @@ const en = {
       notThere: 'Not there. Try another place.',
       done: (name: string) => `Round and round: the ${name} life circle!`,
       leftover: (stage: string, owner: string) => `Round and round! The ${stage} belongs to the ${owner}.`,
+    },
+    whoseTracks: {
+      prompt: 'Who made these tracks?',
+      leafPrompt: 'Whose leaf is this?',
+      seedPrompt: 'Whose seed is this?',
+      trail: (clue: string) => `A trail of footprints. ${clue}`,
+      choices: 'Choices',
+      found: (name: string, clue: string) => `A ${name}! ${clue}`,
     },
   },
 };
