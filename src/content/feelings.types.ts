@@ -26,8 +26,20 @@ export interface Situation {
   accept: Feeling[];
 }
 
+/** Inner weather: a gentle picture for how today feels inside. */
+export const INNER_WEATHERS = ['sunny', 'cloudy', 'foggy', 'rainy', 'stormy', 'windy'] as const;
+export type InnerWeather = (typeof INNER_WEATHERS)[number];
+
+/** Small, kind things to try. Only these, no other advice. */
+export const CALM_IDEAS = ['breath', 'water', 'stretch', 'draw', 'hug', 'grownUp'] as const;
+export type CalmIdea = (typeof CALM_IDEAS)[number];
+
 export interface FeelingsContent {
   /** Display names, one per feeling. */
   feelingNames: Record<Feeling, string>;
   situations: Situation[];
+  /** Names for the inner-weather pictures. */
+  weatherNames: Record<InnerWeather, string>;
+  /** Short names for each calm idea. */
+  ideaNames: Record<CalmIdea, string>;
 }

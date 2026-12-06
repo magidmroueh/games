@@ -113,6 +113,7 @@ const en = {
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
     'breathing-cloud': { title: 'Breathing cloud', blurb: 'Breathe slowly with a cloud' },
     'feeling-faces': { title: 'Feeling faces', blurb: 'How might they feel?' },
+    'weather-inside': { title: 'Weather inside', blurb: 'What weather is inside you?' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -499,6 +500,14 @@ const en = {
       oneMore: 'Now one more that fits.',
       fits: (a: string) => `Yes, ${a.toLowerCase()} fits.`,
       both: (a: string, b: string) => `${a} and ${b.toLowerCase()}, both at once.`,
+    },
+    weatherInside: {
+      prompt: 'Weather inside you today?',
+      today: (w: string) => `Today inside: ${w.toLowerCase()}`,
+      ideasPrompt: 'Something kind to try?',
+      back: 'Back',
+      done: 'Done',
+      recent: 'Your recent weather',
     },
   },
 };

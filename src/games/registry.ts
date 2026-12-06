@@ -29,6 +29,7 @@ import { windmillGears } from './windmill-gears';
 import { steppingStones } from './stepping-stones';
 import { breathingCloud } from './breathing-cloud';
 import { feelingFaces } from './feeling-faces';
+import { weatherInside } from './weather-inside';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -67,6 +68,7 @@ export const GAMES: GameDef[] = [
   rainMusic,
   breathingCloud,
   feelingFaces,
+  weatherInside,
 ];
 
 export function getGame(id: string): GameDef | undefined {

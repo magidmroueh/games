@@ -60,4 +60,20 @@ export const feelings: FeelingsContent = {
     { id: 'race', level: 3, text: 'Rosa does not win the race, but she runs her fastest ever.', icon: 'race', accept: ['proud', 'sad', 'happy'] },
     { id: 'sandcastle-again', level: 3, text: 'A wave knocks down Owen’s sandcastle, so his sister helps build a bigger one.', icon: 'sandcastle', accept: ['sad', 'happy', 'calm', 'angry'] },
   ],
+  weatherNames: {
+    sunny: 'Sunny',
+    cloudy: 'Cloudy',
+    foggy: 'Foggy',
+    rainy: 'Rainy',
+    stormy: 'Stormy',
+    windy: 'Windy',
+  },
+  ideaNames: {
+    breath: 'Take a deep breath',
+    water: 'Drink some water',
+    stretch: 'Have a stretch',
+    draw: 'Draw it',
+    hug: 'Hug someone',
+    grownUp: 'Tell a grown-up',
+  },
 };

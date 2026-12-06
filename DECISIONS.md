@@ -177,3 +177,11 @@ A one-sentence everyday situation with a small picture, and four simple faces. T
 - **Faces:** original SVG faces with a different colour and a different brow, eye and mouth shape for each feeling (shy has pink cheeks and a sideways glance, proud has a lifted chin and a tiny star).
 - **Tone:** situations are everyday and gentle: lost teddies, a friend moving away, a first day at school, a wave washing away a sandcastle. Nothing about loss of life, harm or fear.
 - **Tests:** every acceptable answer is a real feeling; each puzzle has four different faces with at least one that fits (exactly one at L2); every L3 puzzle has a valid pair; every situation is used. Data tests check unique ids and texts, one short sentence each, known pictures and enough situations per level.
+
+## Weather inside
+Free play, no levels, nothing to get right. The child picks today's inner weather from six pictures (sunny, cloudy, foggy, rainy, stormy, windy), then sees three of six calm ideas (take a deep breath, drink some water, have a stretch, draw it, hug someone, tell a grown-up), each with a picture.
+- **Ideas only:** choosing an idea shows it large with a "Done" button. There is no other advice text, and the ideas don't depend on the weather: any weather is fine to have. A "Back" button lets the child skip the ideas.
+- **Stormy:** drawn as a calm grey cloud with a small yellow flash, so it never looks scary.
+- **Saved on the device only:** `games-weather-inside-v1` in localStorage holds just the weather names of the last 7 entries (no dates, no ideas, nothing else). They show as a small row of weather icons, oldest on the left. Bad or old saved data is cleaned on load; the helper is tested.
+- **One entry per visit:** if the child goes Back and picks a different weather in the same visit, it replaces that visit's entry instead of adding another, so changing your mind doesn't fill the row.
+- **Labels:** weather pictures carry a small word under them for grown-ups. The picture is the main choice, so non-readers can play.
