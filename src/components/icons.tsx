@@ -124,6 +124,12 @@ const paths = {
       <path d="M8.5 14a4.5 4.5 0 0 0 7 0M9.5 9.5h.01M14.5 9.5h.01" />
     </>
   ),
+  basket: (
+    <>
+      <path d="M3.5 10h17l-2 9.5h-13Z" />
+      <path d="M8 10l3-6M16 10l-3-6M9.5 13.5v3M14.5 13.5v3" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof paths;

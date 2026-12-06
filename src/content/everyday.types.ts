@@ -23,4 +23,16 @@ export interface EverydayContent {
   months: string[];
   /** The four seasons, in order, each with its three months. */
   seasons: SeasonInfo[];
+  market: MarketContent;
+}
+
+/** Things on the market stall. Each id has a picture in the market-list game. */
+export const MARKET_ITEMS = [
+  'apples', 'bread', 'milk', 'cheese', 'eggs', 'carrots', 'bananas', 'tomatoes', 'lemons', 'pears', 'juice', 'grapes',
+] as const;
+export type MarketItem = (typeof MARKET_ITEMS)[number];
+
+export interface MarketContent {
+  /** One entry per MARKET_ITEMS id: the name as it reads on a shopping list. */
+  items: { id: MarketItem; name: string }[];
 }

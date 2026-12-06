@@ -24,4 +24,21 @@ export const everyday: EverydayContent = {
     { id: 'autumn', name: 'Autumn', months: [8, 9, 10] },
     { id: 'winter', name: 'Winter', months: [11, 0, 1] },
   ],
+  // Market stall goods. Prices are made up by the game, so there are no facts here.
+  market: {
+    items: [
+      { id: 'apples', name: 'Apples' },
+      { id: 'bread', name: 'Bread' },
+      { id: 'milk', name: 'Milk' },
+      { id: 'cheese', name: 'Cheese' },
+      { id: 'eggs', name: 'Eggs' },
+      { id: 'carrots', name: 'Carrots' },
+      { id: 'bananas', name: 'Bananas' },
+      { id: 'tomatoes', name: 'Tomatoes' },
+      { id: 'lemons', name: 'Lemons' },
+      { id: 'pears', name: 'Pears' },
+      { id: 'juice', name: 'Juice' },
+      { id: 'grapes', name: 'Grapes' },
+    ],
+  },
 };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { everyday } from './everyday';
-import { DAY_EVENTS, SEASONS } from '../everyday.types';
+import { DAY_EVENTS, MARKET_ITEMS, SEASONS } from '../everyday.types';
 
 const unique = (xs: readonly string[]) => new Set(xs).size === xs.length;
 
@@ -30,5 +30,11 @@ describe('everyday content', () => {
       expect((s.months[1]! - s.months[0]! + 12) % 12).toBe(1);
       expect((s.months[2]! - s.months[1]! + 12) % 12).toBe(1);
     }
+  });
+
+  it('names every market item once', () => {
+    expect(everyday.market.items.map((i) => i.id)).toEqual([...MARKET_ITEMS]);
+    expect(unique(everyday.market.items.map((i) => i.name))).toBe(true);
+    for (const i of everyday.market.items) expect(i.name).toMatch(/^[A-Z][a-z]+$/);
   });
 });

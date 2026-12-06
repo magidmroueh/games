@@ -122,6 +122,7 @@ const en = {
     'sentence-train': { title: 'Sentence train', blurb: 'Put the words in order' },
     'clock-garden': { title: 'Clock garden', blurb: 'Move the hands, tell the time' },
     'my-day': { title: 'My day', blurb: 'Put the day in order' },
+    'market-list': { title: 'Market list', blurb: 'Shop without going over' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -621,6 +622,27 @@ const en = {
       cards: 'Cards',
       notThere: 'That one goes somewhere else.',
       done: 'Yes, that fits!',
+    },
+    marketList: {
+      prompt: 'Fill your basket',
+      promptList: 'Buy all on the list',
+      money: (cents: number, withCents: boolean) =>
+        withCents || cents % 100 !== 0 ? `€${(cents / 100).toFixed(2)}` : `€${cents / 100}`,
+      spent: (spent: string, budget: string) => `Spent ${spent} of ${budget}`,
+      list: 'Shopping list',
+      qty: (n: number, name: string) => `${n} × ${name}`,
+      got: 'in the basket',
+      basket: 'Basket. Put things here.',
+      inBasket: 'In the basket. Tap one to put it back.',
+      stall: 'Market stall',
+      dearName: (name: string) => `${name}, special kind`,
+      item: (name: string, price: string, offer: string | null) => (offer ? `${name}, ${price} each, 2 for ${offer}` : `${name}, ${price}`),
+      offer: (price: string) => `2 for ${price}`,
+      takeOut: (item: string) => `Put back: ${item}`,
+      over: 'That would go over. It goes back for now.',
+      enough: (name: string) => `You have enough ${name.toLowerCase()} already.`,
+      doneFull: 'Your basket is full!',
+      doneList: 'Everything on the list!',
     },
   },
 };
