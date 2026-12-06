@@ -148,6 +148,12 @@ const paths = {
   note: <path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" />,
   listen: <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4ZM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />,
   stairs: <path d="M3 20h5v-5h5v-5h5V5h3" />,
+  basket: (
+    <>
+      <path d="M3.5 10h17l-2 9.5h-13Z" />
+      <path d="M8 10l3-6M16 10l-3-6M9.5 13.5v3M14.5 13.5v3" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof paths;

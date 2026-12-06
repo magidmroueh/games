@@ -45,6 +45,9 @@ import { patternTiles } from './pattern-tiles';
 import { rhythmRain } from './rhythm-rain';
 import { highOrLow } from './high-or-low';
 import { echoTune } from './echo-tune';
+import { clockGarden } from './clock-garden';
+import { myDay } from './my-day';
+import { marketList } from './market-list';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -100,6 +103,10 @@ export const GAMES: GameDef[] = [
   rhythmRain,
   highOrLow,
   echoTune,
+  // Everyday life
+  clockGarden,
+  myDay,
+  marketList,
 ];
 
 export function getGame(id: string): GameDef | undefined {
