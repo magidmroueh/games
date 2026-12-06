@@ -5,6 +5,7 @@ import { feelings } from './feelings';
 import { memory } from './memory';
 import { words } from './words';
 import { geography } from './geography';
+import { nature } from './nature';
 
 export const en = {
   // topic entries
@@ -13,4 +14,5 @@ export const en = {
   memory,
   words,
   geography,
+  nature,
 };

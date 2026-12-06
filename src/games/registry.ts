@@ -48,6 +48,9 @@ import { echoTune } from './echo-tune';
 import { clockGarden } from './clock-garden';
 import { myDay } from './my-day';
 import { marketList } from './market-list';
+import { lifeCircles } from './life-circles';
+import { whoseTracks } from './whose-tracks';
+import { pondDinner } from './pond-dinner';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -107,6 +110,10 @@ export const GAMES: GameDef[] = [
   clockGarden,
   myDay,
   marketList,
+  // Nature
+  lifeCircles,
+  whoseTracks,
+  pondDinner,
 ];
 
 export function getGame(id: string): GameDef | undefined {
