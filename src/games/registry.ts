@@ -25,6 +25,8 @@ import { weatherGrid } from './weather-grid';
 import { islandBridges } from './island-bridges';
 import { lanternNumbers } from './lantern-numbers';
 import { windChime } from './wind-chime';
+import { windmillGears } from './windmill-gears';
+import { steppingStones } from './stepping-stones';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -55,6 +57,8 @@ export const GAMES: GameDef[] = [
   islandBridges,
   lanternNumbers,
   windChime,
+  windmillGears,
+  steppingStones,
   // Create
   snowflakeMaker,
   freeDraw,
