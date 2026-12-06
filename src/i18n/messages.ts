@@ -113,6 +113,7 @@ const en = {
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
     'letter-pond': { title: 'Letter pond', blurb: 'Hop the letters to spell a word' },
     'rhyme-kites': { title: 'Rhyme kites', blurb: 'Tie together kites that rhyme' },
+    'sentence-train': { title: 'Sentence train', blurb: 'Put the words in order' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -501,6 +502,17 @@ const en = {
       rhyme: (a: string, b: string) => `${a} and ${b} rhyme!`,
       noRhyme: "Those two don't rhyme. Try another kite.",
       done: 'Every rhyme is tied!',
+    },
+    sentenceTrain: {
+      prompt: 'Build a sentence train',
+      train: 'The train. Put the word carriages in order to make a sentence.',
+      slot: (n: number) => `Empty carriage ${n}`,
+      placed: (n: number, w: string) => `Carriage ${n}: ${w}`,
+      yard: 'Word carriages',
+      car: (w: string) => `Word carriage: ${w}`,
+      notThere: 'That word fits somewhere else.',
+      done: (s: string) => `“${s}”`,
+      picture: (s: string) => `Picture: ${s}`,
     },
   },
 };

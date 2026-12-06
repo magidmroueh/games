@@ -24,6 +24,16 @@ export interface RhymeGroup {
   pictures?: string[];
 }
 
+/**
+ * A sentence for the sentence train. Each entry in `orders` is one accepted way to say it, written in full
+ * with a capital letter and a full stop, using exactly the same words. The first is the usual order.
+ */
+export interface Sentence {
+  orders: string[];
+  /** Level 1: a picture id (in the Words picture set) that shows what the sentence is about. */
+  picture?: string;
+}
+
 export interface WordsContent {
   /** Letter pond: hop the lily pads to spell a word. */
   pond: {
@@ -40,5 +50,14 @@ export interface WordsContent {
     sameSpelling: RhymeGroup[];
     /** Level 3: rhymes spelled differently (blue, shoe, two). */
     mixedSpelling: RhymeGroup[];
+  };
+  /** Sentence train: put the word carriages in an order that makes sense. */
+  sentences: {
+    /** Level 1: 3–4 words, each with a picture for children who can't read yet. */
+    short: Sentence[];
+    /** Level 2: 5–6 words, one order (the capital letter and full stop are clues). */
+    medium: Sentence[];
+    /** Level 3: 7–8 words; some have more than one accepted order. */
+    long: Sentence[];
   };
 }

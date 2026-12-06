@@ -29,6 +29,7 @@ import { windmillGears } from './windmill-gears';
 import { steppingStones } from './stepping-stones';
 import { letterPond } from './letter-pond';
 import { rhymeKites } from './rhyme-kites';
+import { sentenceTrain } from './sentence-train';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -68,6 +69,7 @@ export const GAMES: GameDef[] = [
   // Words
   letterPond,
   rhymeKites,
+  sentenceTrain,
 ];
 
 export function getGame(id: string): GameDef | undefined {

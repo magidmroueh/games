@@ -78,3 +78,49 @@ describe('words content: rhymes', () => {
     }
   });
 });
+
+describe('words content: sentences', () => {
+  const { short, medium, long } = words.sentences;
+  const count = (s: string) => s.split(' ').length;
+  const bag = (s: string) =>
+    s.replace(/\.$/, '').split(' ').map((w, i) => (i === 0 && w !== 'I' ? w.toLowerCase() : w)).sort().join(' ');
+
+  it('writes every order as a plain sentence: capital, words, full stop', () => {
+    for (const s of [...short, ...medium, ...long])
+      for (const o of s.orders) {
+        expect(o).toMatch(/^[A-Z][a-z]*( [A-Za-z]+)*\.$/);
+        // No names: only the first word and "I" have capitals.
+        o.split(' ').slice(1).forEach((w) => expect(w === 'I' || w === w.toLowerCase(), o).toBe(true));
+      }
+  });
+
+  it('keeps each level to its length', () => {
+    for (const s of short) for (const o of s.orders) expect(count(o) >= 3 && count(o) <= 4, o).toBe(true);
+    for (const s of medium) for (const o of s.orders) expect(count(o) >= 5 && count(o) <= 6, o).toBe(true);
+    for (const s of long) for (const o of s.orders) expect(count(o) >= 7 && count(o) <= 8, o).toBe(true);
+  });
+
+  it('every accepted order uses exactly the same words, and orders are different', () => {
+    for (const s of [...short, ...medium, ...long]) {
+      expect(s.orders.length).toBeGreaterThanOrEqual(1);
+      for (const o of s.orders) expect(bag(o)).toBe(bag(s.orders[0]!));
+      // Orders must differ even once the capital and full stop are dropped (level 3 shows no clues).
+      expect(new Set(s.orders.map((o) => o.replace(/\.$/, '').toLowerCase())).size).toBe(s.orders.length);
+    }
+  });
+
+  it('gives every level 1 sentence a picture', () => {
+    for (const s of short) expect(s.picture, s.orders[0]).toMatch(/^[a-z-]+$/);
+  });
+
+  it('levels 1 and 2 have one order; level 3 has some sentences with two or more', () => {
+    for (const s of [...short, ...medium]) expect(s.orders).toHaveLength(1);
+    expect(long.filter((s) => s.orders.length > 1).length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('has enough sentences and no duplicates', () => {
+    for (const list of [short, medium, long]) expect(list.length).toBeGreaterThanOrEqual(8);
+    const all = [...short, ...medium, ...long].flatMap((s) => s.orders);
+    expect(new Set(all).size).toBe(all.length);
+  });
+});
