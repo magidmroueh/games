@@ -87,6 +87,7 @@ const en = {
     'raindrop-run': { title: 'Raindrop run', blurb: 'Tilt ramps to fill the bucket' },
     'rain-music': { title: 'Rain music', blurb: 'Tap drops to make a tune' },
     'weather-grid': { title: 'Weather grid', blurb: 'Each weather once per line' },
+    'island-bridges': { title: 'Island bridges', blurb: 'Join every island just right' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -391,6 +392,14 @@ const en = {
       palette: 'Weather to place',
       put: (what: string) => `Put ${what}`,
       clear: 'Clear this square',
+    },
+    bridges: {
+      prompt: 'Build bridges between islands',
+      board: (n: number) => `Pond with ${n} islands. Drag from one island to another to build a bridge, or tap one island and then another.`,
+      island: (need: number, have: number) => `Island needing ${need} ${need === 1 ? 'bridge' : 'bridges'}, ${have} built`,
+      pickSecond: 'Now tap a second island.',
+      straight: 'Bridges go straight across.',
+      noCross: 'Bridges can’t cross each other.',
     },
   },
 };

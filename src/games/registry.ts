@@ -22,6 +22,7 @@ import { lanternCircuit } from './lantern-circuit';
 import { raindropRun } from './raindrop-run';
 import { rainMusic } from './rain-music';
 import { weatherGrid } from './weather-grid';
+import { islandBridges } from './island-bridges';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -49,6 +50,7 @@ export const GAMES: GameDef[] = [
   raindropRun,
   // Brain teasers
   weatherGrid,
+  islandBridges,
   // Create
   snowflakeMaker,
   freeDraw,

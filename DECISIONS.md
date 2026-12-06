@@ -116,3 +116,10 @@ A grown-up setting: play time before a rest (Off, 10, 15, 20 or 30 minutes; defa
 - **Conflicts:** duplicates get only the soft dotted ink-mute outline.
 - **Hint:** suggests a square with only one possible symbol where one exists, otherwise any empty square, otherwise a wrong one. It shows a faint ghost of the right symbol there. Tests check that following hints always finishes the grid.
 - **Known limit:** the 6×6 grid (L3) fits a 390 px phone only with 49 px squares. That is under the 56 px target but well above the 44–48 px platform minimum; wider phones and tablets get 56 px or more.
+
+## Island bridges
+- **Generator:** grows a connected network of islands and bridges from one island, so every puzzle has a solution by construction. A solver then counts solutions under the level's rules and keeps only puzzles with exactly one. L1 has single bridges; L2 allows doubles; L3 allows doubles and must end connected.
+- **Hit areas:** islands never touch, even diagonally, so each gets a touch circle of nearly two cells. That is above 56 px on every grid size, even though a 7×7 cell is about 45 px on a small phone.
+- **Moves:** drag from island to island, or tap one and then the other (also with the keyboard). Each move cycles the bridge: none → one → two → none.
+- **Gentle notes:** a move that would cross a bridge, or go between islands not in line, does nothing except show a calm note ("Bridges can't cross each other.").
+- **Hint:** shows one bridge to change as a soft dashed ghost, ringing both islands. If a wrong bridge blocks a needed one, the hint points at the blocker first. Tests check that following hints from a messy start always ends solved.
