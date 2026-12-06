@@ -33,6 +33,9 @@ import { weatherInside } from './weather-inside';
 import { quietPairs } from './quiet-pairs';
 import { whatChanged } from './what-changed';
 import { fireflyEcho } from './firefly-echo';
+import { letterPond } from './letter-pond';
+import { rhymeKites } from './rhyme-kites';
+import { sentenceTrain } from './sentence-train';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -75,6 +78,10 @@ export const GAMES: GameDef[] = [
   quietPairs,
   whatChanged,
   fireflyEcho,
+  // Words
+  letterPond,
+  rhymeKites,
+  sentenceTrain,
 ];
 
 export function getGame(id: string): GameDef | undefined {

@@ -2,9 +2,11 @@
 // topic imports
 import { feelings } from './feelings';
 import { memory } from './memory';
+import { words } from './words';
 
 export const en = {
   // topic entries
   feelings,
   memory,
+  words,
 };
