@@ -30,6 +30,7 @@ import { steppingStones } from './stepping-stones';
 import { breathingCloud } from './breathing-cloud';
 import { feelingFaces } from './feeling-faces';
 import { weatherInside } from './weather-inside';
+import { pixelQuilt } from './pixel-quilt';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -69,6 +70,7 @@ export const GAMES: GameDef[] = [
   breathingCloud,
   feelingFaces,
   weatherInside,
+  pixelQuilt,
 ];
 
 export function getGame(id: string): GameDef | undefined {
