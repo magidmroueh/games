@@ -283,3 +283,33 @@ Free creation, no levels, nothing to get right. The child draws on one 4 × 4 ti
 - **How it is drawn:** each copy of the tile is the same SVG group placed with a flip/turn matrix from the pure `tileMatrix` helper, so the shapes inside also flip and turn. Tests check that every copy lands in its own square, that `sourceCell` inverts the matrix, that plain repeat is unchanged, mirrored repeat reflects across every tile edge and quarter-turn repeat is unchanged by a quarter turn of each 2 × 2 block.
 - **Saving:** up to 12 designs (tile and repeat choice) in `games-pattern-tiles-v1`, newest first, shown as small wallpapers; tapping one opens it again. Saved data is cleaned on load (unknown shapes, colours, turns or repeats, wrong sizes, blank tiles and duplicates are dropped); tested.
 - **Touch size:** the tile's cells are about 59 px on a phone. The palette and brush rows share the width, so their buttons are 56 px tall but about 45–50 px wide.
+## Rhythm rain
+A row of big (long) and small (short) raindrops sits in a cloud. The child taps Listen to hear it, then taps it back with two big picture buttons: a big drop and a small drop.
+- **Sound:** a soft sine drop at one pitch (C5); a long drop holds about twice as long as a short one. The pattern only plays after a tap on Listen, and the AudioContext is only created inside a tap. The game's own small helper lives in its folder (`audio.ts`), because the shared `playNote` has a fixed length.
+- **Silent play:** while the pattern plays, each beat lights up for exactly as long as it sounds, and the drop sizes always show long and short. So the game is the same with sound off.
+- **Rests (L2):** the spec gives only two buttons, so rests are part of listening, not tapping. A rest is drawn as a small cloud with no drop, in both the pattern and the answer row, and is skipped over by itself. Rests never come first, last, or two together.
+- **L3 hidden:** the eight drops are visible until the first listen ends, then fade to dotted circles 1.2 s later (rests stay as clouds, so the shape of the row is kept). On every later listen each drop shows its size only while it sounds, the visual twin of hearing it. Solving reveals the whole pattern again.
+- **Wrong tap:** the slip shows for a moment, the answer row fades softly and clears after 0.7 s, with "Listen again, then try once more." No count of tries.
+- **Generator:** L1 3–4 beats, L2 5–6 beats with 1–2 rests, L3 8 beats with at most one rest. Every pattern has both long and short drops and never more than three of one kind in a row. Tests tap every pattern back to solved.
+- **Input:** the buttons are disabled while the pattern plays, so sounds never overlap.
+- **No words on buttons:** Listen is a speaker icon (a repeat icon once heard) and the answer buttons are a big and a small drop; words live only in aria-labels.
+
+## High or low
+Birds sit on a wire. Tapping a bird makes it sing one soft note (the shared `playNote`), and the child moves the birds onto a staircase, lowest note on the bottom-left step.
+- **Notes:** two octaves of C major (C4 to C6). L1 has 3 notes at least four scale steps apart, L2 has 4 notes two or three steps apart, L3 has 5 notes one or two steps apart within six steps. Birds never start in order on the wire.
+- **Size hint:** at L1 only, the lowest bird is the biggest and the highest the smallest. At L2 and L3 all birds are the same size. Colours are random and say nothing about pitch.
+- **Silent play:** every tap shows the bird's song as a wave in a "song window": one more wiggle for each scale step up, so a higher note is a busier wave. The window keeps the last two different birds heard, one above the other, so two songs can be compared side by side, just like hearing two notes in a row. Tests check that sorting by wiggles always gives the right staircase. The wave shows with sound on too.
+- **Moving:** drag a bird, or tap it and then a step (also with the keyboard). Dropping onto a taken step swaps the birds; tapping a bird on a step while another is picked does the same. A bird can go back to the wire by dropping it there.
+- **Checking:** nothing is judged until every step holds a bird. If the order is wrong, only the birds on wrong steps hop back to the wire after 0.7 s, with "A few birds hopped back. Listen again." Right birds stay.
+- **Fit:** five 56 px steps and five 56 px birds fit one row on a 390 px phone with no gap between the wire birds.
+- **No words on options:** birds, steps and the wave are all pictures; colour names live only in aria-labels.
+
+## Echo tune
+A short tune is drawn as coloured dots on a simple three-line stave. The child taps Listen (a speaker icon, then a repeat icon, always available), then rebuilds the tune by tapping note tiles into the empty places in order.
+- **Notes:** a pentatonic set, C4 D4 E4 G4 A4 C5, played with the shared soft triangle `playNote`. D, G and C5 sit on the three lines; C4, E and A in the spaces (C4 just under the bottom line). Each note also has its own colour, always together with its height, never instead of it.
+- **Tiles:** each tile is a tiny three-line stave with one dot, so the tiles match the big stave by height. Tiles are the tune's own notes, shuffled, each used once; L2 and L3 add one spare tile that is not in the tune. Tapping a tile plays it and puts it in the first empty place; tapping a placed note takes it back. Tests rebuild every tune from its tiles.
+- **Levels:** L1 has 3 notes moving by one step; L2 has 4–5 notes moving by one or two steps; L3 has 6 notes with at least two leaps and one leap of three or more steps. No note repeats straight after itself, so every move is clear.
+- **L3 hidden:** the stave shows the dots until the first listen ends, then they fade to dotted circles 1.2 s later. On every replay each dot shows at its height only while it sounds, the visual twin of hearing it, so the game stays solvable with sound off.
+- **Silent play:** during every playback the sounding dot grows and gets a soft halo, in time with the notes.
+- **Checking:** nothing is judged until every place is full. Then only the notes in wrong places slide back to the tray after 0.7 s, with "A few notes slid back. Listen again." Right notes stay.
+- **Known limit:** at L3 the six answer places share one row, so each is about 44 px wide (56 px tall) on a 390 px phone. One row keeps the tune readable left to right; the tray tiles stay 56 px.

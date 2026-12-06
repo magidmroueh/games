@@ -42,6 +42,9 @@ import { birdsEyeView } from './birds-eye-view';
 import { pixelQuilt } from './pixel-quilt';
 import { mirrorHalf } from './mirror-half';
 import { patternTiles } from './pattern-tiles';
+import { rhythmRain } from './rhythm-rain';
+import { highOrLow } from './high-or-low';
+import { echoTune } from './echo-tune';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -94,6 +97,9 @@ export const GAMES: GameDef[] = [
   pixelQuilt,
   mirrorHalf,
   patternTiles,
+  rhythmRain,
+  highOrLow,
+  echoTune,
 ];
 
 export function getGame(id: string): GameDef | undefined {

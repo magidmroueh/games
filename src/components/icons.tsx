@@ -145,6 +145,9 @@ const paths = {
   tiles: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
   turn: <path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4" />,
   pinwheel: <path d="M12 12V3.5L7 8ZM12 12h8.5L16 7ZM12 12v8.5L17 16ZM12 12H3.5L8 17Z" />,
+  note: <path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" />,
+  listen: <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4ZM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />,
+  stairs: <path d="M3 20h5v-5h5v-5h5V5h3" />,
 } as const;
 
 export type IconName = keyof typeof paths;
