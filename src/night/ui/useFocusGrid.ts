@@ -89,13 +89,23 @@ export function useFocusGrid(rootRef: RefObject<HTMLElement | null>, onBack: () 
         if (!ok) focusDefault(layer);
       });
     };
+    // TV browsers (Samsung, LG) turn the remote into a pointer: the highlight follows it, so OK
+    // presses what the glow shows. mouseover rather than pointerover: older TV engines lack the latter.
+    const onHover = (e: MouseEvent) => {
+      const layer = topLayer(root);
+      const el = (e.target as Element | null)?.closest?.<HTMLElement>('button:not([disabled]), [data-nav]');
+      if (!layer || !el || !layer.contains(el) || el === document.activeElement) return;
+      el.focus({ preventScroll: true });
+    };
     window.addEventListener('keydown', onKey);
+    root.addEventListener('mouseover', onHover);
     const mo = new MutationObserver(check);
     mo.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'data-layer'] });
     root.addEventListener('focusout', check);
     check();
     return () => {
       window.removeEventListener('keydown', onKey);
+      root.removeEventListener('mouseover', onHover);
       root.removeEventListener('focusout', check);
       mo.disconnect();
       cancelAnimationFrame(pending);

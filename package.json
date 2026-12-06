@@ -10,9 +10,8 @@
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "check": "bun run type-check && bun run lint && bun run test && bun run build",
-    "night:map": "node scripts/night/world-map.mjs",
-    "e2e:night": "node e2e/night.e2e.mjs"
+    "e2e:night": "node e2e/night.e2e.mjs",
+    "check": "bun run type-check && bun run lint && bun run test && bun run build"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",

@@ -1,6 +1,6 @@
 import type { MovieRiddle } from './types';
 
-/** just-for-fun: weird, literal descriptions of well-known films. Oldest first. */
+/** Weird, literal descriptions of well-known films. Oldest first. */
 export const movieRiddles: readonly MovieRiddle[] = [
   {
     id: 'movie-king-kong',

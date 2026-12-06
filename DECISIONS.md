@@ -463,3 +463,12 @@ A separate area for adults, played on one shared screen with one remote. It live
 - **Back to the screen and Act it out** share one engine. A turn starts with a "Go" card (the guesser turns away or the actor comes to look), so the clock never runs while people are getting ready. "Correct" is the default button. Up to 3 skips per turn. The setup's difficulty picks the deck tags. Rounds = turns, rotating through the teams.
 - **Five in thirty.** "Good answer" (default) fills a dot; Undo removes the last dot while the clock runs. Five dots end the turn at once. The points (2 for five, 1 for three or four) are added at the end of the turn and can be undone once from the end card.
 - **Just for fun** (added at the owner's request): odd, literal descriptions of well-known films to guess, mixed with surprising true facts (two film riddles, then a fact). OK first shows the film, then moves on. No teams, no points, no setup, never shows the score pills' turn colour. It sits in the Act and describe group, which keeps the lobby a tidy 4-4-4 grid.
+
+## Game night, simplified: one trivia screen (supersedes the four Game night sections above)
+
+- The owner tried the 12-game version on a TV and asked for one simple trivia game instead: no teams, no scores, random topics, random questions. The lobby, teams, scores, pause card and all twelve games were removed (they are in git history before this change).
+- /night opens straight on a question. "Show answer" reveals it, "Next question" picks another at random from every topic. No question repeats until all have been seen; then the pool starts over. The current question and the seen list are saved, so a reload resumes the same question.
+- The pool is every question we have that has a single answer to reveal: all four CSV types (year, compare, true/false, place), the CSV's number rows (parked before, now used), and the 70 hand-written "Guess the film" clues. Fun facts were dropped: they are statements, not questions. The other card decks (most likely to, would you rather, etc.) were removed with their games.
+- The CSV is still missing, so production shows only the film clues until content/night/questions.csv is added.
+- TV browsers (Samsung, LG) turn the remote into a pointer. The highlight now follows the pointer, so OK presses what the glow shows. Arrow keys still work where the browser passes them through.
+- Back asks "Leave game night?" with Stay as the default.

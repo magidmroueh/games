@@ -1,133 +1,78 @@
-// Game night end-to-end: plays a full round of every game using ONLY arrow keys, Enter and Escape,
-// and checks after every key press that the URL is still /night and that no text or number input exists.
-//
-//   bun run build && node e2e/night.e2e.mjs        (uses the pre-installed Playwright Chromium)
-//
-// Reading the page (to decide which arrow to press next) is allowed; clicking is not.
+// Plays Game night trivia with remote keys only, then with a pointer (TV browsers), on the built site.
+// Run after `bun run build`: bun run e2e:night
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
 
-const require = createRequire(import.meta.url);
-const { chromium } = require('playwright');
-const ROOT = new URL('../dist/client', import.meta.url).pathname;
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+// Playwright is installed globally on the build machine, not as a project dependency.
+const { chromium } = createRequire(import.meta.url)('playwright');
 
-const server = createServer((req, res) => {
-  const p = decodeURIComponent(req.url.split('?')[0]);
-  for (const c of [p, `${p}.html`, join(p, 'index.html')]) {
-    const f = join(ROOT, c);
-    if (f.startsWith(ROOT) && existsSync(f) && statSync(f).isFile()) {
-      res.writeHead(200, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream' });
-      return createReadStream(f).pipe(res);
-    }
+const ROOT = new URL('../dist/client/', import.meta.url).pathname;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const server = createServer(async (req, res) => {
+  let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (!extname(path)) path = join(path, 'index.html');
+  try {
+    const body = await readFile(join(ROOT, path));
+    res.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(body);
+  } catch {
+    res.writeHead(404).end();
   }
-  res.writeHead(404).end();
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;
 
+const fail = (msg) => {
+  throw new Error(msg);
+};
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
-await page.clock.install();
-const errors = [];
-page.on('pageerror', (e) => errors.push(e.message));
-let presses = 0;
-
-async function press(key) {
-  await page.keyboard.press(key);
-  presses++;
-  await page.waitForTimeout(40);
-  const bad = await page.evaluate(() => ({
-    path: location.pathname + location.search + location.hash,
-    inputs: document.querySelectorAll('input, textarea, select, [contenteditable="true"]').length,
-  }));
-  if (bad.path !== '/night') throw new Error(`URL changed to ${bad.path} after ${key}`);
-  if (bad.inputs) throw new Error(`a text or number input appeared after ${key}`);
-}
-
-const focused = () => page.evaluate(() => {
-  const el = document.activeElement;
-  const r = el?.getBoundingClientRect();
-  return { text: (el?.getAttribute('aria-label') || el?.textContent || '').trim(), x: r ? r.x + r.width / 2 : 0, y: r ? r.y + r.height / 2 : 0 };
-});
-
-/** Moves focus with the arrow keys to the visible button whose text starts with `label`. */
-async function focusOn(label) {
-  for (let i = 0; i < 40; i++) {
-    const f = await focused();
-    if (f.text.startsWith(label)) return;
-    const target = await page.evaluate((l) => {
-      const layers = document.querySelectorAll('[data-layer]');
-      const layer = layers[layers.length - 1];
-      const el = [...layer.querySelectorAll('button')].find((b) => (b.getAttribute('aria-label') || b.textContent || '').trim().startsWith(l));
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
-    }, label);
-    if (!target) throw new Error(`no button "${label}"`);
-    const dy = target.y - f.y;
-    const dx = target.x - f.x;
-    await press(Math.abs(dy) > 20 ? (dy > 0 ? 'ArrowDown' : 'ArrowUp') : dx > 0 ? 'ArrowRight' : 'ArrowLeft');
-  }
-  throw new Error(`could not reach "${label}"`);
-}
-
-const has = (text) => page.evaluate((t) => document.body.innerText.includes(t), text);
-
-async function playGame(title) {
-  await focusOn(title);
-  await press('Enter');
-  if (await has('Start') && (await focused()).text === 'Start') await press('Enter'); // round setup
-  if ((await focused()).text.startsWith('OK, let')) await press('Enter'); // how-to card
-  for (let i = 0; i < 600; i++) {
-    if (await has('That’s the round')) break;
-    if (title === 'Quiet questions' && i === 12) {
-      await press('Escape'); // pause card
-      await focusOn('Quit to lobby');
-      await press('Enter');
-      return;
-    }
-    const timer = await page.$('[role="timer"]');
-    if (timer && i % 6 === 5) {
-      await page.clock.fastForward(125_000); // let the turn's clock run out
-      await page.waitForTimeout(300);
-      continue;
-    }
-    await press('Enter');
-  }
-  if (!(await has('That’s the round'))) throw new Error(`${title}: never reached the end`);
-  await focusOn('Another game');
-  await press('Enter');
-}
-
 try {
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   await page.goto(`${base}/night`);
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  await page.waitForTimeout(500);
-  const titles = await page.evaluate(() =>
-    [...document.querySelectorAll('[data-layer] button[aria-disabled]')].map((b) => ({ title: b.querySelector('span span')?.textContent ?? '', off: b.getAttribute('aria-disabled') === 'true' })),
-  );
-  // Round setup: fewest rounds so the run is short.
-  for (const { title, off } of titles) {
-    if (off) {
-      console.log(`skip  ${title} (no content in this build)`);
-      continue;
-    }
-    await playGame(title);
-    console.log(`ok    ${title}`);
+  const focused = () => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '');
+  const question = () => page.locator('main p.n-q').textContent();
+  const check = async () => {
+    if (new URL(page.url()).pathname !== '/night') fail(`URL changed to ${page.url()}`);
+    if ((await page.locator('input, textarea, select').count()) > 0) fail('an input appeared');
+  };
+  await page.waitForSelector('main p.n-q');
+
+  const seen = new Set();
+  for (let i = 0; i < 20; i++) {
+    const q = await question();
+    if (seen.has(q)) fail(`question repeated: ${q}`);
+    seen.add(q);
+    if ((await focused()) !== 'Show answer') fail(`expected Show answer focused, got ${await focused()}`);
+    await page.keyboard.press('Enter');
+    if ((await focused()) !== 'Next question') fail('answer step: Next question not focused');
+    await check();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction((old) => document.querySelector('main p.n-q')?.textContent !== old, q);
   }
-  // Back on the lobby asks before leaving; Back again stays.
-  await press('Escape');
-  if (!(await has('Leave game night?'))) throw new Error('lobby Back did not ask before leaving');
-  await press('Escape');
-  if (errors.length) throw new Error(`page errors: ${errors.join(' | ')}`);
-  console.log(`\nAll games played with ${presses} key presses; the URL stayed /night and no input was ever shown.`);
-} catch (e) {
-  console.error('FAILED:', e.message);
-  await page.screenshot({ path: 'e2e-night-failure.png' });
-  process.exitCode = 1;
+
+  // Back asks before leaving; Stay (the default) closes the question.
+  await page.keyboard.press('Escape');
+  await page.getByText('Leave game night?').waitFor();
+  if ((await focused()) !== 'Stay') fail('Stay should be the default on the leave question');
+  await page.keyboard.press('Enter');
+  await page.getByText('Leave game night?').waitFor({ state: 'detached' });
+  await check();
+
+  // Reload keeps the same question.
+  const before = await question();
+  await page.reload();
+  await page.waitForSelector('main p.n-q');
+  if ((await question()) !== before) fail('reload did not resume the same question');
+
+  // TV pointer: hovering moves the highlight, clicking presses.
+  const btn = page.getByRole('button', { name: 'Show answer' });
+  await page.mouse.move(10, 10);
+  const box = await btn.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.getByRole('button', { name: 'Next question' }).waitFor();
+  await check();
+  console.log(`Played ${seen.size} questions with keys, then with a pointer; the URL stayed /night and no input was ever shown.`);
 } finally {
   await browser.close();
   server.close();

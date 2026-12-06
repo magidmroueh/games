@@ -17,23 +17,3 @@ export function pickFresh<T extends { id: string }>(pool: readonly T[], used: re
   }
   return { picked, used: [...nextUsed, ...picked.map((q) => q.id)] };
 }
-
-export type DifficultyChoice = 'easy' | 'mixed' | 'hard';
-
-/**
- * Filters a pool by topic and difficulty. Easy/hard widen to include medium, then everything,
- * when the strict pool has fewer than `need` items. The topic is kept as chosen.
- */
-export function filterPool<T extends { difficulty: 'easy' | 'medium' | 'hard'; topic?: string }>(
-  pool: readonly T[],
-  opts: { topic?: string; difficulty: DifficultyChoice; need: number },
-): T[] {
-  const byTopic = opts.topic && opts.topic !== 'all' ? pool.filter((q) => q.topic === opts.topic) : pool.slice();
-  if (opts.difficulty === 'mixed') return byTopic;
-  const steps: ('easy' | 'medium' | 'hard')[][] = [[opts.difficulty], [opts.difficulty, 'medium'], ['easy', 'medium', 'hard']];
-  for (const levels of steps) {
-    const p = byTopic.filter((q) => levels.includes(q.difficulty));
-    if (p.length >= opts.need) return p;
-  }
-  return byTopic;
-}
