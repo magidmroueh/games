@@ -112,6 +112,7 @@ const en = {
     'windmill-gears': { title: 'Windmill gears', blurb: 'Guess how the gears will turn' },
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
     'compass-walk': { title: 'Compass walk', blurb: 'Follow the steps to find it' },
+    'world-puzzle': { title: 'World puzzle', blurb: 'Fit the lands into the map' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -494,6 +495,19 @@ const en = {
       lookAgain: 'Look at the next step.',
       notStart: (ref: string) => `That is ${ref}. Look again.`,
       compass: 'Compass',
+    },
+    world: {
+      land: 'Fit each land in place',
+      landAndSea: 'Place the lands and oceans',
+      europe: 'Fit the countries of Europe',
+      doneWorld: 'The world is whole!',
+      doneEurope: 'Europe is complete!',
+      tryElsewhere: 'Try another spot.',
+      worldMap: 'World map',
+      europeMap: 'Map of Europe',
+      pieces: 'Pieces to place',
+      space: (name: string) => `Space for ${name}`,
+      placed: (name: string) => `${name}, in place`,
     },
   },
 };

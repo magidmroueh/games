@@ -21,6 +21,43 @@ export interface CompassContent {
   treasures: Record<TreasureId, string>;
 }
 
+/** The seven continents, as taught in the seven-continent model. */
+export const CONTINENT_IDS = ['africa', 'antarctica', 'asia', 'europe', 'north-america', 'oceania', 'south-america'] as const;
+export type ContinentId = (typeof CONTINENT_IDS)[number];
+
+/** The five oceans. */
+export const OCEAN_IDS = ['pacific', 'atlantic', 'indian', 'southern', 'arctic'] as const;
+export type OceanId = (typeof OCEAN_IDS)[number];
+
+/** The twelve largest countries of Europe (see `world.europe` for how they were chosen). */
+export const EUROPE_COUNTRY_IDS = [
+  'ukraine', 'france', 'spain', 'sweden', 'germany', 'finland', 'norway', 'poland', 'italy', 'united-kingdom', 'romania', 'belarus',
+] as const;
+export type EuropeCountryId = (typeof EUROPE_COUNTRY_IDS)[number];
+
+export interface Ocean {
+  /** Full name, e.g. "Pacific Ocean". */
+  name: string;
+  /** The word shown on the label, e.g. "Pacific". */
+  short: string;
+  /** [longitude, latitude] of an open-water spot for the label on the world map. */
+  label: readonly [number, number];
+}
+
+export interface EuropeCountry {
+  name: string;
+  /** Area in square kilometres (land and inland water). */
+  area: number;
+}
+
+export interface WorldContent {
+  continents: Record<ContinentId, string>;
+  oceans: Record<OceanId, Ocean>;
+  /** Largest first. */
+  europe: Record<EuropeCountryId, EuropeCountry>;
+}
+
 export interface GeographyContent {
   compass: CompassContent;
+  world: WorldContent;
 }

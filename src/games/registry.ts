@@ -28,6 +28,7 @@ import { windChime } from './wind-chime';
 import { windmillGears } from './windmill-gears';
 import { steppingStones } from './stepping-stones';
 import { compassWalk } from './compass-walk';
+import { worldPuzzle } from './world-puzzle';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -65,6 +66,7 @@ export const GAMES: GameDef[] = [
   freeDraw,
   rainMusic,
   compassWalk,
+  worldPuzzle,
 ];
 
 export function getGame(id: string): GameDef | undefined {
