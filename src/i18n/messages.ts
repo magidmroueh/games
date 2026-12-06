@@ -120,6 +120,7 @@ const en = {
     'letter-pond': { title: 'Letter pond', blurb: 'Hop the letters to spell a word' },
     'rhyme-kites': { title: 'Rhyme kites', blurb: 'Tie together kites that rhyme' },
     'sentence-train': { title: 'Sentence train', blurb: 'Put the words in order' },
+    'life-circles': { title: 'Life circles', blurb: 'Put each life in order' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -583,6 +584,19 @@ const en = {
       notThere: 'That word fits somewhere else.',
       done: (s: string) => `“${s}”`,
       picture: (s: string) => `Picture: ${s}`,
+    },
+    lifeCircles: {
+      prompt: 'Build the life circle',
+      leaveOne: 'One card belongs to another life.',
+      board: (name: string) => `The ${name} life circle. Put the stages in order, going round clockwise.`,
+      centre: (name: string) => `A grown ${name}`,
+      slot: (n: number) => `Place ${n} on the circle, empty`,
+      placed: (n: number, stage: string) => `Place ${n}: ${stage}`,
+      cards: 'Life stage cards',
+      card: (stage: string) => `Card: ${stage}`,
+      notThere: 'Not there. Try another place.',
+      done: (name: string) => `Round and round: the ${name} life circle!`,
+      leftover: (stage: string, owner: string) => `Round and round! The ${stage} belongs to the ${owner}.`,
     },
   },
 };
