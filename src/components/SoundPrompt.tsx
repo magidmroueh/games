@@ -9,9 +9,13 @@ import { useProgress } from '~/lib/useProgress';
  * "Yes" turns on the app-wide sound setting inside the tap (so audio may start); "Not now" just hides it.
  * Games must stay fully playable without sound.
  */
+/** "Not now" is remembered per game until the app reloads, so it doesn't return with every new puzzle. */
+const dismissedFor = new Set<string>();
+const here = () => (typeof location === 'undefined' ? '' : location.pathname);
+
 export function SoundPrompt() {
   const { state, setSound } = useProgress();
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissed, setDismissed] = useState(() => dismissedFor.has(here()));
   if (state.sound || dismissed) return null;
   return (
     <Card className="qg-fade-up flex w-full flex-col items-center gap-3 p-4 text-center" role="group" aria-label={m.soundPrompt.ask}>
@@ -25,7 +29,13 @@ export function SoundPrompt() {
         >
           {m.soundPrompt.yes}
         </PillButton>
-        <PillButton variant="soft" onClick={() => setDismissed(true)}>
+        <PillButton
+          variant="soft"
+          onClick={() => {
+            dismissedFor.add(here());
+            setDismissed(true);
+          }}
+        >
           {m.soundPrompt.no}
         </PillButton>
       </div>

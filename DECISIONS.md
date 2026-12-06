@@ -313,3 +313,6 @@ A short tune is drawn as coloured dots on a simple three-line stave. The child t
 - **Silent play:** during every playback the sounding dot grows and gets a soft halo, in time with the notes.
 - **Checking:** nothing is judged until every place is full. Then only the notes in wrong places slide back to the tray after 0.7 s, with "A few notes slid back. Listen again." Right notes stay.
 - **Known limit:** at L3 the six answer places share one row, so each is about 44 px wide (56 px tall) on a 390 px phone. One row keeps the tune readable left to right; the tray tiles stay 56 px.
+
+## Sound prompt remembers "Not now"
+"Not now" on the "Turn on sound?" card is remembered per game until the app is reloaded, so the card doesn't come back with every new puzzle in a session. It is kept in memory only, nothing is saved.
