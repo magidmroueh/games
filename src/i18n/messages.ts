@@ -111,6 +111,7 @@ const en = {
     'wind-chime': { title: 'Wind chime', blurb: 'Hang weights to level the beam' },
     'windmill-gears': { title: 'Windmill gears', blurb: 'Guess how the gears will turn' },
     'stepping-stones': { title: 'Stepping stones', blurb: 'Hop a route to the lily pad' },
+    'breathing-cloud': { title: 'Breathing cloud', blurb: 'Breathe slowly with a cloud' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -478,6 +479,17 @@ const en = {
       stone: (op: string, total: number | null) => (total === null ? `Stone ${op}` : `Stone ${op}, total ${total}`),
       landed: 'Right on the lily pad!',
       missed: (n: number) => `You reach ${n}. Try another stone.`,
+    },
+    breathingCloud: {
+      choose: 'How many slow breaths?',
+      breaths: (n: number) => `${n} breaths`,
+      breatheIn: 'Breathe in',
+      breatheOut: 'Breathe out',
+      stop: 'Stop',
+      done: (n: number, total: number) => `${n} of ${total} breaths`,
+      restTitle: 'Quiet and calm',
+      restSub: 'Your cloud is resting now.',
+      again: 'Breathe again',
     },
   },
 };

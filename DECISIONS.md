@@ -158,3 +158,12 @@ With 15 groups the home page is long, so a single row of topic chips (one per gr
 ## Shared pieces for the topic games
 - **Sound prompt:** `SoundPrompt` is the one calm "Turn on sound?" card for games marked [sound]. "Yes" turns on the app-wide sound setting inside the tap, so audio may start. Audio never starts without a tap, and every sound game has a visual equivalent.
 - **Content folder:** language-dependent content and real-world facts live in `src/content/` (types in `<topic>.types.ts`, English data in `en/<topic>.ts`, each fact with a source comment). Games import only from `~/content`, so a new language is a new folder.
+
+## Breathing cloud
+A guided breath, not a game: free play, no levels, nothing to get right.
+- **Flow:** pick 5, 10 or 15 breaths (numbers only, so non-readers can choose). A soft cloud with a sleepy face grows for 4 s while "Breathe in" shows, then shrinks for 6 s with "Breathe out". A sine ease keeps the turn at the top and bottom soft.
+- **No countdown:** no seconds or timer appear anywhere. A small row of dots fills in one by one as breaths finish. A soft Stop button goes back to the choice at any time.
+- **Ending:** a still screen ("Quiet and calm", "Your cloud is resting now."), the resting cloud, every dot filled, and a gentle "Breathe again". No sound, no praise burst.
+- **Reduced motion:** the cloud keeps one size and only fades slowly between dim and bright on the same 4 s / 6 s rhythm. The motion is driven by requestAnimationFrame with inline styles, so the global reduced-motion CSS does not freeze it.
+- **Hidden tab:** time only advances while frames run (each step is capped at 250 ms), so leaving the tab pauses the breath rather than jumping ahead.
+- **Tests:** the pure `breathAt(elapsed, breaths)` helper is tested for phase boundaries, breath counting, the end state, smooth growth and odd input.
