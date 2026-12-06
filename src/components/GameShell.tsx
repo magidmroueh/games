@@ -12,7 +12,7 @@ import { playSound } from '~/lib/sound';
 import { clearSavedPuzzle, PuzzleShellContext, type ShellHelpers } from '~/lib/puzzle';
 import { readJson, writeJson } from '~/lib/storage';
 import { cn } from '~/lib/utils';
-import { puzzleSeed, tintStyle, type GameDef } from '~/games/types';
+import { sessionSeed, tintStyle, type GameDef } from '~/games/types';
 import type { Level } from '~/lib/rng';
 
 export const PUZZLES_PER_SESSION = 5;
@@ -81,7 +81,7 @@ export function GameShell({ game }: { game: GameDef }) {
     const id = window.setTimeout(() => setIdle(true), HINT_IDLE_MS);
     return () => window.clearTimeout(id);
   }, [helpers?.moves, helpers?.hint, solved, index, session, hintsAsked]);
-  const seed = session === null ? 0 : puzzleSeed(meta.id, session, index);
+  const seed = session === null ? 0 : sessionSeed(game, level, session, index);
   const shellCtx = useMemo(() => ({ gameId: meta.id, seed, level, setHelpers }), [meta.id, seed, level, setHelpers]);
 
   // Resume: remember where this game's session is, so leaving and coming back keeps the same puzzle.

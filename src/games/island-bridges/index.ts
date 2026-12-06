@@ -2,5 +2,6 @@ import type { GameDef } from '../types';
 import { meta } from './meta';
 import { Game } from './Game';
 import { Thumb } from './art';
+import { generate } from './generator';
 
-export const islandBridges: GameDef = { meta, Component: Game, Thumb };
+export const islandBridges: GameDef = { meta, Component: Game, Thumb, generate };

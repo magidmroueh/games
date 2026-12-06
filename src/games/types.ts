@@ -37,6 +37,8 @@ export interface GameDef {
   meta: GameMeta;
   Component: ComponentType<GameProps>;
   Thumb: ComponentType;
+  /** The game's pure puzzle generator, so the shell can keep a session free of repeats. */
+  generate?: (level: Level, seed: number) => unknown;
 }
 
 export function hashString(s: string): number {
@@ -48,8 +50,40 @@ export function hashString(s: string): number {
   return h >>> 0;
 }
 
-export function puzzleSeed(gameId: string, session: number, index: number): number {
-  return (hashString(gameId) ^ Math.imul(session + 1, 7919) ^ Math.imul(index + 1, 104729)) >>> 0;
+export function puzzleSeed(gameId: string, session: number, index: number, attempt = 0): number {
+  const base = (hashString(gameId) ^ Math.imul(session + 1, 7919) ^ Math.imul(index + 1, 104729)) >>> 0;
+  return attempt === 0 ? base : (base ^ Math.imul(attempt, 0x27d4eb2d) ^ (attempt << 7)) >>> 0;
+}
+
+const MAX_REROLLS = 20;
+const sessionCache = new Map<string, number[]>();
+
+/**
+ * The seed for puzzle `index` of a session, chosen so the puzzle is not identical to an earlier
+ * one in the same session (re-rolling up to 20 times). Pure and deterministic, so saved progress
+ * and resume keep working. Games without a generator use the plain seed.
+ */
+export function sessionSeed(game: Pick<GameDef, 'meta' | 'generate'>, level: Level, session: number, index: number): number {
+  const gen = game.generate;
+  if (!gen) return puzzleSeed(game.meta.id, session, index);
+  const key = `${game.meta.id}|${level}|${session}`;
+  const seeds = sessionCache.get(key) ?? [];
+  const seen = new Set(seeds.map((sd) => JSON.stringify(gen(level, sd))));
+  for (let i = seeds.length; i <= index; i++) {
+    let chosen = puzzleSeed(game.meta.id, session, i);
+    for (let a = 0; a <= MAX_REROLLS; a++) {
+      const sd = puzzleSeed(game.meta.id, session, i, a);
+      const k = JSON.stringify(gen(level, sd));
+      if (!seen.has(k)) {
+        chosen = sd;
+        seen.add(k);
+        break;
+      }
+    }
+    seeds.push(chosen);
+  }
+  sessionCache.set(key, seeds);
+  return seeds[index]!;
 }
 
 export const tintStyle = (tint: readonly [string, string]) => ({

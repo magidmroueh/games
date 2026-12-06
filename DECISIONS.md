@@ -316,3 +316,6 @@ A short tune is drawn as coloured dots on a simple three-line stave. The child t
 
 ## Sound prompt remembers "Not now"
 "Not now" on the "Turn on sound?" card is remembered per game until the app is reloaded, so the card doesn't come back with every new puzzle in a session. It is kept in memory only, nothing is saved.
+
+## No repeated puzzles within a session
+Each puzzle used to get its own seed, independently. With small pools (an object, a target number, a weather) the same puzzle often came up twice in one session; in Float or sink, 25 of 30 sessions had a repeat. Each game now hands its pure generator to the shell. `sessionSeed()` picks seeds puzzle by puzzle and re-rolls, up to 20 times, any puzzle identical to an earlier one in the same session. The choice is deterministic, so resume and saved progress still land on the same puzzles. A test checks every game and level over 25 sessions and finds no repeats.
