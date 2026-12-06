@@ -86,6 +86,7 @@ const en = {
     'lantern-circuit': { title: 'Lantern circuit', blurb: 'Close the loop, light the lantern' },
     'raindrop-run': { title: 'Raindrop run', blurb: 'Tilt ramps to fill the bucket' },
     'rain-music': { title: 'Rain music', blurb: 'Tap drops to make a tune' },
+    'weather-grid': { title: 'Weather grid', blurb: 'Each weather once per line' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -380,6 +381,16 @@ const en = {
       tunes: 'My tunes',
       empty: 'Saved tunes appear here.',
       load: (n: number) => `Play tune ${n}`,
+    },
+    weatherGrid: {
+      prompt: 'Each weather once per line',
+      grid: (n: number) => `Weather grid, ${n} by ${n}. Each weather once in every row, column and box.`,
+      symbols: ['sun', 'cloud', 'rain', 'snow', 'moon', 'lightning'] as string[],
+      empty: 'empty',
+      cell: (r: number, c: number, what: string, given: boolean) => `Row ${r}, column ${c}: ${what}${given ? ', fixed' : ''}`,
+      palette: 'Weather to place',
+      put: (what: string) => `Put ${what}`,
+      clear: 'Clear this square',
     },
   },
 };

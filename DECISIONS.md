@@ -108,3 +108,11 @@ A grown-up setting: play time before a rest (Off, 10, 15, 20 or 30 minutes; defa
 - **Sessions:** 3 puzzles instead of 5, because each takes longer.
 - **Levels:** the app has one age setting (5–6, 7–8, 9–10). Brain teasers are deliberately harder at each step: L1 is pitched at ages 6–7, L2 at 8–9 and L3 at 10+, matched to the same setting. With the default setting, they start at L1.
 - **Space:** brain-teaser boards get less padding, so big boards keep their 56 px targets where the screen allows.
+
+## Weather grid
+- **Generator:** fills a random full grid, then removes clues one at a time, keeping a removal only if a solver still finds exactly one solution. L1 also requires the puzzle to be solvable just by filling cells that have only one possible symbol. Tests confirm uniqueness, the clue counts (8–10, 5–6, 13–15) and the L1 rule.
+- **Input:** tapping a square cycles its symbol (empty → sun → cloud → …). The palette sets the selected square directly. Keyboard: arrows move, number keys place, Backspace clears.
+- **Clues:** given squares have the sunken background and are read-only.
+- **Conflicts:** duplicates get only the soft dotted ink-mute outline.
+- **Hint:** suggests a square with only one possible symbol where one exists, otherwise any empty square, otherwise a wrong one. It shows a faint ghost of the right symbol there. Tests check that following hints always finishes the grid.
+- **Known limit:** the 6×6 grid (L3) fits a 390 px phone only with 49 px squares. That is under the 56 px target but well above the 44–48 px platform minimum; wider phones and tablets get 56 px or more.

@@ -21,6 +21,7 @@ import { sunbeamMirrors } from './sunbeam-mirrors';
 import { lanternCircuit } from './lantern-circuit';
 import { raindropRun } from './raindrop-run';
 import { rainMusic } from './rain-music';
+import { weatherGrid } from './weather-grid';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -46,6 +47,8 @@ export const GAMES: GameDef[] = [
   sunbeamMirrors,
   lanternCircuit,
   raindropRun,
+  // Brain teasers
+  weatherGrid,
   // Create
   snowflakeMaker,
   freeDraw,
