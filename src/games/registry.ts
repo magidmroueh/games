@@ -37,6 +37,7 @@ import { letterPond } from './letter-pond';
 import { rhymeKites } from './rhyme-kites';
 import { sentenceTrain } from './sentence-train';
 import { clockGarden } from './clock-garden';
+import { myDay } from './my-day';
 
 /** Order matters: it is the order on the home screen within each category. */
 export const GAMES: GameDef[] = [
@@ -85,6 +86,7 @@ export const GAMES: GameDef[] = [
   sentenceTrain,
   // Everyday life
   clockGarden,
+  myDay,
 ];
 
 export function getGame(id: string): GameDef | undefined {
