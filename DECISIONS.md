@@ -123,3 +123,10 @@ A grown-up setting: play time before a rest (Off, 10, 15, 20 or 30 minutes; defa
 - **Moves:** drag from island to island, or tap one and then the other (also with the keyboard). Each move cycles the bridge: none → one → two → none.
 - **Gentle notes:** a move that would cross a bridge, or go between islands not in line, does nothing except show a calm note ("Bridges can't cross each other.").
 - **Hint:** shows one bridge to change as a soft dashed ghost, ringing both islands. If a wrong bridge blocks a needed one, the hint points at the blocker first. Tests check that following hints from a messy start always ends solved.
+
+## Lantern numbers
+Lanterns hang biggest first (32 16 8 4 2 1) with the value written on each. The lit total shows below as a plain sum ("16 + 8 + 1 = 25"), and the word "binary" never appears. Every number has exactly one pattern of lit lanterns, and a test checks this for every puzzle.
+- **L2 "Which number is lit?":** the two wrong choices are near misses (the same lanterns with one more or one fewer).
+- **L3:** shows the two lit rows with their sums, so the child adds two numbers and then lights the answer.
+- **Hint:** for lighting puzzles it rings the biggest lantern in the wrong state. For "which number" questions a safe move would be the answer itself, so the hint only fades one wrong choice (with the dotted outline). It does so only while two wrong choices remain, so it never reveals the answer.
+- **Known limit:** six lanterns in one row are about 50 px wide on a 390 px phone (each is 80 px tall). They stay in one row because the order is the lesson.

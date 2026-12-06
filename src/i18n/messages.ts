@@ -88,6 +88,7 @@ const en = {
     'rain-music': { title: 'Rain music', blurb: 'Tap drops to make a tune' },
     'weather-grid': { title: 'Weather grid', blurb: 'Each weather once per line' },
     'island-bridges': { title: 'Island bridges', blurb: 'Join every island just right' },
+    'lantern-numbers': { title: 'Lantern numbers', blurb: 'Light lanterns to make a number' },
   } as Record<string, { title: string; blurb: string }>,
   play: {
     starPaths: {
@@ -400,6 +401,18 @@ const en = {
       pickSecond: 'Now tap a second island.',
       straight: 'Bridges go straight across.',
       noCross: 'Bridges can’t cross each other.',
+    },
+    lanterns: {
+      make: (n: number) => `Light lanterns to make ${n}`,
+      read: 'Which number is lit?',
+      add: 'Light the two rows’ total',
+      lantern: (v: number, lit: boolean) => `Lantern ${v}, ${lit ? 'lit' : 'dark'}`,
+      lanterns: 'Lanterns',
+      shownRow: 'Lit lanterns',
+      firstRow: 'First row',
+      secondRow: 'Second row',
+      yourRow: 'Your row',
+      litNow: 'Lit now:',
     },
   },
 };
